@@ -111,7 +111,7 @@ export default function Orb({
     const vec3 baseColor1 = vec3(1.000, 0.380, 0.000); // Bhagwa Crimson-Orange
     const vec3 baseColor2 = vec3(1.000, 0.700, 0.100); // Vivid Gold Sparkle
     const vec3 baseColor3 = vec3(0.280, 0.050, 0.000); // Deep Ember Base
-    const float innerRadius = 0.65;
+    const float innerRadius = 0.50; // Scaled down slightly to ensure zero outer particle clipping
     const float noiseScale = 0.75;
 
     float light1(float intensity, float attenuation, float dist) {
@@ -121,17 +121,16 @@ export default function Orb({
       return intensity / (1.0 + dist * dist * attenuation);
     }
 
-    // High-Density Granular Particle Noise Engine (100x Density Boost)
+    // Particle Noise Engine
     float drawHeavyParticles(vec2 uv, float radius) {
       float totalDust = 0.0;
       float len = length(uv);
 
-      // 1. Procedural Fine Dust Fog (Thousands of microscopic specks)
+      // 1. Procedural Fine Dust Fog
       vec3 noiseCoord = vec3(uv * 120.0, iTime * 0.4);
       float dustNoise = snoise3(noiseCoord);
       float dustMask = smoothstep(0.45, 0.85, dustNoise);
       
-      // Ring boundary constraint
       float ringDist = abs(len - radius);
       float ringDustVolume = smoothstep(0.28, 0.0, ringDist);
       totalDust += dustMask * ringDustVolume * 0.9;
@@ -143,7 +142,7 @@ export default function Orb({
       float innerVolume = smoothstep(radius, 0.0, len);
       totalDust += innerMask * innerVolume * 0.6;
 
-      // 3. Dense Edge Corona Ring Granular Sparks (400 Loop Granule Sampling)
+      // 3. Dense Edge Corona Ring Granular Sparks
       for (float i = 0.0; i < 180.0; i += 1.0) {
         float angle = i * 0.0349 + iTime * 0.08;
         float rnd = hash12(vec2(i, 3.1415));
@@ -183,7 +182,7 @@ export default function Orb({
       float bgLuminance = dot(backgroundColor, vec3(0.299, 0.587, 0.114));
       
       float n0 = snoise3(vec3(uv * noiseScale, iTime * 0.5)) * 0.5 + 0.5;
-      float r0 = mix(mix(innerRadius, 1.0, 0.4), mix(innerRadius, 1.0, 0.6), n0);
+      float r0 = mix(mix(innerRadius, 0.8, 0.4), mix(innerRadius, 0.8, 0.6), n0);
       float d0 = distance(uv, (r0 * invLen) * uv);
       float v0 = light1(1.0, 10.0, d0);
       v0 *= smoothstep(r0 * 1.05, r0, len);
@@ -222,16 +221,17 @@ export default function Orb({
     }
 
     vec4 mainImage(vec2 fragCoord) {
+      // Dynamic fitting calculation: fits full content nicely within aspect ratios
       vec2 center = iResolution.xy * 0.5;
-      float size = min(iResolution.x, iResolution.y);
-      vec2 uv = (fragCoord - center) / size * 2.0;
-      
+      float maxDim = max(iResolution.x, iResolution.y);
+      vec2 uv = (fragCoord - center) / (maxDim * 0.45); 
+
       float angle = rot;
       float s = sin(angle);
       float c = cos(angle);
       uv = vec2(c * uv.x - s * uv.y, s * uv.x + c * uv.y);
       
-      // Seamless Fluid Mouse Interactivity (Continuous, zero blank gaps)
+      // Mouse Interactivity
       vec2 mouseOffset = iMouse * hover * hoverIntensity * 0.28;
       uv -= mouseOffset;
       uv.x += hover * hoverIntensity * 0.04 * sin(uv.y * 7.0 + iTime * 2.0);
@@ -278,15 +278,24 @@ export default function Orb({
 
     function resize() {
       if (!container) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = container.clientWidth;
       const height = container.clientHeight;
+
+      if (width === 0 || height === 0) return;
+
       renderer.setSize(width * dpr, height * dpr);
+      gl.viewport(0, 0, width * dpr, height * dpr);
+
       gl.canvas.style.width = width + 'px';
       gl.canvas.style.height = height + 'px';
-      program.uniforms.iResolution.value.set(gl.canvas.width, gl.canvas.height, gl.canvas.width / gl.canvas.height);
+
+      program.uniforms.iResolution.value.set(width * dpr, height * dpr, (width * dpr) / (height * dpr));
     }
-    window.addEventListener('resize', resize);
+
+    // ResizeObserver guarantees dynamic resizing when parent container changes dimensions
+    const resizeObserver = new ResizeObserver(() => resize());
+    resizeObserver.observe(container);
     resize();
 
     let targetHover = 0;
@@ -304,7 +313,7 @@ export default function Orb({
       const y = e.clientY - rect.top;
       const width = rect.width;
       const height = rect.height;
-      const size = Math.min(width, height);
+      const size = Math.max(width, height);
       const centerX = width / 2;
       const centerY = height / 2;
       
@@ -355,15 +364,17 @@ export default function Orb({
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      resizeObserver.disconnect();
       container.removeEventListener('mousemove', handleMouseMove);
       container.removeEventListener('mouseleave', handleMouseLeave);
-      container.removeChild(gl.canvas);
+      if (gl.canvas.parentNode) {
+        container.removeChild(gl.canvas);
+      }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [hue, hoverIntensity, rotateOnHover, forceHoverState, backgroundColor]);
 
-  return <div ref={ctnDom} className="w-full h-full relative" />;
+  return <div ref={ctnDom} className="w-full h-full relative min-h-[250px] overflow-hidden" />;
 }
 
 function hslToRgb(h, s, l) {
