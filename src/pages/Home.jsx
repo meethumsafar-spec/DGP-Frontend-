@@ -10,6 +10,9 @@ import ServiceListSection from "../components/ServiceListSection";
 import ResultsSection from "../components/ResultsSection";
 import OurTeamSection from "../components/OurTeamSection";
 import FeedbackSection from "../components/FeedbackSection";
+import AngledBannerScrollSection from "../components/AngledBannerScrollSection";
+import { ConnectWithUs } from "../components/ConnectWithUs";
+import Footer from "../components/Footer";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -46,6 +49,12 @@ export default function Home() {
       <OurTeamSection />
 
       <FeedbackSection />
+
+      <AngledBannerScrollSection />
+
+      {/* <ConnectWithUs /> */}
+
+      <Footer />
     </main>
   );
 }
