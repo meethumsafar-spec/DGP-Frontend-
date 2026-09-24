@@ -214,31 +214,16 @@ export default function Orb({
       
       vec4 orbColor = extractAlpha(finalCol);
 
-      // --- CENTER LOGO INTEGRATION (STATIONARY & SMOOTH BOUNDING) ---
+      // --- CENTER LOGO INTEGRATION (STATIONARY & CLEAN) ---
       float logoScale = 0.65;
-      vec2 uvLogo = (rawUv / logoScale) + 0.5; // Scaled using fixed rawUv (unwarped center)
+      vec2 uvLogo = (rawUv / logoScale) + 0.5; // Mapped to unwarped rawUv for fixed center
       
       if (uvLogo.x >= 0.0 && uvLogo.x <= 1.0 && uvLogo.y >= 0.0 && uvLogo.y <= 1.0) {
         vec4 logoTex = texture2D(uTexture, uvLogo);
-        
-        // Circular mask for logo bounds
-        float logoDist = length(rawUv);
-        float circleRadius = logoScale * 0.48;
-        float circleMask = smoothstep(circleRadius, circleRadius - 0.03, logoDist);
 
-        // Smooth Glowing Bounding Ring
-        float ringWidth = 0.012;
-        float ringGlow = smoothstep(circleRadius + ringWidth, circleRadius, logoDist) * 
-                         smoothstep(circleRadius - ringWidth * 2.0, circleRadius, logoDist);
-        
-        vec3 ringColor = mix(color1, color2, 0.5) * (1.2 + 0.3 * sin(iTime * 2.0));
-
-        // Blend Logo + Ring smoothly
-        vec3 blendedLogo = mix(orbColor.rgb, logoTex.rgb, logoTex.a * circleMask);
-        blendedLogo += ringColor * ringGlow;
-
-        orbColor.rgb = blendedLogo;
-        orbColor.a = max(orbColor.a, logoTex.a * circleMask + ringGlow);
+        // Alpha blend logo seamlessly over orb center without any border/circle
+        orbColor.rgb = mix(orbColor.rgb, logoTex.rgb, logoTex.a);
+        orbColor.a = max(orbColor.a, logoTex.a);
       }
 
       return orbColor;
@@ -249,7 +234,7 @@ export default function Orb({
       float maxDim = max(iResolution.x, iResolution.y);
       vec2 uv = (fragCoord - center) / (maxDim * 0.45); 
 
-      vec2 rawUv = uv; // Keep pristine un-warped UV coordinates for center logo
+      vec2 rawUv = uv; // Keep un-warped UV coordinates for center logo
 
       float angle = rot;
       float s = sin(angle);
