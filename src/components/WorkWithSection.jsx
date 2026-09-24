@@ -1,0 +1,132 @@
+import React from 'react';
+
+// Sample logo data based on your design
+const LOGOS = [
+  {
+    name: 'Healthy Bharat Mission Foundation',
+    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Healthy+Bharat',
+  },
+  {
+    name: 'Sanatanlok Kalyan Foundation',
+    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Sanatanlok',
+  },
+  {
+    name: 'The North Face',
+    icon: 'https://placehold.co/100x100/18181b/ffffff?text=North+Face',
+  },
+  {
+    name: 'Polo Ralph Lauren',
+    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Polo',
+  },
+  {
+    name: 'Polo Ralph Lauren',
+    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Polo+RL',
+  },
+];
+
+export default function WorkWithSectionDark() {
+  // Triplicated arrays to ensure smooth, uninterrupted infinite scrolling
+  const row1Logos = [...LOGOS, ...LOGOS, ...LOGOS];
+  const row2Logos = [...LOGOS, ...LOGOS, ...LOGOS];
+
+  return (
+    <section className="relative w-full bg-[#070503] text-white py-20 px-4 overflow-hidden select-none">
+      {/* Dark Subtle Diagonal Orange Stripes */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.04]"
+        style={{
+          backgroundImage: `repeating-linear-gradient(
+            -45deg,
+            #ff5500,
+            #ff5500 40px,
+            transparent 40px,
+            transparent 80px
+          )`
+        }}
+      />
+
+      {/* Header Title Area */}
+      <div className="relative z-10 text-center max-w-4xl mx-auto mb-14">
+        <h2 className="text-6xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FF5100] via-[#FF6A13] to-[#FF8C38]">
+          WORK WITH
+        </h2>
+        <p className="text-zinc-400 font-medium mt-3 text-sm md:text-base tracking-wider">
+          Let's build something impactful together.
+        </p>
+      </div>
+
+      {/* Marquee Containers with Alpha Dark Edge Masks */}
+      <div className="relative z-10 flex flex-col gap-10 max-w-7xl mx-auto">
+        
+        {/* ROW 1: Infinite Scroll LEFT */}
+        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]">
+          <div className="flex gap-8 w-max animate-scroll-left hover:[animation-play-state:paused]">
+            {row1Logos.map((item, index) => (
+              <LogoCard key={`r1-${index}`} name={item.name} icon={item.icon} />
+            ))}
+          </div>
+        </div>
+
+        {/* ROW 2: Infinite Scroll RIGHT */}
+        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]">
+          <div className="flex gap-8 w-max animate-scroll-right hover:[animation-play-state:paused]">
+            {row2Logos.map((item, index) => (
+              <LogoCard key={`r2-${index}`} name={item.name} icon={item.icon} />
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      {/* Keyframe Animations */}
+      <style>{`
+        @keyframes scrollLeft {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-33.333%);
+          }
+        }
+
+        @keyframes scrollRight {
+          0% {
+            transform: translateX(-33.333%);
+          }
+          100% {
+            transform: translateX(0);
+          }
+        }
+
+        .animate-scroll-left {
+          animation: scrollLeft 25s linear infinite;
+        }
+
+        .animate-scroll-right {
+          animation: scrollRight 25s linear infinite;
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// Single Dark Card Component
+function LogoCard({ name, icon }) {
+  return (
+    <div className="flex flex-col items-center justify-center w-40 md:w-48 group cursor-pointer">
+      {/* Fully dark circle container with glowing hover effect */}
+      <div className="w-24 h-24 md:w-28 md:h-28 rounded-full border border-zinc-800/80 bg-[#120e0a] shadow-lg flex items-center justify-center p-4 transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF5100]/60 group-hover:shadow-[0_0_25px_rgba(255,81,0,0.35)]">
+        <img 
+          src={icon} 
+          alt={name} 
+          className="max-w-full max-h-full object-contain opacity-80 group-hover:opacity-100 transition-all duration-300" 
+        />
+      </div>
+      
+      {/* Dark mode text */}
+      <span className="text-xs font-medium text-zinc-400 text-center mt-3 line-clamp-2 px-2 group-hover:text-[#FF5100] transition-colors">
+        {name}
+      </span>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
-import { Mesh, Program, Renderer, Triangle, Vec3 } from 'ogl';
+import { Mesh, Program, Renderer, Texture, Triangle, Vec3 } from 'ogl';
 import { useEffect, useRef } from 'react';
+import DGP_ICON from '../assets/dpg-bg-icon-theme.png';
 
 export default function Orb({
   hue = 0,
@@ -32,6 +33,7 @@ export default function Orb({
     uniform float rot;
     uniform float hoverIntensity;
     uniform vec3 backgroundColor;
+    uniform sampler2D uTexture;
     varying vec2 vUv;
 
     vec3 rgb2yiq(vec3 c) {
@@ -107,11 +109,10 @@ export default function Orb({
       return vec4(colorIn.rgb / (a + 1e-5), a);
     }
 
-    // --- Ultra Bhagwa / Saffron Palette ---
-    const vec3 baseColor1 = vec3(1.000, 0.380, 0.000); // Bhagwa Crimson-Orange
-    const vec3 baseColor2 = vec3(1.000, 0.700, 0.100); // Vivid Gold Sparkle
-    const vec3 baseColor3 = vec3(0.280, 0.050, 0.000); // Deep Ember Base
-    const float innerRadius = 0.50; // Scaled down slightly to ensure zero outer particle clipping
+    const vec3 baseColor1 = vec3(1.000, 0.380, 0.000); 
+    const vec3 baseColor2 = vec3(1.000, 0.700, 0.100); 
+    const vec3 baseColor3 = vec3(0.280, 0.050, 0.000); 
+    const float innerRadius = 0.50; 
     const float noiseScale = 0.75;
 
     float light1(float intensity, float attenuation, float dist) {
@@ -121,12 +122,10 @@ export default function Orb({
       return intensity / (1.0 + dist * dist * attenuation);
     }
 
-    // Particle Noise Engine
     float drawHeavyParticles(vec2 uv, float radius) {
       float totalDust = 0.0;
       float len = length(uv);
 
-      // 1. Procedural Fine Dust Fog
       vec3 noiseCoord = vec3(uv * 120.0, iTime * 0.4);
       float dustNoise = snoise3(noiseCoord);
       float dustMask = smoothstep(0.45, 0.85, dustNoise);
@@ -135,14 +134,12 @@ export default function Orb({
       float ringDustVolume = smoothstep(0.28, 0.0, ringDist);
       totalDust += dustMask * ringDustVolume * 0.9;
 
-      // 2. Inner Volume High-Density Dust Cloud
       vec3 innerCoord = vec3(uv * 85.0, iTime * 0.25 + 10.0);
       float innerDust = snoise3(innerCoord);
       float innerMask = smoothstep(0.5, 0.9, innerDust);
       float innerVolume = smoothstep(radius, 0.0, len);
       totalDust += innerMask * innerVolume * 0.6;
 
-      // 3. Dense Edge Corona Ring Granular Sparks
       for (float i = 0.0; i < 180.0; i += 1.0) {
         float angle = i * 0.0349 + iTime * 0.08;
         float rnd = hash12(vec2(i, 3.1415));
@@ -154,7 +151,6 @@ export default function Orb({
         totalDust += smoothstep(pSize, 0.0, d) * (0.3 + rnd * 0.7);
       }
 
-      // 4. Outer Floating Bhagwa Emitters
       for (float i = 0.0; i < 90.0; i += 1.0) {
         float rnd = hash12(vec2(i, 9.421));
         float angle = rnd * 6.2831 + iTime * (0.04 + rnd * 0.08);
@@ -170,7 +166,7 @@ export default function Orb({
       return totalDust;
     }
 
-    vec4 draw(vec2 uv) {
+    vec4 draw(vec2 uv, vec2 rawUv) {
       vec3 color1 = adjustHue(baseColor1, hue);
       vec3 color2 = adjustHue(baseColor2, hue);
       vec3 color3 = adjustHue(baseColor3, hue);
@@ -213,31 +209,59 @@ export default function Orb({
       
       vec3 finalCol = mix(darkCol, lightCol, bgLuminance);
 
-      // Apply Boosted Ultra Particle Dust Layer
       float heavyDust = drawHeavyParticles(uv, r0);
       finalCol += mix(color1, color2, heavyDust) * heavyDust * 1.4;
       
-      return extractAlpha(finalCol);
+      vec4 orbColor = extractAlpha(finalCol);
+
+      // --- CENTER LOGO INTEGRATION (STATIONARY & SMOOTH BOUNDING) ---
+      float logoScale = 0.65;
+      vec2 uvLogo = (rawUv / logoScale) + 0.5; // Scaled using fixed rawUv (unwarped center)
+      
+      if (uvLogo.x >= 0.0 && uvLogo.x <= 1.0 && uvLogo.y >= 0.0 && uvLogo.y <= 1.0) {
+        vec4 logoTex = texture2D(uTexture, uvLogo);
+        
+        // Circular mask for logo bounds
+        float logoDist = length(rawUv);
+        float circleRadius = logoScale * 0.48;
+        float circleMask = smoothstep(circleRadius, circleRadius - 0.03, logoDist);
+
+        // Smooth Glowing Bounding Ring
+        float ringWidth = 0.012;
+        float ringGlow = smoothstep(circleRadius + ringWidth, circleRadius, logoDist) * 
+                         smoothstep(circleRadius - ringWidth * 2.0, circleRadius, logoDist);
+        
+        vec3 ringColor = mix(color1, color2, 0.5) * (1.2 + 0.3 * sin(iTime * 2.0));
+
+        // Blend Logo + Ring smoothly
+        vec3 blendedLogo = mix(orbColor.rgb, logoTex.rgb, logoTex.a * circleMask);
+        blendedLogo += ringColor * ringGlow;
+
+        orbColor.rgb = blendedLogo;
+        orbColor.a = max(orbColor.a, logoTex.a * circleMask + ringGlow);
+      }
+
+      return orbColor;
     }
 
     vec4 mainImage(vec2 fragCoord) {
-      // Dynamic fitting calculation: fits full content nicely within aspect ratios
       vec2 center = iResolution.xy * 0.5;
       float maxDim = max(iResolution.x, iResolution.y);
       vec2 uv = (fragCoord - center) / (maxDim * 0.45); 
+
+      vec2 rawUv = uv; // Keep pristine un-warped UV coordinates for center logo
 
       float angle = rot;
       float s = sin(angle);
       float c = cos(angle);
       uv = vec2(c * uv.x - s * uv.y, s * uv.x + c * uv.y);
       
-      // Mouse Interactivity
       vec2 mouseOffset = iMouse * hover * hoverIntensity * 0.28;
       uv -= mouseOffset;
       uv.x += hover * hoverIntensity * 0.04 * sin(uv.y * 7.0 + iTime * 2.0);
       uv.y += hover * hoverIntensity * 0.04 * sin(uv.x * 7.0 + iTime * 2.0);
       
-      return draw(uv);
+      return draw(uv, rawUv);
     }
 
     void main() {
@@ -256,6 +280,14 @@ export default function Orb({
     gl.clearColor(0, 0, 0, 0);
     container.appendChild(gl.canvas);
 
+    // Create and load image texture
+    const texture = new Texture(gl);
+    const img = new Image();
+    img.src = DGP_ICON;
+    img.onload = () => {
+      texture.image = img;
+    };
+
     const geometry = new Triangle(gl);
     const program = new Program(gl, {
       vertex: vert,
@@ -270,7 +302,8 @@ export default function Orb({
         hover: { value: 0 },
         rot: { value: 0 },
         hoverIntensity: { value: hoverIntensity },
-        backgroundColor: { value: hexToVec3(backgroundColor) }
+        backgroundColor: { value: hexToVec3(backgroundColor) },
+        uTexture: { value: texture }
       }
     });
 
@@ -293,7 +326,6 @@ export default function Orb({
       program.uniforms.iResolution.value.set(width * dpr, height * dpr, (width * dpr) / (height * dpr));
     }
 
-    // ResizeObserver guarantees dynamic resizing when parent container changes dimensions
     const resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(container);
     resize();

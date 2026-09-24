@@ -13,6 +13,7 @@ import FeedbackSection from "../components/FeedbackSection";
 import AngledBannerScrollSection from "../components/AngledBannerScrollSection";
 import { ConnectWithUs } from "../components/ConnectWithUs";
 import Footer from "../components/Footer";
+import WorkWithSection from "../components/WorkWithSection";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -49,6 +50,8 @@ export default function Home() {
       <OurTeamSection />
 
       <FeedbackSection />
+
+      <WorkWithSection />
 
       <AngledBannerScrollSection />
 
