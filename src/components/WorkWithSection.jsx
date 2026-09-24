@@ -1,27 +1,38 @@
 import React from 'react';
 
+import Healthy_Img from '../assets/brands/heathy.png';
+import Desi_Food_Img from '../assets/brands/desi food logo.svg';
+import Sanatanlok_Img from '../assets/brands/sanantan logo.svg';
+import Elite_Img from '../assets/brands/elite logo.svg';
+import Holiday_Img from '../assets/brands/holiday logo.svg';
+import Travel_Img from '../assets/brands/travel logo.svg';
+
 // Sample logo data based on your design
 const LOGOS = [
   {
     name: 'Healthy Bharat Mission Foundation',
-    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Healthy+Bharat',
+    icon: Healthy_Img,
   },
   {
     name: 'Sanatanlok Kalyan Foundation',
-    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Sanatanlok',
+    icon: Sanatanlok_Img,
   },
   {
-    name: 'The North Face',
-    icon: 'https://placehold.co/100x100/18181b/ffffff?text=North+Face',
+    name: 'Elite',
+    icon: Elite_Img,
   },
   {
-    name: 'Polo Ralph Lauren',
-    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Polo',
+    name: 'Holiday',
+    icon: Holiday_Img,
   },
   {
-    name: 'Polo Ralph Lauren',
-    icon: 'https://placehold.co/100x100/18181b/ffffff?text=Polo+RL',
+    name: 'Travel',
+    icon: Travel_Img,
   },
+  {
+    name: 'Desi Food',
+    icon: Desi_Food_Img,
+  }
 ];
 
 export default function WorkWithSectionDark() {
