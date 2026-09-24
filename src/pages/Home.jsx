@@ -8,6 +8,7 @@ import { useRef } from "react";
 import Marquee from "../components/Marquee";
 import ServiceListSection from "../components/ServiceListSection";
 import ResultsSection from "../components/ResultsSection";
+import OurTeamSection from "../components/OurTeamSection";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -40,6 +41,8 @@ export default function Home() {
       <ServiceListSection />
 
       <ResultsSection />
+
+      <OurTeamSection />
     </main>
   );
 }
