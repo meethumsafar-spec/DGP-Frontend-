@@ -1,0 +1,392 @@
+import React, { useState, useRef } from 'react';
+import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import { 
+  Globe, 
+  Smartphone, 
+  Share2, 
+  Search, 
+  Target, 
+  Sparkles, 
+  RotateCcw, 
+  Sun, 
+  Moon, 
+  Info, 
+  Move, 
+  Zap,
+  ChevronRight,
+  X
+} from 'lucide-react';
+
+const SERVICES_DATA = [
+  {
+    id: 'app-dev',
+    title: 'App Development',
+    subtitle: 'Cross-Platform & Native',
+    description: 'We track what works, improve continuously, and scale what drives real business growth.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    rotation: -14,
+    offsetY: 10,
+    badge: 'Mobile & Web',
+    color: '#ff5500',
+    icon: Smartphone,
+    stats: '+240% Engagement'
+  },
+  {
+    id: 'social-media',
+    title: 'Social Media Marketing',
+    subtitle: 'Viral Growth Engines',
+    description: 'Get high rankings with multi-channel campaign strategies that skyrocket your online audience engagement.',
+    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
+    rotation: -4,
+    offsetY: -15,
+    badge: 'Viral Reach',
+    color: '#ff6600',
+    icon: Share2,
+    stats: '5.2M Monthly Views'
+  },
+  {
+    id: 'seo',
+    title: 'SEO & Search',
+    subtitle: 'Organic Dominance',
+    description: 'Get top rankings with multi-team collaboration tools that will help you optimize on-page & off-page SEO.',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+    rotation: 12,
+    offsetY: 20,
+    badge: '#1 Rank',
+    color: '#ff3300',
+    icon: Search,
+    stats: '4.8x Organic ROI'
+  },
+  {
+    id: 'ai-solutions',
+    title: 'AI & Automation',
+    subtitle: 'Smart Operations',
+    description: 'Autonomous content engines and predictive ML models built to streamline client acquisition.',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    rotation: 16,
+    offsetY: 35,
+    badge: 'Next Gen',
+    color: '#ff7700',
+    icon: Sparkles,
+    stats: '10x Efficiency'
+  }
+];
+
+function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActiveCardId }) {
+  const cardRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  // Motion values for smooth throw & elastic bounce back
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  // Elastic spring configurations for returning back smoothly
+  const springConfig = { damping: 18, stiffness: 220, mass: 0.8 };
+  const springX = useSpring(x, springConfig);
+  const springY = useSpring(y, springConfig);
+
+  const isSelected = activeCardId === service.id;
+  const Icon = service.icon;
+
+  const handleDragStart = () => {
+    setIsDragging(true);
+    setActiveCardId(service.id);
+  };
+
+  const handleDragEnd = () => {
+    setIsDragging(false);
+    x.set(0);
+    y.set(0);
+  };
+
+  // Determine initial slide direction based on index (Left side cards come from left, Right side cards from right)
+  const isLeftSide = index < SERVICES_DATA.length / 2;
+  const initialX = isLeftSide ? -120 : 120;
+
+  return (
+    <motion.div
+      ref={cardRef}
+      style={{
+        x: springX,
+        y: springY,
+        rotate: service.rotation,
+        zIndex: isDragging ? 50 : isHovered ? 40 : 10 + index,
+      }}
+      initial={{ opacity: 0, x: initialX, y: 50, scale: 0.8, rotate: 0 }}
+      animate={{ 
+        opacity: 1, 
+        x: 0,
+        y: service.offsetY, 
+        scale: isDragging ? 1.08 : isHovered ? 1.05 : 1,
+        rotate: service.rotation,
+      }}
+      transition={{
+        duration: 0.7,
+        delay: index * 0.1,
+        ease: [0.215, 0.61, 0.355, 1],
+      }}
+      drag
+      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      dragElastic={0.85}
+      dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      onClick={() => !isDragging && onSelect(service)}
+      className="relative cursor-grab active:cursor-grabbing w-[270px] sm:w-[310px] md:w-[330px] h-[380px] sm:h-[420px] rounded-[32px] p-2 sm:p-3 select-none flex-shrink-0 transition-shadow duration-300 group"
+    >
+      {/* Outer Glowing Border Framing */}
+      <div 
+        className={`relative w-full h-full rounded-[26px] overflow-hidden flex flex-col justify-between border transition-all duration-300 shadow-2xl ${
+          isDark 
+            ? 'bg-[#0a0d18] border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)]' 
+            : 'bg-white border-slate-200/90 shadow-[0_20px_50px_rgba(255,85,0,0.12)]'
+        } ${isHovered || isDragging ? 'border-[#ff5500] shadow-[0_0_35px_rgba(255,85,0,0.45)]' : ''}`}
+      >
+        {/* Background Artwork Image with Overlay Gradient */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={service.image} 
+            alt={service.title} 
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 pointer-events-none" 
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90" />
+        </div>
+
+        {/* Top Header Glass pill badge & Floating Icon */}
+        <div className="relative z-10 p-4 flex items-center justify-between">
+          <div className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold tracking-widest uppercase flex items-center space-x-1.5 shadow-lg">
+            <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse" />
+            <span>{service.badge}</span>
+          </div>
+
+          <div className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center shadow-lg transition-transform group-hover:rotate-12">
+            <Icon className="w-5 h-5 text-[#ff7700]" />
+          </div>
+        </div>
+
+        {/* Center Grab Indicator */}
+        <div className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-opacity duration-300 ${isHovered || isDragging ? 'opacity-100' : 'opacity-0'}`}>
+          <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-[#ff5500]/50 text-white text-xs font-black tracking-wider flex items-center space-x-2 shadow-2xl scale-90 group-hover:scale-100 transition-transform">
+            <Move className="w-4 h-4 text-[#ff5500] animate-bounce" />
+            <span>DRAG & THROW ME</span>
+          </div>
+        </div>
+
+        {/* Bottom Card Content Info Box */}
+        <div className="relative z-10 p-5 pt-8 text-white flex flex-col justify-end">
+          <p className="text-xs sm:text-sm font-medium leading-relaxed text-gray-200 line-clamp-3 mb-3 text-center sm:text-left drop-shadow">
+            "{service.description}"
+          </p>
+
+          <div className="flex items-end justify-between border-t border-white/20 pt-3">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-none group-hover:text-[#ff7700] transition-colors">
+                {service.title}
+              </h3>
+              <span className="text-[10px] font-semibold text-gray-400 tracking-wider uppercase mt-1 block">
+                {service.subtitle}
+              </span>
+            </div>
+
+            <div className="w-8 h-8 rounded-full bg-[#ff5500] text-black flex items-center justify-center font-bold opacity-0 group-hover:opacity-100 transition-all transform translate-x-2 group-hover:translate-x-0">
+              <ChevronRight className="w-5 h-5 text-white" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function ServicesSection() {
+  const [isDark, setIsDark] = useState(false);
+  const [selectedService, setSelectedService] = useState(null);
+  const [activeCardId, setActiveCardId] = useState(SERVICES_DATA[0].id);
+  const [resetKey, setResetKey] = useState(0);
+
+  const handleReset = () => {
+    setResetKey(prev => prev + 1);
+  };
+
+  return (
+    <div 
+      className={`relative w-full min-h-screen font-sans transition-colors duration-500 overflow-hidden flex flex-col justify-between selection:bg-[#ff5500] selection:text-white ${
+        isDark ? 'bg-[#040814] text-white' : 'bg-[#f4f6fc] text-slate-900'
+      }`}
+    >
+      {/* Background Grid Pattern Overlay */}
+      <div 
+        className={`pointer-events-none absolute inset-0 ${
+          isDark 
+            ? 'bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px] opacity-10' 
+            : 'bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.04]'
+        }`} 
+      />
+
+      {/* Top Floating Header & Controls Bar */}
+      <header className="relative z-40 w-full max-w-7xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff3300] to-[#ff8800] flex items-center justify-center font-black text-white text-xl shadow-lg shadow-[#ff5500]/30">
+            S
+          </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-black tracking-widest uppercase text-[#ff5500]">
+              Our Services
+            </span>
+            <span className="text-lg font-bold tracking-tight">Digital Growth Partner</span>
+          </div>
+        </div>
+
+        <div className="flex items-center space-x-3">
+          <button
+            onClick={handleReset}
+            className={`p-3 rounded-2xl border transition-all flex items-center space-x-2 text-xs font-bold active:scale-95 ${
+              isDark 
+                ? 'bg-white/10 hover:bg-white/20 border-white/20 text-white' 
+                : 'bg-white hover:bg-slate-100 border-slate-300 text-slate-800 shadow-md'
+            }`}
+            title="Reset positions"
+          >
+            <RotateCcw className="w-4 h-4 text-[#ff5500]" />
+            <span className="hidden sm:inline">Reset Cards</span>
+          </button>
+
+          <button
+            onClick={() => setIsDark(!isDark)}
+            className={`p-3 rounded-2xl border transition-all active:scale-95 ${
+              isDark 
+                ? 'bg-white/10 hover:bg-white/20 border-white/20 text-amber-400' 
+                : 'bg-white hover:bg-slate-100 border-slate-300 text-slate-800 shadow-md'
+            }`}
+            title="Toggle theme"
+          >
+            {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5 text-slate-800" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Interactive Stage */}
+      <main className="relative z-20 my-auto w-full max-w-7xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center justify-center">
+        
+        {/* HEADING POSITIONED TOP OF CARDS WITH HIGH Z-INDEX */}
+        <div className="relative w-full text-center pointer-events-none select-none z-10 -mb-16 sm:-mb-24 md:-mb-28">
+          <h1 
+            className="text-[18vw] sm:text-[16vw] md:text-[14vw] font-black tracking-tighter uppercase leading-none drop-shadow-2xl"
+            style={{
+              background: 'linear-gradient(180deg, #ff5500 0%, #ff8800 60%, rgba(255,85,0,0.85) 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            SERVICES
+          </h1>
+        </div>
+
+        {/* INTERACTIVE PHYSICS CARDS CONTAINER */}
+        <div 
+          key={resetKey}
+          className="relative z-10 w-full flex items-center justify-center min-h-[460px] sm:min-h-[500px]"
+        >
+          {/* Floating Instruction Banner */}
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
+            <div className="px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#ff5500]/50 text-gray-200 text-xs font-semibold flex items-center space-x-2 shadow-xl animate-pulse">
+              <Zap className="w-3.5 h-3.5 text-[#ff5500]" />
+              <span>Click or Drag & Toss any card in any direction!</span>
+            </div>
+          </div>
+
+          {/* Stacked Cards Wrapper */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-0 sm:-space-x-16 md:-space-x-20 px-4 max-w-6xl pt-4">
+            {SERVICES_DATA.map((service, index) => (
+              <PhysicsCard
+                key={service.id}
+                service={service}
+                index={index}
+                isDark={isDark}
+                activeCardId={activeCardId}
+                setActiveCardId={setActiveCardId}
+                onSelect={(svc) => setSelectedService(svc)}
+              />
+            ))}
+          </div>
+        </div>
+
+      </main>
+
+      {/* Service Detail Modal Popup */}
+      <AnimatePresence>
+        {selectedService && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedService(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 30 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 30 }}
+              onClick={(e) => e.stopPropagation()}
+              className={`relative w-full max-w-lg rounded-3xl p-6 sm:p-8 border shadow-2xl ${
+                isDark ? 'bg-[#0b1021] border-white/20 text-white' : 'bg-white border-slate-200 text-slate-900'
+              }`}
+            >
+              <button
+                onClick={() => setSelectedService(null)}
+                className="absolute top-5 right-5 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#ff5500] text-white flex items-center justify-center font-bold shadow-lg">
+                  {React.createElement(selectedService.icon, { className: "w-6 h-6" })}
+                </div>
+                <div>
+                  <span className="text-xs font-black uppercase text-[#ff5500] tracking-wider">
+                    {selectedService.badge}
+                  </span>
+                  <h3 className="text-2xl font-black">{selectedService.title}</h3>
+                </div>
+              </div>
+
+              <div className="w-full h-48 rounded-2xl overflow-hidden mb-6 relative">
+                <img 
+                  src={selectedService.image} 
+                  alt={selectedService.title} 
+                  className="w-full h-full object-cover" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
+                  <span className="text-xs font-bold bg-black/60 px-3 py-1 rounded-full backdrop-blur-md">
+                    {selectedService.stats}
+                  </span>
+                </div>
+              </div>
+
+              <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                {selectedService.description} Our specialized team designs tailored execution roadmaps to maximize ROI and elevate your brand presence in competitive markets.
+              </p>
+
+              <div className="flex items-center justify-end space-x-3">
+                <button
+                  onClick={() => setSelectedService(null)}
+                  className="px-5 py-2.5 rounded-full border border-gray-500/30 text-xs font-bold hover:bg-gray-500/10 transition-all"
+                >
+                  Close
+                </button>
+                <button className="px-6 py-2.5 rounded-full bg-[#ff5500] hover:bg-[#e04b00] text-white text-xs font-black uppercase tracking-wider transition-all shadow-lg shadow-[#ff5500]/30 active:scale-95">
+                  Get Started
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

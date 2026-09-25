@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 const servicesList = [
@@ -99,34 +99,36 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
     },
   },
 };
 
 const rowVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 35, scale: 0.98 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.25, 1, 0.5, 1] },
+    scale: 1,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 export default function ServiceListSection() {
-  const [hoveredIndex, setHoveredIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
     <section className="relative w-full bg-[#fffaf5] px-6 py-20 text-zinc-900 lg:px-20 overflow-hidden">
       <div className="mx-auto max-w-5xl">
         
-        {/* LIST CONTAINER WITH SCROLL TRIGGER */}
+        {/* LIST CONTAINER WITH REPEATED SCROLL TRIGGER */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="relative flex flex-col border-t border-zinc-800/80"
+          viewport={{ once: false, margin: "-60px" }}
+          className="relative flex flex-col border-t border-zinc-300"
         >
           {servicesList.map((service, index) => {
             const isHovered = hoveredIndex === index;
@@ -136,17 +138,26 @@ export default function ServiceListSection() {
                 key={service.id}
                 variants={rowVariants}
                 onMouseEnter={() => setHoveredIndex(index)}
-                className="group relative border-b border-zinc-800/80 transition-colors duration-300 hover:bg-orange-500/5"
+                onMouseLeave={() => setHoveredIndex(null)}
+                className="group relative border-b border-zinc-300 transition-colors duration-300 cursor-pointer overflow-visible"
               >
-                {/* FLOATING HOVER GRAPHIC PREVIEW */}
-                <AnimatePresence>
+                {/* ANIMATED BACKGROUND HIGHLIGHT RECTANGLE */}
+                <motion.div
+                  className="absolute inset-0 bg-orange-500/5 rounded-2xl pointer-events-none"
+                  initial={{ opacity: 0, scaleY: 0.8 }}
+                  animate={{ opacity: isHovered ? 1 : 0, scaleY: isHovered ? 1 : 0.8 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                />
+
+                {/* FLOATING HOVER GRAPHIC PREVIEW WITH SPRING ANIMATION */}
+                <AnimatePresence mode="wait">
                   {isHovered && (
                     <motion.div
-                      initial={{ opacity: 0, y: 15, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.9 }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="pointer-events-none absolute right-16 -top-12 z-30 hidden md:block"
+                      initial={{ opacity: 0, y: 15, scale: 0.85, rotate: -3 }}
+                      animate={{ opacity: 1, y: -20, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.85, rotate: 2 }}
+                      transition={{ type: "spring", stiffness: 350, damping: 25 }}
+                      className="pointer-events-none absolute right-24 top-0 z-30 hidden md:block"
                     >
                       {service.graphic}
                     </motion.div>
@@ -154,27 +165,45 @@ export default function ServiceListSection() {
                 </AnimatePresence>
 
                 {/* ROW CONTENT */}
-                <div className="flex items-center justify-between py-6 px-4 cursor-pointer">
-                  {/* TITLE WITH SLIDE ANIMATION */}
-                  <motion.h3
-                    animate={{ x: isHovered ? 12 : 0 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className={`text-2xl font-bold tracking-tight sm:text-3xl transition-colors duration-300 ${
-                      isHovered ? "text-[#ff6500]" : "text-zinc-800"
-                    }`}
-                  >
-                    {service.title}
-                  </motion.h3>
+                <div className="relative z-10 flex items-center justify-between py-7 px-4 sm:px-6">
+                  
+                  {/* LEFT CONTENT: NUMBER + TITLE */}
+                  <div className="flex items-center gap-6 sm:gap-8">
+                    
+                    {/* ANIMATED INDEX NUMBER */}
+                    <motion.span
+                      animate={{
+                        color: isHovered ? "#ff6500" : "#a1a1aa",
+                        scale: isHovered ? 1.1 : 1,
+                      }}
+                      transition={{ duration: 0.3 }}
+                      className="text-sm font-black tracking-widest uppercase font-mono"
+                    >
+                      0{index + 1}
+                    </motion.span>
 
-                  {/* ARROW ICON WITH ROTATION ANIMATION */}
+                    {/* TITLE WITH SLIDE AND COLOR ANIMATION */}
+                    <motion.h3
+                      animate={{ x: isHovered ? 12 : 0 }}
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      className={`text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl transition-colors duration-300 ${
+                        isHovered ? "text-[#ff6500]" : "text-zinc-800"
+                      }`}
+                    >
+                      {service.title}
+                    </motion.h3>
+                  </div>
+
+                  {/* RIGHT ARROW ICON WITH ROTATION AND SCALE ANIMATION */}
                   <motion.div
                     animate={{
                       rotate: isHovered ? 45 : 0,
-                      scale: isHovered ? 1.2 : 1,
+                      scale: isHovered ? 1.25 : 1,
+                      x: isHovered ? 4 : 0,
                     }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     className={`p-2 transition-colors duration-300 ${
-                      isHovered ? "text-[#ff6500]" : "text-zinc-700"
+                      isHovered ? "text-[#ff6500]" : "text-zinc-400"
                     }`}
                   >
                     <svg
@@ -191,6 +220,7 @@ export default function ServiceListSection() {
                       />
                     </svg>
                   </motion.div>
+
                 </div>
               </motion.div>
             );

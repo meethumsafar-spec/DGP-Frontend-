@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
 const allServices = [
@@ -71,6 +71,7 @@ const allServices = [
 export default function OurServicesSection() {
   const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   /*
    * 1. Scroll-Driven Image Center Split
@@ -80,38 +81,43 @@ export default function OurServicesSection() {
     offset: ["start start", "end end"],
   });
 
-  const leftSplitX = useTransform(scrollYProgress, [0.1, 0.75], ["0%", "-100%"]);
-  const rightSplitX = useTransform(scrollYProgress, [0.1, 0.75], ["0%", "100%"]);
-  const splitOpacity = useTransform(scrollYProgress, [0.65, 0.85], [1, 0]);
+  // Adjusted ranges for ultra-smooth curtain opening
+  const leftSplitX = useTransform(scrollYProgress, [0.05, 0.55], ["0%", "-100%"]);
+  const rightSplitX = useTransform(scrollYProgress, [0.05, 0.55], ["0%", "100%"]);
+  const splitOpacity = useTransform(scrollYProgress, [0.45, 0.65], [1, 0]);
 
   /*
-   * 2. Clockwise Auto-Rotation Every 5 Seconds (5000ms Delay)
+   * Next / Prev Circular Handlers
+   */
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % allServices.length);
+  };
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + allServices.length) % allServices.length);
+  };
+
+  /*
+   * 2. Clockwise Auto-Rotation Every 5 Seconds (Pauses on Hover/Touch)
    */
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % allServices.length);
+      handleNext();
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused, activeIndex]);
 
   /*
-   * Position calculator for 3 visible cards
+   * Position calculator for 3 visible circular cards
    */
   const getCardProps = (index) => {
     const total = allServices.length;
-    const diff = (index - activeIndex + total) % total;
+    let diff = (index - activeIndex) % total;
+    if (diff < -Math.floor(total / 2)) diff += total;
+    if (diff > Math.floor(total / 2)) diff -= total;
 
     if (diff === 0) {
-      // Left Side Card
-      return {
-        x: "-105%",
-        y: "30px",
-        scale: 0.9,
-        zIndex: 10,
-        opacity: 1,
-        isCenter: false,
-      };
-    } else if (diff === 1) {
       // CENTER ACTIVE CARD (Orange Background)
       return {
         x: "0%",
@@ -121,20 +127,30 @@ export default function OurServicesSection() {
         opacity: 1,
         isCenter: true,
       };
-    } else if (diff === 2) {
+    } else if (diff === -1) {
+      // Left Side Card
+      return {
+        x: "-105%",
+        y: "30px",
+        scale: 0.9,
+        zIndex: 10,
+        opacity: 0.9,
+        isCenter: false,
+      };
+    } else if (diff === 1) {
       // Right Side Card
       return {
         x: "105%",
         y: "30px",
         scale: 0.9,
         zIndex: 10,
-        opacity: 1,
+        opacity: 0.9,
         isCenter: false,
       };
     } else {
       // Offscreen Hidden Cards
       return {
-        x: diff > 2 ? "180%" : "-180%",
+        x: diff < 0 ? "-180%" : "180%",
         y: "80px",
         scale: 0.7,
         zIndex: 0,
@@ -149,7 +165,11 @@ export default function OurServicesSection() {
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-4 md:px-12">
         
         {/* --- REVEALED SERVICES CONTENT --- */}
-        <div className="relative z-10 flex h-full w-full max-w-7xl flex-col items-center justify-center py-6">
+        <div 
+          className="relative z-10 flex h-full w-full max-w-7xl flex-col items-center justify-center py-6"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           
           {/* Section Header */}
           <div className="text-center mb-8 sm:mb-12">
@@ -161,7 +181,7 @@ export default function OurServicesSection() {
             </p>
           </div>
 
-          {/* CIRCULAR 3-CARD CAROUSEL FRAME */}
+          {/* CIRCULAR 3-CARD CAROUSEL FRAME (DRAG OR CLICK) */}
           <div className="relative flex h-[420px] w-full max-w-xs items-center justify-center sm:max-w-md md:max-w-4xl">
             {allServices.map((service, index) => {
               const cardProps = getCardProps(index);
@@ -169,6 +189,19 @@ export default function OurServicesSection() {
               return (
                 <motion.div
                   key={service.id}
+                  drag={cardProps.isCenter ? "x" : false}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.2}
+                  onDragEnd={(e, { offset, velocity }) => {
+                    if (offset.x < -50 || velocity.x < -300) {
+                      handleNext();
+                    } else if (offset.x > 50 || velocity.x > 300) {
+                      handlePrev();
+                    }
+                  }}
+                  onClick={() => {
+                    if (!cardProps.isCenter) setActiveIndex(index);
+                  }}
                   animate={{
                     x: cardProps.x,
                     y: cardProps.y,
@@ -177,10 +210,11 @@ export default function OurServicesSection() {
                     zIndex: cardProps.zIndex,
                   }}
                   transition={{
-                    duration: 1.2,
-                    ease: [0.16, 1, 0.3, 1], // Ultra-smooth cubic bezier ease
+                    type: "spring",
+                    stiffness: 220,
+                    damping: 24,
                   }}
-                  className={`absolute w-[280px] sm:w-[320px] min-h-[360px] rounded-3xl p-6 shadow-2xl border flex flex-col justify-between items-center text-center transition-colors duration-700 ${
+                  className={`absolute w-[280px] sm:w-[320px] min-h-[360px] rounded-3xl p-6 shadow-2xl border flex flex-col justify-between items-center text-center cursor-grab active:cursor-grabbing select-none transition-colors duration-700 ${
                     cardProps.isCenter
                       ? "bg-[#ff6500] text-white border-[#ff6500] shadow-orange-500/20"
                       : "bg-white text-zinc-900 border-zinc-200"
@@ -243,7 +277,7 @@ export default function OurServicesSection() {
 
         </div>
 
-        {/* --- SPLIT COVER IMAGE OVERLAY (FIXED TEXT VISIBILITY) --- */}
+        {/* --- ORIGINAL SINGLE IMAGE SPLIT COVER OVERLAY --- */}
         <motion.div
           style={{ opacity: splitOpacity }}
           className="pointer-events-none absolute inset-0 z-40 flex h-full w-full overflow-hidden"

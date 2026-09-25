@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 
 const steps = [
   {
@@ -49,10 +49,34 @@ const cardVariants = {
   },
 };
 
-export default function HowWeWorkSection() {
+export default function HowWeWorkSection({ theme = "light" }) {
+  const isDark = theme === "dark";
+
+  // Dynamic Theme Class Styles
+  const bgStyle = isDark 
+    ? "bg-[#040814] text-white selection:bg-[#ffc700] selection:text-[#040814]" 
+    : "bg-[#f8fafc] text-slate-900 selection:bg-[#ff6500] selection:text-white";
+
+  const dotMeshStyle = isDark 
+    ? "bg-[radial-gradient(#1e293b_1px,transparent_1px)] opacity-40" 
+    : "bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] opacity-60";
+
+  const primaryAccent = isDark ? "text-[#ffc700]" : "text-[#ff6500]";
+  const secondaryText = isDark ? "text-slate-300" : "text-slate-600";
+  
+  const cardBgStyle = isDark
+    ? "bg-[#101728]/90 border-[#1e2d4a] text-white hover:border-[#38bdf8]/50 hover:shadow-[0_0_25px_rgba(56,189,248,0.2)]"
+    : "bg-white/90 border-slate-200 text-slate-900 shadow-xl hover:border-[#ff6500]/50 hover:shadow-[0_10px_30px_rgba(255,101,0,0.15)]";
+
+  const cardImageBorder = isDark ? "border-[#1e2d4a]" : "border-slate-200";
+  const svgConnectorStroke = isDark ? "#38bdf8" : "#6366f1";
+
   return (
-    <section className="relative min-h-screen bg-[#0c0a09] px-6 py-24 text-white lg:px-16">
-      <div className="mx-auto max-w-7xl">
+    <section className={`relative min-h-screen px-6 py-24 transition-colors duration-500 lg:px-16 ${bgStyle}`}>
+      {/* Background Dot Grid Mesh Overlay */}
+      <div className={`pointer-events-none absolute inset-0 [background-size:24px_24px] ${dotMeshStyle}`} />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
         
         {/* --- HEADER TITLE & SUBTITLE --- */}
         <motion.div
@@ -64,11 +88,11 @@ export default function HowWeWorkSection() {
         >
           <div>
             <h2 className="text-5xl font-black tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-              <span className="text-[#ff6500]">HOW WE</span>{" "}
-              <span className="text-zinc-600">WORK</span>
+              <span className={primaryAccent}>HOW WE</span>{" "}
+              <span className={isDark ? "text-white" : "text-slate-900"}>WORK</span>
             </h2>
           </div>
-          <p className="max-w-xs text-xs font-semibold tracking-wider text-[#ff6500] uppercase sm:text-sm">
+          <p className={`max-w-xs text-xs font-semibold tracking-wider uppercase sm:text-sm ${primaryAccent}`}>
             Clear strategy. Smart execution. Continuous growth.
           </p>
         </motion.div>
@@ -108,8 +132,8 @@ export default function HowWeWorkSection() {
                     {/* Curved dashed line dipping down */}
                     <path
                       d="M2 4 C 18 2, 36 10, 48 26"
-                      stroke="#ffffff"
-                      strokeOpacity="0.4"
+                      stroke={svgConnectorStroke}
+                      strokeOpacity="0.6"
                       strokeWidth="1.5"
                       strokeDasharray="3 3"
                       fill="none"
@@ -117,8 +141,8 @@ export default function HowWeWorkSection() {
                     {/* Arrowhead pointing downward-right */}
                     <path
                       d="M40 22 L48 27 L48 18"
-                      stroke="#ffffff"
-                      strokeOpacity="0.4"
+                      stroke={svgConnectorStroke}
+                      strokeOpacity="0.8"
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -131,7 +155,7 @@ export default function HowWeWorkSection() {
               <motion.div
                 initial="initial"
                 whileHover="hover"
-                className="group relative flex w-full flex-col overflow-hidden rounded-2xl bg-white text-black shadow-2xl transition-all duration-300"
+                className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 ${cardBgStyle}`}
               >
                 {/* TOP IMAGE TRAY (Expands on hover) */}
                 <motion.div
@@ -140,7 +164,7 @@ export default function HowWeWorkSection() {
                     hover: { height: "180px", opacity: 1 },
                   }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden border-b border-black/10"
+                  className={`overflow-hidden border-b ${cardImageBorder}`}
                 >
                   <img
                     src={step.image}
@@ -151,10 +175,13 @@ export default function HowWeWorkSection() {
 
                 {/* TEXT CONTENT BLOCK */}
                 <div className="flex flex-col justify-center p-6 text-center sm:text-left">
-                  <h3 className="text-xl font-black tracking-tight text-[#ff6500] sm:text-2xl">
+                  <span className={`text-xs font-mono font-bold mb-1 ${primaryAccent}`}>
+                    {step.id}
+                  </span>
+                  <h3 className={`text-xl font-black tracking-tight sm:text-2xl ${primaryAccent}`}>
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-xs font-medium leading-snug text-zinc-600 sm:text-sm">
+                  <p className={`mt-2 text-xs font-medium leading-snug sm:text-sm ${secondaryText}`}>
                     {step.desc}
                   </p>
                 </div>
@@ -169,7 +196,7 @@ export default function HowWeWorkSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-20 max-w-sm text-xs font-semibold leading-relaxed text-[#ff6500] uppercase tracking-wide sm:text-sm"
+          className={`mt-20 max-w-sm text-xs font-semibold leading-relaxed uppercase tracking-wide sm:text-sm ${primaryAccent}`}
         >
           Built around your goals. Refined by data.
           <br />

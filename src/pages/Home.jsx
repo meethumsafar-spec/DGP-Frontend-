@@ -14,6 +14,10 @@ import AngledBannerScrollSection from "../components/AngledBannerScrollSection";
 import { ConnectWithUs } from "../components/ConnectWithUs";
 import Footer from "../components/Footer";
 import WorkWithSection from "../components/WorkWithSection";
+import HeroSection_1 from "../components/HeroSection_1";
+import HeroSection_4 from "../components/HeroSection_4";
+import ServicesSection from "../components/ServicesSection";
+import TeamsSection from "../components/TeamsSection";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -23,12 +27,13 @@ export default function Home() {
   return (
     <main className="bg-[#0c0a09] text-white">
       {/* 1. HERO SECTION (Pinned 250vh Scroll Container) */}
-      <section ref={heroTriggerRef} className="relative h-[250vh]">
+      <section ref={heroTriggerRef} className="relative h-[100vh]">
         <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">
-          <Navbar />
-          <HeroSection />
+          <Navbar theme="white" />
+          {/* <HeroSection /> */}
           {/* Scroll-Tight Marquee tied directly to the Hero Container */}
-          <Marquee triggerRef={heroTriggerRef} />
+          {/* <Marquee triggerRef={heroTriggerRef} /> */}
+          <HeroSection_4 />
         </div>
       </section>
 
@@ -41,13 +46,15 @@ export default function Home() {
       <HowWeWorkSection />
 
       {/* 4. FOURTH SECTION: "OUR SERVICES" (Animates seamlessly after section 3) */}
-      <OurServicesSection />
+      {/* <OurServicesSection /> */}
+      <ServicesSection />
 
       <ServiceListSection />
 
       <ResultsSection />
 
-      <OurTeamSection />
+      {/* <OurTeamSection /> */}
+      <TeamsSection />
 
       <FeedbackSection />
 

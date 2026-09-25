@@ -10,7 +10,8 @@ const stats = [
 
 function Counter({ value, suffix }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  // once: false allows the counter animation to repeat every time it enters the viewport
+  const isInView = useInView(ref, { once: false, margin: "-50px" });
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
@@ -23,6 +24,9 @@ function Counter({ value, suffix }) {
         },
       });
       return () => controls.stop();
+    } else {
+      // Reset value when scrolling away so it animates fresh upon re-entering
+      setDisplayValue(0);
     }
   }, [isInView, value]);
 
@@ -59,11 +63,11 @@ export default function ResultsSection() {
     <section className="relative w-full bg-[#fffaf5] px-6 py-20 text-zinc-900 lg:px-16 overflow-hidden">
       <div className="mx-auto max-w-6xl">
         
-        {/* --- HEADER TITLE & SUBTITLE --- */}
+        {/* --- HEADER TITLE & SUBTITLE (once: false for repeat animation) --- */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: false, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center mb-16"
         >
@@ -76,12 +80,12 @@ export default function ResultsSection() {
           </p>
         </motion.div>
 
-        {/* --- STATS CARDS GRID WITH SCROLL TRIGGER --- */}
+        {/* --- STATS CARDS GRID WITH REPEATED SCROLL TRIGGER --- */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: false, margin: "-80px" }}
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {stats.map((stat) => (
