@@ -32,27 +32,41 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.18,
+      staggerChildren: 0.3, // Sequential 1-by-1 delay
+      delayChildren: 0.1,
     },
   },
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
+  hidden: { opacity: 0, y: 60, scale: 0.92 },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.6,
+      duration: 0.7,
       ease: [0.25, 1, 0.5, 1],
     },
   },
 };
 
+const titleText = "HOW WE WORK";
+const letterVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.05,
+      duration: 0.4,
+    },
+  }),
+};
+
 export default function HowWeWorkSection({ theme = "light" }) {
   const isDark = theme === "dark";
 
-  // Dynamic Theme Class Styles
   const bgStyle = isDark 
     ? "bg-[#040814] text-white selection:bg-[#ffc700] selection:text-[#040814]" 
     : "bg-[#f8fafc] text-slate-900 selection:bg-[#ff6500] selection:text-white";
@@ -73,36 +87,38 @@ export default function HowWeWorkSection({ theme = "light" }) {
 
   return (
     <section className={`relative min-h-screen px-6 py-24 transition-colors duration-500 lg:px-16 ${bgStyle}`}>
-      {/* Background Dot Grid Mesh Overlay */}
       <div className={`pointer-events-none absolute inset-0 [background-size:24px_24px] ${dotMeshStyle}`} />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         
-        {/* --- HEADER TITLE & SUBTITLE --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="mb-20 flex flex-col justify-between gap-4 md:flex-row md:items-end"
-        >
-          <div>
-            <h2 className="text-5xl font-black tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-              <span className={primaryAccent}>HOW WE</span>{" "}
-              <span className={isDark ? "text-white" : "text-slate-900"}>WORK</span>
-            </h2>
-          </div>
-          <p className={`max-w-xs text-xs font-semibold tracking-wider uppercase sm:text-sm ${primaryAccent}`}>
-            Clear strategy. Smart execution. Continuous growth.
-          </p>
-        </motion.div>
+        {/* --- CENTERED TYPING ANIMATION HEADER --- */}
+        <div className="mb-24 text-center">
+          <motion.h2
+            aria-label={titleText}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            className="inline-flex flex-wrap justify-center text-5xl font-black tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+          >
+            {titleText.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                custom={i}
+                variants={letterVariants}
+                className={char === " " ? "mr-4" : primaryAccent}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </motion.h2>
+        </div>
 
-        {/* --- STAIR-STEPPED CARDS GRID WITH DOWNWARD-POINTING TOP ARROWS --- */}
+        {/* --- STAIR-STEPPED CARDS GRID WITH RELIABLE RE-TRIGGER --- */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: false, amount: 0.2 }}
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4"
         >
           {steps.map((step, index) => (
@@ -121,7 +137,13 @@ export default function HowWeWorkSection({ theme = "light" }) {
             >
               {/* CONNECTOR ARROW POINTING DOWNWARDS */}
               {index < steps.length - 1 && (
-                <div className="pointer-events-none absolute -right-6 top-4 hidden z-20 lg:block transform translate-x-1/2">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false }}
+                  transition={{ delay: index * 0.3 + 0.2, duration: 0.4 }}
+                  className="pointer-events-none absolute -right-6 top-4 hidden z-20 lg:block transform translate-x-1/2"
+                >
                   <svg
                     width="54"
                     height="36"
@@ -129,7 +151,6 @@ export default function HowWeWorkSection({ theme = "light" }) {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    {/* Curved dashed line dipping down */}
                     <path
                       d="M2 4 C 18 2, 36 10, 48 26"
                       stroke={svgConnectorStroke}
@@ -138,7 +159,6 @@ export default function HowWeWorkSection({ theme = "light" }) {
                       strokeDasharray="3 3"
                       fill="none"
                     />
-                    {/* Arrowhead pointing downward-right */}
                     <path
                       d="M40 22 L48 27 L48 18"
                       stroke={svgConnectorStroke}
@@ -148,16 +168,15 @@ export default function HowWeWorkSection({ theme = "light" }) {
                       strokeLinejoin="round"
                     />
                   </svg>
-                </div>
+                </motion.div>
               )}
 
-              {/* CARD CONTAINER WITH TOP EXPANDING IMAGE */}
+              {/* CARD CONTAINER */}
               <motion.div
                 initial="initial"
                 whileHover="hover"
                 className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 ${cardBgStyle}`}
               >
-                {/* TOP IMAGE TRAY (Expands on hover) */}
                 <motion.div
                   variants={{
                     initial: { height: 0, opacity: 0 },
@@ -173,7 +192,6 @@ export default function HowWeWorkSection({ theme = "light" }) {
                   />
                 </motion.div>
 
-                {/* TEXT CONTENT BLOCK */}
                 <div className="flex flex-col justify-center p-6 text-center sm:text-left">
                   <span className={`text-xs font-mono font-bold mb-1 ${primaryAccent}`}>
                     {step.id}
@@ -188,19 +206,6 @@ export default function HowWeWorkSection({ theme = "light" }) {
               </motion.div>
             </motion.div>
           ))}
-        </motion.div>
-
-        {/* --- BOTTOM FOOTER TEXT --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className={`mt-20 max-w-sm text-xs font-semibold leading-relaxed uppercase tracking-wide sm:text-sm ${primaryAccent}`}
-        >
-          Built around your goals. Refined by data.
-          <br />
-          Focused on growth.
         </motion.div>
 
       </div>

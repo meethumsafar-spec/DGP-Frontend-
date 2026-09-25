@@ -72,16 +72,50 @@ const SERVICES_DATA = [
   }
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.25,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 60, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: [0.215, 0.61, 0.355, 1],
+    },
+  },
+};
+
+const titleText = "SERVICES";
+const letterVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.06,
+      duration: 0.4,
+    },
+  }),
+};
+
 function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActiveCardId }) {
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Motion values for smooth throw & elastic bounce back
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  // Elastic spring configurations for returning back smoothly
   const springConfig = { damping: 18, stiffness: 220, mass: 0.8 };
   const springX = useSpring(x, springConfig);
   const springY = useSpring(y, springConfig);
@@ -100,31 +134,15 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
     y.set(0);
   };
 
-  // Determine initial slide direction based on index (Left side cards come from left, Right side cards from right)
-  const isLeftSide = index < SERVICES_DATA.length / 2;
-  const initialX = isLeftSide ? -120 : 120;
-
   return (
     <motion.div
       ref={cardRef}
+      variants={cardVariants}
       style={{
         x: springX,
         y: springY,
         rotate: service.rotation,
         zIndex: isDragging ? 50 : isHovered ? 40 : 10 + index,
-      }}
-      initial={{ opacity: 0, x: initialX, y: 50, scale: 0.8, rotate: 0 }}
-      animate={{ 
-        opacity: 1, 
-        x: 0,
-        y: service.offsetY, 
-        scale: isDragging ? 1.08 : isHovered ? 1.05 : 1,
-        rotate: service.rotation,
-      }}
-      transition={{
-        duration: 0.7,
-        delay: index * 0.1,
-        ease: [0.215, 0.61, 0.355, 1],
       }}
       drag
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
@@ -137,7 +155,6 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
       onClick={() => !isDragging && onSelect(service)}
       className="relative cursor-grab active:cursor-grabbing w-[270px] sm:w-[310px] md:w-[330px] h-[380px] sm:h-[420px] rounded-[32px] p-2 sm:p-3 select-none flex-shrink-0 transition-shadow duration-300 group"
     >
-      {/* Outer Glowing Border Framing */}
       <div 
         className={`relative w-full h-full rounded-[26px] overflow-hidden flex flex-col justify-between border transition-all duration-300 shadow-2xl ${
           isDark 
@@ -145,7 +162,6 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
             : 'bg-white border-slate-200/90 shadow-[0_20px_50px_rgba(255,85,0,0.12)]'
         } ${isHovered || isDragging ? 'border-[#ff5500] shadow-[0_0_35px_rgba(255,85,0,0.45)]' : ''}`}
       >
-        {/* Background Artwork Image with Overlay Gradient */}
         <div className="absolute inset-0 z-0">
           <img 
             src={service.image} 
@@ -155,7 +171,6 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90" />
         </div>
 
-        {/* Top Header Glass pill badge & Floating Icon */}
         <div className="relative z-10 p-4 flex items-center justify-between">
           <div className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold tracking-widest uppercase flex items-center space-x-1.5 shadow-lg">
             <span className="w-2 h-2 rounded-full bg-[#ff5500] animate-pulse" />
@@ -167,7 +182,6 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
           </div>
         </div>
 
-        {/* Center Grab Indicator */}
         <div className={`absolute inset-0 z-10 flex items-center justify-center pointer-events-none transition-opacity duration-300 ${isHovered || isDragging ? 'opacity-100' : 'opacity-0'}`}>
           <div className="px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-[#ff5500]/50 text-white text-xs font-black tracking-wider flex items-center space-x-2 shadow-2xl scale-90 group-hover:scale-100 transition-transform">
             <Move className="w-4 h-4 text-[#ff5500] animate-bounce" />
@@ -175,7 +189,6 @@ function PhysicsCard({ service, index, isDark, onSelect, activeCardId, setActive
           </div>
         </div>
 
-        {/* Bottom Card Content Info Box */}
         <div className="relative z-10 p-5 pt-8 text-white flex flex-col justify-end">
           <p className="text-xs sm:text-sm font-medium leading-relaxed text-gray-200 line-clamp-3 mb-3 text-center sm:text-left drop-shadow">
             "{service.description}"
@@ -217,7 +230,6 @@ export default function ServicesSection() {
         isDark ? 'bg-[#040814] text-white' : 'bg-[#f4f6fc] text-slate-900'
       }`}
     >
-      {/* Background Grid Pattern Overlay */}
       <div 
         className={`pointer-events-none absolute inset-0 ${
           isDark 
@@ -226,7 +238,6 @@ export default function ServicesSection() {
         }`} 
       />
 
-      {/* Top Floating Header & Controls Bar */}
       <header className="relative z-40 w-full max-w-7xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff3300] to-[#ff8800] flex items-center justify-center font-black text-white text-xl shadow-lg shadow-[#ff5500]/30">
@@ -268,29 +279,39 @@ export default function ServicesSection() {
         </div>
       </header>
 
-      {/* Main Interactive Stage */}
       <main className="relative z-20 my-auto w-full max-w-7xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center justify-center">
         
-        {/* HEADING POSITIONED TOP OF CARDS WITH HIGH Z-INDEX */}
+        {/* --- CENTERED TYPING ANIMATION HEADER --- */}
         <div className="relative w-full text-center pointer-events-none select-none z-10 -mb-16 sm:-mb-24 md:-mb-28">
-          <h1 
-            className="text-[18vw] sm:text-[16vw] md:text-[14vw] font-black tracking-tighter uppercase leading-none drop-shadow-2xl"
-            style={{
-              background: 'linear-gradient(180deg, #ff5500 0%, #ff8800 60%, rgba(255,85,0,0.85) 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
+          <motion.h1 
+            aria-label={titleText}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.5 }}
+            className="inline-flex flex-wrap justify-center text-[18vw] sm:text-[16vw] md:text-[14vw] font-black tracking-tighter uppercase leading-none drop-shadow-2xl"
           >
-            SERVICES
-          </h1>
+            {titleText.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                custom={i}
+                variants={letterVariants}
+                style={{
+                  background: 'linear-gradient(180deg, #ff5500 0%, #ff8800 60%, rgba(255,85,0,0.85) 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                {char}
+              </motion.span>
+            ))}
+          </motion.h1>
         </div>
 
-        {/* INTERACTIVE PHYSICS CARDS CONTAINER */}
+        {/* --- INTERACTIVE PHYSICS CARDS CONTAINER WITH STAGGER --- */}
         <div 
           key={resetKey}
           className="relative z-10 w-full flex items-center justify-center min-h-[460px] sm:min-h-[500px]"
         >
-          {/* Floating Instruction Banner */}
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
             <div className="px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#ff5500]/50 text-gray-200 text-xs font-semibold flex items-center space-x-2 shadow-xl animate-pulse">
               <Zap className="w-3.5 h-3.5 text-[#ff5500]" />
@@ -298,8 +319,13 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          {/* Stacked Cards Wrapper */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-0 sm:-space-x-16 md:-space-x-20 px-4 max-w-6xl pt-4">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.2 }}
+            className="flex flex-wrap items-center justify-center gap-2 sm:gap-0 sm:-space-x-16 md:-space-x-20 px-4 max-w-6xl pt-4"
+          >
             {SERVICES_DATA.map((service, index) => (
               <PhysicsCard
                 key={service.id}
@@ -311,12 +337,11 @@ export default function ServicesSection() {
                 onSelect={(svc) => setSelectedService(svc)}
               />
             ))}
-          </div>
+          </motion.div>
         </div>
 
       </main>
 
-      {/* Service Detail Modal Popup */}
       <AnimatePresence>
         {selectedService && (
           <motion.div
