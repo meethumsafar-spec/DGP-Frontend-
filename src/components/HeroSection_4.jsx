@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import DGP_LOGO from '../assets/logo.png';
-import Video_1 from '../assets/videos/Video-2.mp4';
+import Video_1 from '../assets/videos/video-2.mp4';
 
 // Animation Variants
 const fadeInUp = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import Header from './Navbar';
-import Video_1 from '../assets/videos/Video-1.mp4';
+import Video_1 from '../assets/videos/video-1.mp4';
 
 export default function HeroSection_3() {
   const tickerItems = [
