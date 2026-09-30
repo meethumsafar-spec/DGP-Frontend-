@@ -5,7 +5,7 @@ import logo from "../assets/logo.png";
 import logoDark from "../assets/logo-dark.png";
 
 const navItems = [
-  { name: "Home", href: "#home" },
+  { name: "Home", href: "/" },
   { name: "About", href: "#about" },
   { name: "Services", href: "#services" },
   { name: "Work", href: "#work" },
@@ -58,7 +58,7 @@ export default function Navbar({ theme = "dark" }) {
         </motion.a>
 
         {/* ================= DESKTOP GLASS NAVIGATION ================= */}
-        <nav className={`absolute left-1/2 hidden h-[48px] w-[390px] -translate-x-1/2 items-center rounded-full border px-1.5 backdrop-blur-xl backdrop-saturate-150 md:flex lg:h-[50px] lg:w-[450px] lg:px-2 xl:h-[52px] xl:w-[500px] ${navBg}`}>
+        <nav className={`absolute left-1/2 hidden h-[48px] w-[390px] -translate-x-1/2 items-center rounded-full border px-1 py-1 backdrop-blur-xl backdrop-saturate-150 md:flex lg:h-[50px] lg:w-[450px] lg:px-2 xl:h-[52px] xl:w-[500px] ${navBg}`}>
           {/* Glass Highlight Overlay */}
           <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.14] to-transparent" />
 
