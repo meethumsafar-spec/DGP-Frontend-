@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Video_1 from '../../assets/videos/video-2.mp4';
 import LineButton, { fadeInUp } from '../LineButton';
@@ -9,74 +9,90 @@ const staggerContainer = {
     opacity: 1,
     transition: {
       staggerChildren: 0.18,
-      delayChildren: 0.1
-    }
-  }
+      delayChildren: 0.1,
+    },
+  },
 };
 
-export default function HeroSection_1() {
+const HeroSection_1 = ({ onEnd, isActive }) => {
+  const videoRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Trigger lazy loading of the video source once the section mounts
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 100); // slight delay to prioritize initial page render & suspense fallback
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Control playback based on active slide state
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isActive && isLoaded) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isActive, isLoaded]);
+
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#e5e7eb] text-black font-sans select-none flex flex-col justify-between">
-      
-      {/* Background Video Layer */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          webkit-playsinline="true"
-          preload="auto"
-          className="w-full h-full object-cover opacity-100"
-        >
-          <source src={Video_1} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+    <div className="relative flex h-screen w-screen select-none flex-col justify-between overflow-hidden bg-[#e5e7eb] font-sans text-black">
+      <div className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden">
+        {isLoaded && (
+          <video
+            ref={videoRef}
+            muted
+            playsInline
+            preload="auto"
+            onEnded={onEnd}
+            className="h-full w-full object-cover opacity-100"
+          >
+            <source src={Video_1} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
       </div>
 
-      {/* ================= HERO CONTENT SECTION ================= */}
-      <motion.div 
+      <motion.div
         variants={staggerContainer}
         initial="hidden"
         animate="visible"
-        className="relative z-20 w-full max-w-7xl mx-auto px-6 md:px-12 pb-12 md:pb-16 pointer-events-auto mt-auto"
+        className="relative z-20 mx-auto mt-auto w-full max-w-7xl px-6 pb-12 md:px-12 md:pb-16"
       >
-        
-        {/* SINGLE INLINE CONTAINER FOR EXACT FLOW */}
-        <div className="w-full mb-6 text-left">
-          
-          {/* First Line Heading */}
-          <motion.span 
+        <div className="mb-6 w-full text-left">
+          <motion.span
             variants={fadeInUp}
-            className="block text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-black text-black tracking-tight leading-none mb-1"
+            className="mb-1 block text-5xl font-black leading-none tracking-tight text-black sm:text-6xl md:text-7xl lg:text-[76px]"
           >
             Digital Marketing
           </motion.span>
-
-          {/* Second Line: "Agency" + Paragraph Flowing Inline Beside It */}
-          <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8 pt-2">
-            <motion.span 
+          <div className="flex flex-col gap-4 pt-2 md:flex-row md:items-baseline md:gap-8">
+            <motion.span
               variants={fadeInUp}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-black text-black tracking-tight leading-none"
+              className="text-5xl font-black leading-none tracking-tight text-black sm:text-6xl md:text-7xl lg:text-[76px]"
             >
               Agency
             </motion.span>
-
-            {/* Paragraph Text Positioned Right Beside "Agency" */}
-            <motion.p 
+            <motion.p
               variants={fadeInUp}
-              className="max-w-md text-black text-xs md:text-[13px] font-bold leading-relaxed tracking-tight"
+              className="max-w-md text-xs font-bold leading-relaxed tracking-tight text-black md:text-[13px]"
             >
-              Transform your online presence with a Digital Growth Partner! We use new ways to enhance your brand through our professional Web Design & Development Service your brand, engage your audience, and achieve measurable outcomes. Let's start your journey to digital success!
+              Transform your online presence with a Digital Growth Partner! We use
+              new ways to enhance your brand through our professional Web Design
+              & Development Service your brand, engage your audience, and
+              achieve measurable outcomes. Let&apos;s start your journey to digital
+              success!
             </motion.p>
           </div>
-
         </div>
-
         <LineButton />
-
       </motion.div>
-
     </div>
   );
-}
+};
+
+export default HeroSection_1;

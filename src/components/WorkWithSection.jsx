@@ -35,21 +35,22 @@ const LOGOS = [
   }
 ];
 
-export default function WorkWithSectionDark() {
+export default function WorkWithSection({ isDark = false }) {
   // Triplicated arrays to ensure smooth, uninterrupted infinite scrolling
   const row1Logos = [...LOGOS, ...LOGOS, ...LOGOS];
   const row2Logos = [...LOGOS, ...LOGOS, ...LOGOS];
 
   return (
-    <section className="relative w-full bg-[#070503] text-white py-20 px-4 overflow-hidden select-none">
-      {/* Dark Subtle Diagonal Orange Stripes */}
+    <section className={`relative w-full py-20 px-4 overflow-hidden select-none transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
+      
+      {/* Subtle Diagonal Stripes (Orange for dark mode, subtle neutral/gray for light mode) */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-[0.04]"
         style={{
           backgroundImage: `repeating-linear-gradient(
             -45deg,
-            #ff5500,
-            #ff5500 40px,
+            ${isDark ? '#ff5500' : '#000000'},
+            ${isDark ? '#ff5500' : '#000000'} 40px,
             transparent 40px,
             transparent 80px
           )`
@@ -61,28 +62,28 @@ export default function WorkWithSectionDark() {
         <h2 className="text-6xl md:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#FF5100] via-[#FF6A13] to-[#FF8C38]">
           WORK WITH
         </h2>
-        <p className="text-zinc-400 font-medium mt-3 text-sm md:text-base tracking-wider">
-          Let's build something impactful together.
+        <p className={`font-medium mt-3 text-sm md:text-base tracking-wider ${isDark ? 'text-zinc-400' : 'text-neutral-600'}`}>
+          Let&apos;s build something impactful together.
         </p>
       </div>
 
-      {/* Marquee Containers with Alpha Dark Edge Masks */}
+      {/* Marquee Containers with Alpha Edge Masks */}
       <div className="relative z-10 flex flex-col gap-10 max-w-7xl mx-auto">
         
         {/* ROW 1: Infinite Scroll LEFT */}
-        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]">
+        <div className={`relative w-full overflow-hidden flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
           <div className="flex gap-8 w-max animate-scroll-left hover:[animation-play-state:paused]">
             {row1Logos.map((item, index) => (
-              <LogoCard key={`r1-${index}`} name={item.name} icon={item.icon} />
+              <LogoCard key={`r1-${index}`} name={item.name} icon={item.icon} isDark={isDark} />
             ))}
           </div>
         </div>
 
         {/* ROW 2: Infinite Scroll RIGHT */}
-        <div className="relative w-full overflow-hidden flex [mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]">
+        <div className={`relative w-full overflow-hidden flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
           <div className="flex gap-8 w-max animate-scroll-right hover:[animation-play-state:paused]">
             {row2Logos.map((item, index) => (
-              <LogoCard key={`r2-${index}`} name={item.name} icon={item.icon} />
+              <LogoCard key={`r2-${index}`} name={item.name} icon={item.icon} isDark={isDark} />
             ))}
           </div>
         </div>
@@ -121,12 +122,16 @@ export default function WorkWithSectionDark() {
   );
 }
 
-// Single Dark Card Component
-function LogoCard({ name, icon }) {
+// Single Card Component adapting to isDark prop
+function LogoCard({ name, icon, isDark }) {
   return (
     <div className="flex flex-col items-center justify-center w-40 md:w-48 group cursor-pointer">
-      {/* Fully dark circle container with glowing hover effect */}
-      <div className="w-24 h-24 md:w-28 md:h-28 rounded-full border border-zinc-800/80 bg-[#120e0a] shadow-lg flex items-center justify-center p-4 transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF5100]/60 group-hover:shadow-[0_0_25px_rgba(255,81,0,0.35)]">
+      {/* Circle container adapting styles based on theme */}
+      <div className={`w-24 h-24 md:w-28 md:h-28 rounded-full border flex items-center justify-center p-4 transition-all duration-300 group-hover:scale-105 group-hover:border-[#FF5100]/60 ${
+        isDark 
+          ? 'border-zinc-800/80 bg-[#120e0a] shadow-lg group-hover:shadow-[0_0_25px_rgba(255,81,0,0.35)]' 
+          : 'border-neutral-200 bg-white shadow-md group-hover:shadow-[0_0_20px_rgba(255,81,0,0.15)]'
+      }`}>
         <img 
           src={icon} 
           alt={name} 
@@ -134,8 +139,10 @@ function LogoCard({ name, icon }) {
         />
       </div>
       
-      {/* Dark mode text */}
-      <span className="text-xs font-medium text-zinc-400 text-center mt-3 line-clamp-2 px-2 group-hover:text-[#FF5100] transition-colors">
+      {/* Text style switching */}
+      <span className={`text-xs font-medium text-center mt-3 line-clamp-2 px-2 group-hover:text-[#FF5100] transition-colors ${
+        isDark ? 'text-zinc-400' : 'text-neutral-700'
+      }`}>
         {name}
       </span>
     </div>

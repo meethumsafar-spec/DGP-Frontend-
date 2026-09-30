@@ -15,10 +15,13 @@ import { ConnectWithUs } from "../components/ConnectWithUs";
 import Footer from "../components/Footer";
 import WorkWithSection from "../components/WorkWithSection";
 import HeroSection_1 from "../components/hero/HeroSection_1";
+import HeroSection_2 from "../components/hero/HeroSection_2";
+import HeroSection_3 from "../components/hero/HeroSection_3";
 import ServicesSection from "../components/ServicesSection";
 import TeamsSection from "../components/TeamsSection";
 import DigitalOrbitSection from "../components/DigitalOrbitSection";
 import BusinessModelSection from "../components/BusinessModelSection";
+import HeroContainer from "../components/hero/HeroContainer";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -31,10 +34,7 @@ export default function Home() {
       <section ref={heroTriggerRef} className="relative h-[100vh]">
         <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">
           <Navbar theme="white" />
-          {/* <HeroSection /> */}
-          {/* Scroll-Tight Marquee tied directly to the Hero Container */}
-          {/* <Marquee triggerRef={heroTriggerRef} /> */}
-          <HeroSection_1 />
+          <HeroContainer />
         </div>
       </section>
 

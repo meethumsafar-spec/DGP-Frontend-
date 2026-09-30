@@ -238,47 +238,6 @@ export default function ServicesSection() {
         }`} 
       />
 
-      <header className="relative z-40 w-full max-w-7xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff3300] to-[#ff8800] flex items-center justify-center font-black text-white text-xl shadow-lg shadow-[#ff5500]/30">
-            S
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xs font-black tracking-widest uppercase text-[#ff5500]">
-              Our Services
-            </span>
-            <span className="text-lg font-bold tracking-tight">Digital Growth Partner</span>
-          </div>
-        </div>
-
-        <div className="flex items-center space-x-3">
-          <button
-            onClick={handleReset}
-            className={`p-3 rounded-2xl border transition-all flex items-center space-x-2 text-xs font-bold active:scale-95 ${
-              isDark 
-                ? 'bg-white/10 hover:bg-white/20 border-white/20 text-white' 
-                : 'bg-white hover:bg-slate-100 border-slate-300 text-slate-800 shadow-md'
-            }`}
-            title="Reset positions"
-          >
-            <RotateCcw className="w-4 h-4 text-[#ff5500]" />
-            <span className="hidden sm:inline">Reset Cards</span>
-          </button>
-
-          <button
-            onClick={() => setIsDark(!isDark)}
-            className={`p-3 rounded-2xl border transition-all active:scale-95 ${
-              isDark 
-                ? 'bg-white/10 hover:bg-white/20 border-white/20 text-amber-400' 
-                : 'bg-white hover:bg-slate-100 border-slate-300 text-slate-800 shadow-md'
-            }`}
-            title="Toggle theme"
-          >
-            {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5 text-slate-800" />}
-          </button>
-        </div>
-      </header>
-
       <main className="relative z-20 my-auto w-full max-w-7xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center justify-center">
         
         {/* --- CENTERED TYPING ANIMATION HEADER --- */}

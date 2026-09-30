@@ -1,46 +1,90 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Video_2 from '../../assets/videos/video-3.mp4';
 import LineButton from '../LineButton';
 
-function HeroSection_2() {
+const HeroSection_2 = ({ onEnd, isActive }) => {
   const videoRef = useRef(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
+  // Lazy load the video element shortly after the component mounts
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Manage video playback based on slide activation
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    video.muted = true;
-    video.playsInline = true;
-    video.loop = true;
-    video.play().catch(() => {});
-  }, []);
+
+    if (isActive && isLoaded) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isActive, isLoaded]);
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#e5e7eb] text-black font-sans select-none flex flex-col justify-end">
-      
-      {/* Background Video Layer */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="w-full h-full object-cover opacity-100"
+    <div className="relative flex h-screen w-screen select-none flex-col justify-between overflow-hidden bg-[#e5e7eb] font-sans text-black">
+      <div className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden">
+        {isLoaded && (
+          <video
+            ref={videoRef}
+            muted
+            playsInline
+            preload="auto"
+            onEnded={onEnd}
+            className="h-full w-full object-cover opacity-100"
+          >
+            <source src={Video_2} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        )}
+      </div>
+
+      <div className="relative z-20 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 lg:px-16">
+        <div className="my-auto flex max-w-3xl flex-col items-start gap-3 pt-4">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl font-extrabold leading-[1.05] tracking-tight text-[#ff5722] drop-shadow-sm sm:text-6xl lg:text-[68px]"
+          >
+            Your Brand Deserves <br /> More Growth.
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.2,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="pt-2 text-base font-semibold tracking-wide text-neutral-900 sm:text-lg"
+          >
+            Let&apos;s turn visibility into measurable growth.
+          </motion.p>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.4,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="flex w-full items-center pb-2"
         >
-          <source src={Video_2} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+          <LineButton />
+        </motion.div>
       </div>
-
-      {/* Foreground Content Area */}
-      <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-8 sm:pb-12 flex flex-col gap-4">
-        <LineButton />
-      </div>
-
     </div>
   );
-}
+};
 
 export default HeroSection_2;

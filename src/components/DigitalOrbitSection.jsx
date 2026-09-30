@@ -3,6 +3,7 @@ import {
   Globe, Smartphone, Palette, Database, Cloud, Lock, 
   Cpu, Terminal, Layers, Layout, Server, Zap, Shield, FileText, Settings
 } from "lucide-react";
+import { motion } from "framer-motion";
 import {useEffect, useRef, useState, useCallback} from "react";
 import ManVideo from "../assets/standing-man.mp4";
 
@@ -30,11 +31,66 @@ const services = [
 ];
 
 const personLabels = [
-  { text: "Web & App Development", className: "right-[15%] top-[18%] z-10" },
-  { text: "Digital Marketing", className: "right-[2%] top-[38%] z-30" },
-  { text: "Social Media Marketing", className: "right-[25%] top-[58%] z-10" },
+  { text: "SEO", className: "right-[55%] top-[20%] z-30" },
+  { text: "Web & App Development", className: "right-[5%] top-[23%] z-30" },
+  { text: "Digital Marketing", className: "right-[8%] top-[38%] z-30" },
+  { text: "Social Media Marketing", className: "right-[10%] top-[53%] z-30" },
   { text: "Google ADS", className: "left-[28%] top-[48%] z-30" },
 ];
+
+function BackgroundPattern({ isDark }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <motion.div
+        className="absolute inset-0 flex flex-wrap items-center justify-around opacity-40"
+        animate={{
+          x: ["0%", "1.5%", "-1.5%", "0%"],
+          y: ["0%", "-1.5%", "1.5%", "0%"],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <svg className="w-full h-full absolute inset-0" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="bhagwa-dot-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+              <circle
+                cx="28"
+                cy="28"
+                r="1.75"
+                className={isDark ? "fill-amber-500/40" : "fill-orange-600/30"}
+              />
+              <path
+                d="M 28 28 L 84 28 M 28 28 L 28 84"
+                fill="none"
+                stroke={isDark ? "rgba(245, 130, 32, 0.12)" : "rgba(234, 88, 12, 0.08)"}
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#bhagwa-dot-grid)" />
+        </svg>
+      </motion.div>
+
+      <motion.div
+        className={`absolute -top-12 left-1/4 w-80 h-80 rounded-full blur-[110px] pointer-events-none ${
+          isDark ? "bg-amber-500/15" : "bg-orange-600/10"
+        }`}
+        animate={{
+          scale: [1, 1.25, 1],
+          opacity: [0.35, 0.6, 0.35],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+    </div>
+  );
+}
 
 const DigitalOrbitSection = () => {
   const sectionRef = useRef(null);
@@ -128,6 +184,7 @@ const DigitalOrbitSection = () => {
       onMouseDown={handleMouseDown}
       className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-28 cursor-grab active:cursor-grabbing"
     >
+      <BackgroundPattern isDark={false} />
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="relative min-h-[520px] lg:min-h-[560px]">
           <div className="absolute inset-0 flex items-center justify-between">

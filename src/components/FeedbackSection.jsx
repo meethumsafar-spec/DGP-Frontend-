@@ -219,11 +219,6 @@ export default function FeedbackSection() {
               <span className="h-2 w-2 rounded-full bg-orange-600 animate-ping" />
               <span className="uppercase tracking-wider">Scroll Down to Explore</span>
             </div>
-            <div className="hidden sm:flex items-center gap-2 bg-white/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/50">
-              <ChevronLeft className="h-4 w-4" />
-              <span>Horizontal Scroll Track</span>
-              <ChevronRight className="h-4 w-4" />
-            </div>
           </div>
 
           {/* DIAGONAL STRIPES ACCENT AT BOTTOM */}
