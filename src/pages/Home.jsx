@@ -14,10 +14,11 @@ import AngledBannerScrollSection from "../components/AngledBannerScrollSection";
 import { ConnectWithUs } from "../components/ConnectWithUs";
 import Footer from "../components/Footer";
 import WorkWithSection from "../components/WorkWithSection";
-import HeroSection_1 from "../components/HeroSection_1";
-import HeroSection_4 from "../components/HeroSection_4";
+import HeroSection_1 from "../components/hero/HeroSection_1";
 import ServicesSection from "../components/ServicesSection";
 import TeamsSection from "../components/TeamsSection";
+import DigitalOrbitSection from "../components/DigitalOrbitSection";
+import BusinessModelSection from "../components/BusinessModelSection";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -33,13 +34,14 @@ export default function Home() {
           {/* <HeroSection /> */}
           {/* Scroll-Tight Marquee tied directly to the Hero Container */}
           {/* <Marquee triggerRef={heroTriggerRef} /> */}
-          <HeroSection_4 />
+          <HeroSection_1 />
         </div>
       </section>
 
       {/* 2. SECOND SECTION: 3D Object & Image Reveal (Pinned 250vh Scroll Container) */}
       <section ref={nextSectionTriggerRef} className="relative">
-        <InteractiveScrollSection triggerRef={nextSectionTriggerRef} />
+        {/* <InteractiveScrollSection triggerRef={nextSectionTriggerRef} /> */}
+        <DigitalOrbitSection triggerRef={nextSectionTriggerRef} />
       </section>
 
       {/* 3. THIRD SECTION: "HOW WE WORKS" PROCESS (Animates seamlessly after section 2) */}
@@ -52,6 +54,8 @@ export default function Home() {
       <ServiceListSection />
 
       <ResultsSection />
+
+      <BusinessModelSection />
 
       {/* <OurTeamSection /> */}
       <TeamsSection />
