@@ -1,20 +1,22 @@
 import { motion, useInView, animate } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 
 const stats = [
-  { id: 1, value: 100, suffix: "+", label: "Projects Delivered" },
-  { id: 2, value: 15, suffix: "+", label: "Years Experience" },
-  { id: 3, value: 10, suffix: "+", label: "Global Awards" },
-  { id: 4, value: 5, suffix: " ★★★★★", label: "Client Rating" },
+  { id: 1, value: 2000, suffix: "+", label: "Projects Delivered" },
+  { id: 2, value: 10, suffix: "+", label: "Years Experience" },
+  { id: 3, value: 92, suffix: "%", label: "Client Retention" },
+  { id: 4, value: "4.7", suffix: "", label: "Client Rating", isStatic: true, isRating: true },
 ];
 
-function Counter({ value, suffix }) {
+function Counter({ value, suffix, isStatic, isRating }) {
   const ref = useRef(null);
-  // once: false allows the counter animation to repeat every time it enters the viewport
   const isInView = useInView(ref, { once: false, margin: "-50px" });
-  const [displayValue, setDisplayValue] = useState(0);
+  const [displayValue, setDisplayValue] = useState(isStatic ? value : 0);
 
   useEffect(() => {
+    if (isStatic) return; // Skip animation for static values
+
     if (isInView) {
       const controls = animate(0, value, {
         duration: 2,
@@ -25,16 +27,29 @@ function Counter({ value, suffix }) {
       });
       return () => controls.stop();
     } else {
-      // Reset value when scrolling away so it animates fresh upon re-entering
       setDisplayValue(0);
     }
-  }, [isInView, value]);
+  }, [isInView, value, isStatic]);
 
   return (
-    <span ref={ref} className="text-4xl font-extrabold sm:text-5xl text-[#ff6500]">
-      {displayValue}
-      {suffix}
-    </span>
+    <div ref={ref} className="flex flex-col items-center justify-center">
+      <div className="flex items-center gap-1.5">
+        <span className="text-4xl font-extrabold sm:text-5xl text-[#ff6500]">
+          {displayValue}
+          {suffix}
+        </span>
+      </div>
+      
+      {isRating && (
+        <div className="flex items-center gap-1 mt-2 text-amber-500">
+          <FaStar className="w-5 h-5" />
+          <FaStar className="w-5 h-5" />
+          <FaStar className="w-5 h-5" />
+          <FaStar className="w-5 h-5" />
+          <FaStarHalfAlt className="w-5 h-5" />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -63,7 +78,7 @@ export default function ResultsSection() {
     <section className="relative w-full bg-[#fffaf5] px-6 py-20 text-zinc-900 lg:px-16 overflow-hidden">
       <div className="mx-auto max-w-6xl">
         
-        {/* --- HEADER TITLE & SUBTITLE (once: false for repeat animation) --- */}
+        {/* --- HEADER TITLE & SUBTITLE --- */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +95,7 @@ export default function ResultsSection() {
           </p>
         </motion.div>
 
-        {/* --- STATS CARDS GRID WITH REPEATED SCROLL TRIGGER --- */}
+        {/* --- STATS CARDS GRID --- */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -95,7 +110,12 @@ export default function ResultsSection() {
               whileHover={{ y: -6, scale: 1.02 }}
               className="flex flex-col items-center justify-center rounded-2xl border-2 border-[#ff6500] bg-white p-6 text-center shadow-lg transition-shadow duration-300 hover:shadow-orange-500/15"
             >
-              <Counter value={stat.value} suffix={stat.suffix} />
+              <Counter 
+                value={stat.value} 
+                suffix={stat.suffix} 
+                isStatic={stat.isStatic} 
+                isRating={stat.isRating} 
+              />
               <p className="mt-2 text-xs font-bold tracking-wide text-zinc-600 uppercase sm:text-sm">
                 {stat.label}
               </p>
