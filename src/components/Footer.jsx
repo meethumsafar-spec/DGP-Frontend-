@@ -82,20 +82,20 @@ const socialLinks = [
 ];
 
 const companyLinks = [
-  { name: "Home", href: "#", visible: true },
-  { name: "About Us", href: "#", visible: true },
-  { name: "Blogs", href: "#", visible: true },
-  { name: "FAQs", href: "#", visible: true },
-  { name: "Contact Us", href: "#", visible: true },
+  { name: "Home", href: "/", visible: true },
+  { name: "About Us", href: "/about-us", visible: true },
+  { name: "Blogs", href: "/blogs", visible: true },
+  { name: "FAQs", href: "/faqs", visible: true },
+  { name: "Contact Us", href: "/contact-us", visible: true },
 ];
 
 const services = [
-  { name: "SEO", href: "#", visible: true },
-  { name: "Local SEO", href: "#", visible: true },
-  { name: "Web Design & Development", href: "#", visible: true },
-  { name: "PPC (Google Ads)", href: "#", visible: true },
-  { name: "Social Media Marketing", href: "#", visible: true },
-  { name: "Link Building", href: "#", visible: true },
+  { name: "SEO", href: "/services/seo-service", visible: true },
+  { name: "Local SEO", href: "/services/local-seo-service", visible: true },
+  { name: "Web Design & Development", href: "/services/web-design-development", visible: true },
+  { name: "PPC (Google Ads)", href: "/services/ppc-google-ads", visible: true },
+  { name: "Social Media Marketing", href: "/services/social-media-marketing", visible: true },
+  { name: "Link Building", href: "/services/link-building", visible: true },
 ];
 
 export default function Footer() {
