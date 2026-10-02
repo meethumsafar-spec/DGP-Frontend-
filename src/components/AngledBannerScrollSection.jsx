@@ -199,7 +199,7 @@ export default function AngledBannerAndConnectSection({ isDark = false }) {
       <div className={`relative z-50 border-y py-0 overflow-hidden backdrop-blur-md shadow-lg transition-colors duration-500 ${isDark ? 'bg-zinc-900/90 border-zinc-800/80' : 'bg-neutral-100/90 border-neutral-200'}`}>
         <div className="animate-ticker">
           {[...Array(3)].map((_, loopIdx) => (
-            <div key={loopIdx} className="flex items-center gap-8 shrink-0 pr-8">
+            <div key={loopIdx} className="flex items-center py-2 gap-8 shrink-0 pr-8">
               {tickerFeedback.map((text, idx) => (
                 <div key={idx} className={`flex items-center gap-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${isDark ? 'text-zinc-300 hover:text-orange-400' : 'text-neutral-700 hover:text-[#FF5100]'}`}>
                   <span className="h-2 w-2 rounded-full bg-[#FF5100] animate-pulse shadow-[0_0_8px_rgba(255,81,0,0.8)]" />
