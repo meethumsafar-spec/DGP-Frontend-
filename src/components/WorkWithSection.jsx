@@ -26,10 +26,6 @@ const LOGOS = [
     icon: Holiday_Img,
   },
   {
-    name: 'Travel',
-    icon: Travel_Img,
-  },
-  {
     name: 'Desi Food',
     icon: Desi_Food_Img,
   }

@@ -17,13 +17,19 @@ import {
   X
 } from 'lucide-react';
 
+import AI_Img from '../assets/services-drag-img/ai.jpg';
+import APP_DEV_Img from '../assets/services-drag-img/app-development.jpg';
+import SEO_Img from '../assets/services-drag-img/seo.jpg';
+import SOCIAL_MEDIA_Img from '../assets/services-drag-img/social-media-marketing.jpg';
+
+
 const SERVICES_DATA = [
   {
     id: 'app-dev',
     title: 'App Development',
     subtitle: 'Cross-Platform & Native',
     description: 'We track what works, improve continuously, and scale what drives real business growth.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    image: APP_DEV_Img,
     rotation: -14,
     offsetY: 10,
     badge: 'Mobile & Web',
@@ -36,7 +42,7 @@ const SERVICES_DATA = [
     title: 'Social Media Marketing',
     subtitle: 'Viral Growth Engines',
     description: 'Get high rankings with multi-channel campaign strategies that skyrocket your online audience engagement.',
-    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
+    image: SOCIAL_MEDIA_Img,
     rotation: -4,
     offsetY: -15,
     badge: 'Viral Reach',
@@ -49,7 +55,7 @@ const SERVICES_DATA = [
     title: 'SEO & Search',
     subtitle: 'Organic Dominance',
     description: 'Get top rankings with multi-team collaboration tools that will help you optimize on-page & off-page SEO.',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+    image: SEO_Img,
     rotation: 12,
     offsetY: 20,
     badge: '#1 Rank',
@@ -62,7 +68,7 @@ const SERVICES_DATA = [
     title: 'AI & Automation',
     subtitle: 'Smart Operations',
     description: 'Autonomous content engines and predictive ML models built to streamline client acquisition.',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    image: AI_Img,
     rotation: 16,
     offsetY: 35,
     badge: 'Next Gen',
@@ -269,14 +275,8 @@ export default function ServicesSection() {
         {/* --- INTERACTIVE PHYSICS CARDS CONTAINER WITH STAGGER --- */}
         <div 
           key={resetKey}
-          className="relative z-10 w-full flex items-center justify-center min-h-[460px] sm:min-h-[500px]"
+          className="relative z-10 mt-8 w-full flex items-center justify-center min-h-[460px] sm:min-h-[500px]"
         >
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
-            <div className="px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#ff5500]/50 text-gray-200 text-xs font-semibold flex items-center space-x-2 shadow-xl animate-pulse">
-              <Zap className="w-3.5 h-3.5 text-[#ff5500]" />
-              <span>Click or Drag & Toss any card in any direction!</span>
-            </div>
-          </div>
 
           <motion.div 
             variants={containerVariants}
@@ -308,7 +308,7 @@ export default function ServicesSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedService(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
           >
             <motion.div
               initial={{ scale: 0.9, y: 30 }}

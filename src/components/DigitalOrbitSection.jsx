@@ -1,44 +1,22 @@
 import {
   Code2, Megaphone, MousePointerClick, Search, Share2, 
   Globe, Smartphone, Palette, Database, Cloud, Lock, 
-  Cpu, Terminal, Layers, Layout, Server, Zap, Shield, FileText, Settings
+  Cpu, Terminal, Layers, Layout, Server, Zap, Shield, FileText, Settings,
+  Trophy, Target, Users, TrendingUp, ArrowRight
 } from "lucide-react";
 import { motion } from "framer-motion";
-import {useEffect, useRef, useState, useCallback} from "react";
+import { useEffect, useRef } from "react";
 import ManVideo from "../assets/standing-man.mp4";
 
-const services = [
-  { name: "Social Media Marketing", icon: Share2 },
-  { name: "SEO Optimization", icon: Search },
-  { name: "Web & App Development", icon: Code2 },
-  { name: "Digital Marketing", icon: Megaphone },
-  { name: "Google ADS", icon: MousePointerClick },
-  { name: "UI/UX Design", icon: Layout },
-  { name: "Cloud Integration", icon: Cloud },
-  { name: "Cyber Security", icon: Shield },
-  { name: "Database Management", icon: Database },
-  { name: "API Development", icon: Terminal },
-  { name: "Brand Strategy", icon: Palette },
-  { name: "Mobile Solutions", icon: Smartphone },
-  { name: "Global Expansion", icon: Globe },
-  { name: "Performance Boost", icon: Zap },
-  { name: "System Architecture", icon: Server },
-  { name: "DevOps Pipeline", icon: Cpu },
-  { name: "Data Encryption", icon: Lock },
-  { name: "Content Strategy", icon: FileText },
-  { name: "Custom Tech Stack", icon: Layers },
-  { name: "Maintenance & Support", icon: Settings },
-];
-
 const personLabels = [
-  { text: "SEO", className: "right-[55%] top-[20%] z-30" },
-  { text: "Web & App Development", className: "right-[5%] top-[23%] z-30" },
-  { text: "Digital Marketing", className: "right-[8%] top-[38%] z-30" },
-  { text: "Social Media Marketing", className: "right-[10%] top-[53%] z-30" },
-  { text: "Google ADS", className: "left-[28%] top-[48%] z-30" },
+  { text: "SEO", className: "right-[58%] top-[18%]", lineClass: "w-16 rotate-[-15deg] right-[48%] top-[24%]" },
+  { text: "Web & App Development", className: "right-[2%] top-[22%]", lineClass: "w-20 rotate-[10deg] right-[24%] top-[28%]" },
+  { text: "Digital Marketing", className: "right-[5%] top-[40%]", lineClass: "w-14 rotate-[5deg] right-[20%] top-[43%]" },
+  { text: "Social Media Marketing", className: "left-[15%] top-[54%]", lineClass: "w-20 rotate-[-10deg] left-[32%] top-[51%]" },
+  { text: "Google ADS", className: "left-[20%] top-[34%]", lineClass: "w-14 rotate-[-20deg] left-[32%] top-[38%]" },
 ];
 
-function BackgroundPattern({ isDark }) {
+function BackgroundPattern() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       <motion.div
@@ -56,16 +34,11 @@ function BackgroundPattern({ isDark }) {
         <svg className="w-full h-full absolute inset-0" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="bhagwa-dot-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-              <circle
-                cx="28"
-                cy="28"
-                r="1.75"
-                className={isDark ? "fill-amber-500/40" : "fill-orange-600/30"}
-              />
+              <circle cx="28" cy="28" r="1.75" className="fill-orange-600/30" />
               <path
                 d="M 28 28 L 84 28 M 28 28 L 28 84"
                 fill="none"
-                stroke={isDark ? "rgba(245, 130, 32, 0.12)" : "rgba(234, 88, 12, 0.08)"}
+                stroke="rgba(234, 88, 12, 0.08)"
                 strokeWidth="1"
               />
             </pattern>
@@ -73,93 +46,12 @@ function BackgroundPattern({ isDark }) {
           <rect width="100%" height="100%" fill="url(#bhagwa-dot-grid)" />
         </svg>
       </motion.div>
-
-      <motion.div
-        className={`absolute -top-12 left-1/4 w-80 h-80 rounded-full blur-[110px] pointer-events-none ${
-          isDark ? "bg-amber-500/15" : "bg-orange-600/10"
-        }`}
-        animate={{
-          scale: [1, 1.25, 1],
-          opacity: [0.35, 0.6, 0.35],
-        }}
-        transition={{
-          duration: 9,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      />
     </div>
   );
 }
 
-const DigitalOrbitSection = () => {
-  const sectionRef = useRef(null);
+const AboutUsSection = () => {
   const videoRef = useRef(null);
-  const [progress, setProgress] = useState(0);
-  
-  const isDragging = useRef(false);
-  const startY = useRef(0);
-
-  // Always active continuous smooth auto-glide
-  useEffect(() => {
-    let rafId;
-    let lastTime = performance.now();
-
-    const animate = (time) => {
-      const dt = (time - lastTime) / 1000;
-      lastTime = time;
-      
-      if (!isDragging.current) {
-        setProgress((prev) => (prev - dt * 0.35 + services.length) % services.length);
-      }
-      
-      rafId = requestAnimationFrame(animate);
-    };
-
-    rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  // Inverted wheel direction to match natural scroll flow
-  const handleWheel = useCallback((e) => {
-    e.preventDefault();
-    const delta = -e.deltaY * 0.005;
-    setProgress((prev) => (prev + delta + services.length) % services.length);
-  }, []);
-
-  // Mouse/Touch Drag Handlers with corrected direction
-  const handleMouseDown = (e) => {
-    isDragging.current = true;
-    startY.current = e.clientY;
-  };
-
-  const handleMouseMove = useCallback((e) => {
-    if (!isDragging.current) return;
-    const deltaY = e.clientY - startY.current;
-    startY.current = e.clientY;
-    // Inverted deltaY so dragging down moves items downward naturally
-    const delta = -deltaY * 0.01;
-    setProgress((prev) => (prev + delta + services.length) % services.length);
-  }, []);
-
-  const handleMouseUp = () => {
-    isDragging.current = false;
-  };
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    section.addEventListener("wheel", handleWheel, { passive: false });
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-
-    return () => {
-      section.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [handleMouseMove, handleWheel]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -170,125 +62,158 @@ const DigitalOrbitSection = () => {
     video.play().catch(() => {});
   }, []);
 
-  const radius = 250;
-  const visibleCount = 7;
-  const totalArc = 110;
-  const angleStep = totalArc / (visibleCount - 1);
-
-  const baseIndex = Math.floor(progress);
-  const frac = progress - baseIndex;
-
   return (
-    <section 
-      ref={sectionRef} 
-      onMouseDown={handleMouseDown}
-      className="w-full overflow-hidden bg-white py-2 sm:py-4 lg:py-8 cursor-grab active:cursor-grabbing"
-    >
-      <BackgroundPattern isDark={false} />
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="relative min-h-[560px] lg:min-h-[600px]">
-          <div className="absolute inset-0 flex items-center justify-between">
-            
-            {/* Left Side: Semi-Circle Orbit Track */}
-            <div className="relative h-[460px] w-1/2 lg:h-[520px]">
-              <div className="absolute left-[-320px] top-1/2 h-[620px] w-[620px] -translate-y-1/2 overflow-visible sm:left-[-340px] z-30">
-                
-                {/* Dashed Circular Track */}
-                <div className="absolute inset-0 rounded-full border-2 border-dashed border-neutral-300 pointer-events-none" style={{ width: "500px", height: "500px" }} />
-
-                {Array.from({ length: visibleCount + 2 }).map((_, slotIndex) => {
-                  const relativeSlot = slotIndex - 1;
-                  const effectivePosition = relativeSlot - frac;
-                  
-                  const serviceIndex = (baseIndex + relativeSlot + services.length) % services.length;
-                  const service = services[serviceIndex];
-
-                  const angle = -55 + effectivePosition * angleStep;
-                  const radian = (angle * Math.PI) / 180;
-                  
-                  const x = 250 + radius * Math.cos(radian) - 19;
-                  const y = 250 + radius * Math.sin(radian) - 19;
-
-                  let opacity = 1;
-                  if (effectivePosition < 0) {
-                    opacity = 1 + effectivePosition;
-                  } else if (effectivePosition > visibleCount - 1) {
-                    opacity = visibleCount - effectivePosition;
-                  }
-                  opacity = Math.max(0, Math.min(1, opacity));
-
-                  const IconComponent = service.icon;
-                  const isCenter = relativeSlot === Math.floor(visibleCount / 2);
-
-                  return (
-                    <div
-                      key={serviceIndex}
-                      onClick={() => setProgress((baseIndex + relativeSlot + services.length) % services.length)}
-                      className="absolute z-40 flex items-center gap-3 cursor-pointer transition-transform duration-75 select-none"
-                      style={{
-                        left: `${x}px`,
-                        top: `${y}px`,
-                        opacity: opacity,
-                        pointerEvents: opacity > 0.2 ? "auto" : "none",
-                      }}
-                    >
-                      {/* Icon Badge with Glass Effect & Dark Border */}
-                      <div className={`flex h-[38px] w-[38px] items-center justify-center rounded-full border bg-white/70 backdrop-blur-md shadow-md transition-colors duration-300 shrink-0 ${
-                        isCenter ? "border-orange-500 shadow-orange-500/20 bg-orange-50/80" : "border-neutral-900/20"
-                      }`}>
-                        <IconComponent className={`h-[16px] w-[16px] transition-colors duration-300 ${isCenter ? "text-orange-500" : "text-neutral-800"}`} strokeWidth={2.2} />
-                      </div>
-
-                      {/* Service Text Badge with Glass Effect & Dark Border */}
-                      <div className={`whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-semibold shadow-md backdrop-blur-md transition-all duration-300 ${
-                        isCenter 
-                          ? "border-orange-500 text-orange-600 bg-orange-50/80 shadow-orange-500/10" 
-                          : "border-neutral-900/20 bg-white/70 text-neutral-800"
-                      }`}>
-                        {service.name}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+    <section className="w-full overflow-hidden bg-white py-12 pb-0 lg:py-20 lg:pb-0 relative">
+      <BackgroundPattern />
+      
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* LEFT SIDE: Dynamic Zoom-In & Fade Up Animation */}
+          <motion.div 
+            className="lg:col-span-7 flex flex-col justify-center"
+            initial={{ opacity: 0, scale: 0.95, y: 30 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Header Title */}
+            <div className="flex flex-col mb-4">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase">
+                <span className="text-orange-600">ABOUT</span> <span className="text-neutral-900">US</span>
+              </h2>
+              <span className="text-[11px] font-bold tracking-[0.25em] text-orange-600 uppercase mt-1">
+                DIGITAL GROWTH PARTNER
+              </span>
             </div>
 
-            {/* Right Side: Grouped Character Video & Floating Badges */}
-            <div className="relative flex w-1/2 items-center justify-center pr-4 sm:pr-8 lg:pr-12">
-              <div className="relative flex items-center justify-center w-full h-full">
-                
-                {/* Character Video (z-20) */}
-                <video
-                  ref={videoRef}
-                  src={ManVideo}
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="metadata"
-                  controls={false}
-                  disablePictureInPicture
-                  disableRemotePlayback
-                  className="relative z-20 h-auto w-[230px] object-contain sm:w-[275px] lg:w-[330px]"
-                  aria-label="Digital marketing specialist"
-                />
+            {/* Subheading */}
+            <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-neutral-900 tracking-tight leading-snug mb-4">
+              We turn digital presence into <br />
+              business growth.
+            </h3>
 
-                {/* Floating Badges */}
-                {personLabels.map(({ text, className }) => (
-                  <div key={text} className={`absolute ${className} hidden sm:block`}>
-                    <div className="whitespace-nowrap rounded-md border border-neutral-900/20 bg-white/70 backdrop-blur-md px-3.5 py-2 text-[10px] font-semibold text-neutral-800 shadow-md lg:text-[11px]">
+            {/* Description */}
+            <p className="text-neutral-600 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
+              At Digital Growth Partner, strategy, creativity and performance come together to turn visibility into leads, customers and sustainable growth.
+            </p>
+
+            {/* 4 Stat Cards Grid with Staggered Entrance */}
+            <motion.div 
+              className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8"
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: false, amount: 0.3 }}
+              variants={{
+                hidden: { opacity: 0 },
+                show: {
+                  opacity: 1,
+                  transition: {
+                    staggerChildren: 0.1,
+                  }
+                }
+              }}
+            >
+              {[
+                { icon: Trophy, title: "10+", sub: "Years", desc: "Digital Marketing Experience" },
+                { icon: Target, title: "6+", sub: "Years", desc: "Experienced Specialists" },
+                { icon: Users, title: "360°", sub: "", desc: "Digital Growth Solutions" },
+                { icon: TrendingUp, title: "Results Focused", sub: "", desc: "Strategy & Execution" }
+              ].map((card, idx) => (
+                <motion.div 
+                  key={idx}
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+                  }}
+                  className="rounded-2xl border border-orange-400/40 bg-white p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center"
+                >
+                  <div className="h-10 w-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mb-2">
+                    <card.icon className="h-5 w-5" />
+                  </div>
+                  <h4 className="text-xl sm:text-2xl font-black text-neutral-900">{card.title}</h4>
+                  {card.sub && <span className="text-xs font-bold text-neutral-800 mb-1">{card.sub}</span>}
+                  <p className="text-[11px] text-neutral-500 leading-tight mt-1">{card.desc}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-600/25 hover:from-orange-700 hover:to-amber-600 transition-all"
+              >
+                let’s grow your brand
+              </a>
+              <a
+                href="#team"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-900 hover:text-orange-600 transition-colors group"
+              >
+                Meet our team
+                {/* Dot with straight line indicator */}
+                <span className="inline-flex items-center">
+                  <span className="h-2 w-2 rounded-full bg-orange-500 inline-block group-hover:scale-125 transition-transform" />
+                  <span className="h-[2px] w-[12.2rem] bg-orange-500 inline-block group-hover:w-8 transition-all" />
+                </span>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* RIGHT SIDE: Smooth Spring Entrance & Badge Float Effect */}
+          <motion.div 
+            className="lg:col-span-5 relative flex items-center justify-center min-h-[480px]"
+            initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.9, type: "spring", stiffness: 80, damping: 15 }}
+          >
+            <div className="relative flex items-center justify-center w-full">
+              
+              {/* Character Video */}
+              <video
+                ref={videoRef}
+                src={ManVideo}
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="metadata"
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                className="relative z-20 h-auto w-[250px] sm:w-[290px] lg:w-[330px] object-contain drop-shadow-xl"
+                aria-label="Digital marketing specialist"
+              />
+
+              {/* Dotted Connecting Lines & Floating Badges with Pop-in Animation */}
+              {personLabels.map(({ text, className, lineClass }, index) => (
+                <motion.div 
+                  key={text}
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: 0.2 + index * 0.1, type: "spring" }}
+                >
+                  {/* Dotted connector guideline */}
+                  <div className={`absolute border-t border-dashed border-orange-400/60 pointer-events-none hidden sm:block ${lineClass}`} />
+                  
+                  {/* Floating Badge */}
+                  <div className={`absolute ${className} hidden sm:block z-30`}>
+                    <div className="whitespace-nowrap rounded-md border border-neutral-900/15 bg-white/90 backdrop-blur-md px-3 py-1.5 text-[11px] font-semibold text-neutral-800 shadow-md">
                       {text}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
+                </motion.div>
+              ))}
 
-          </div>
+            </div>
+          </motion.div>
+
         </div>
       </div>
     </section>
   );
 };
 
-export default DigitalOrbitSection;
+export default AboutUsSection;

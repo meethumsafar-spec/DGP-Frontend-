@@ -86,13 +86,13 @@ export default function HowWeWorkSection({ theme = "light" }) {
   const svgConnectorStroke = isDark ? "#38bdf8" : "#6366f1";
 
   return (
-    <section className={`relative min-h-auto px-6 py-4 transition-colors duration-500 lg:px-16 ${bgStyle}`}>
+    <section className={`relative min-h-auto px-6 py-4  transition-colors duration-500 lg:px-16 ${bgStyle}`}>
       <div className={`pointer-events-none absolute inset-0 [background-size:24px_24px] ${dotMeshStyle}`} />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         
         {/* --- CENTERED TYPING ANIMATION HEADER --- */}
-        <div className="mb-24 text-center">
+        <div className="mb-4 text-center">
           <motion.h2
             aria-label={titleText}
             initial="hidden"
@@ -153,17 +153,17 @@ export default function HowWeWorkSection({ theme = "light" }) {
                   >
                     <path
                       d="M2 4 C 18 2, 36 10, 48 26"
-                      stroke={svgConnectorStroke}
-                      strokeOpacity="0.6"
-                      strokeWidth="1.5"
+                      stroke="#EA580C"
+                      strokeOpacity="0.8"
+                      strokeWidth="1.75"
                       strokeDasharray="3 3"
                       fill="none"
                     />
                     <path
                       d="M40 22 L48 27 L48 18"
-                      stroke={svgConnectorStroke}
-                      strokeOpacity="0.8"
-                      strokeWidth="1.5"
+                      stroke="#EA580C"
+                      strokeOpacity="0.95"
+                      strokeWidth="1.75"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
