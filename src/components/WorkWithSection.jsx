@@ -5,7 +5,10 @@ import Desi_Food_Img from '../assets/brands/desi food logo.svg';
 import Sanatanlok_Img from '../assets/brands/sanantan logo.svg';
 import Elite_Img from '../assets/brands/elite logo.svg';
 import Holiday_Img from '../assets/brands/holiday logo.svg';
-import Travel_Img from '../assets/brands/travel logo.svg';
+import Abrasivestocks_Img from '../assets/brands/abrasivestocks-logo.jpg';
+import Speedy_Img from '../assets/brands/logo-speedy-line-marking.webp';
+import Master_Img from '../assets/brands/master-demo-logo.png';
+import Master_Epoxy_Img from '../assets/brands/Masterlogoo2-main-1.png';
 
 // Sample logo data based on your design
 const LOGOS = [
@@ -18,16 +21,20 @@ const LOGOS = [
     icon: Sanatanlok_Img,
   },
   {
-    name: 'Elite',
-    icon: Elite_Img,
+    name: 'Abrasivestocks',
+    icon: Abrasivestocks_Img,
   },
   {
-    name: 'Holiday',
-    icon: Holiday_Img,
+    name: 'Speedy',
+    icon: Speedy_Img,
   },
   {
-    name: 'Desi Food',
-    icon: Desi_Food_Img,
+    name: 'Master Demolition',
+    icon: Master_Img,
+  },
+  {
+    name: 'Master Epoxy',
+    icon: Master_Epoxy_Img,
   }
 ];
 

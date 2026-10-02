@@ -21,7 +21,8 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: #171717;
+  background: #ffffff;
+  overflow-x: hidden;
 }
 
 button,

@@ -182,7 +182,7 @@ const AboutUsSection = () => {
                 controls={false}
                 disablePictureInPicture
                 disableRemotePlayback
-                className="relative z-20 h-auto w-[250px] sm:w-[290px] lg:w-[330px] object-contain drop-shadow-xl"
+                className="relative z-20 h-auto w-[250px] sm:w-[290px] lg:w-[330px] object-contain"
                 aria-label="Digital marketing specialist"
               />
 

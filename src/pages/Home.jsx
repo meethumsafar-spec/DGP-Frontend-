@@ -22,6 +22,8 @@ import TeamsSection from "../components/TeamsSection";
 import DigitalOrbitSection from "../components/DigitalOrbitSection";
 import BusinessModelSection from "../components/BusinessModelSection";
 import HeroContainer from "../components/hero/HeroContainer";
+import TopIndustries from "../components/TopIndustries";
+import PortfolioSection from "../components/PortfolioSection";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -49,7 +51,11 @@ export default function Home() {
 
       {/* 4. FOURTH SECTION: "OUR SERVICES" (Animates seamlessly after section 3) */}
       {/* <OurServicesSection /> */}
-      <ServicesSection />
+      {/* <ServicesSection /> */}
+
+      <PortfolioSection />
+
+      <TopIndustries />
 
       <ServiceListSection />
 
