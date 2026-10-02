@@ -102,7 +102,7 @@ const cardVariants = {
   },
 };
 
-const titleText = 'SERVICES';
+const titleText = 'PORTFOLIO';
 
 const letterVariants = {
   hidden: {

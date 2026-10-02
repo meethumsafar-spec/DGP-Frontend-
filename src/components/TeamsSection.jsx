@@ -20,11 +20,11 @@ import prachiProfile from "../assets/my-team/1.png";
 const LEFT_TEAM_MEMBERS = [
     {
         id: 1,
-        name: "Mona Rajput",
-        role: "Lead Strategist",
-        image: monaProfile,
-        quote: "Strategy is about making choices, trade-offs; it's about deliberately choosing to be different.",
-        socials: { linkedin: "#", twitter: "#", email: "aanya@company.com" },
+        name: "Priya",
+        role: "Creative Director",
+        image: priyaProfile,
+        quote: "Design creates culture. Culture shapes values. Values determine the future.",
+        socials: { linkedin: "#", twitter: "#", email: "sneha@company.com" },
     },
     {
         id: 2,
@@ -36,11 +36,11 @@ const LEFT_TEAM_MEMBERS = [
     },
     {
         id: 3,
-        name: "Priya",
-        role: "Creative Director",
-        image: priyaProfile,
-        quote: "Design creates culture. Culture shapes values. Values determine the future.",
-        socials: { linkedin: "#", twitter: "#", email: "sneha@company.com" },
+        name: "Mona Rajput",
+        role: "Lead Strategist",
+        image: monaProfile,
+        quote: "Strategy is about making choices, trade-offs; it's about deliberately choosing to be different.",
+        socials: { linkedin: "#", twitter: "#", email: "aanya@company.com" },
     },
 ];
 
@@ -88,13 +88,13 @@ export default function TeamsSection() {
                     transition={{ duration: 0.7 }}
                     className="mb-8 text-center sm:mb-10 md:mb-12"
                 >
-                    <h2 className="text-[58px] font-black uppercase leading-[0.8] tracking-[-0.06em] sm:text-[80px] md:text-[100px] lg:text-[120px]">
+                    <h2 className="text-[58px] mt-4 font-black uppercase leading-[0.8] tracking-[-0.06em] sm:text-[80px] md:text-[100px] lg:text-[120px]">
                         <span className="bg-gradient-to-r from-[#ff5a00] via-[#ff6a00] to-[#ffd0bd] bg-clip-text text-transparent">
-                            TEA
+                            OUR EXPERTS
                         </span>
-                        <span className="bg-gradient-to-r from-[#ffd9cc] via-[#eeeeee] to-[#ffffff] bg-clip-text text-transparent">
-                            MS
-                        </span>
+                        {/* <span className="bg-gradient-to-r from-[#ffd9cc] via-[#eeeeee] to-[#ffffff] bg-clip-text text-transparent">
+                            S
+                        </span> */}
                     </h2>
                 </motion.div>
 

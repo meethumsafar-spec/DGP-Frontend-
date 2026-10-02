@@ -10,7 +10,8 @@ import {
   FaXTwitter,
   FaLinkedinIn,
   FaInstagram,
-  FaWhatsapp,
+  FaYoutube,
+  FaSnapchat,
 } from "react-icons/fa6";
 import DGP_LOGO from "../assets/logo-dark.png";
 
@@ -35,10 +36,75 @@ const itemVariants = {
   },
 };
 
+const socialLinks = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/digitalgrowthpartner.tech/",
+    icon: <FaInstagram />,
+    visible: true,
+  },
+  {
+    label: "X",
+    href: "https://x.com/growthpartner0",
+    icon: <FaXTwitter />,
+    visible: true,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@digitalgrowthpartner01",
+    icon: <FaYoutube />,
+    visible: true,
+  },
+  {
+    label: "Snapchat",
+    href: "https://www.snapchat.com/add/dgp0707?share_id=pHjw7GdNo84&locale=en-GB",
+    icon: <FaSnapchat />,
+    visible: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/digitalgrowthpartner-tech/",
+    icon: <FaLinkedinIn />,
+    visible: true,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61583016995633",
+    icon: <FaFacebookF />,
+    visible: true,
+  },
+  {
+    label: "Facebook Page",
+    href: "https://www.facebook.com/digitalgrowthpartner.tech",
+    icon: <FaFacebookF />,
+    visible: false,
+  },
+];
+
+const companyLinks = [
+  { name: "Home", href: "#", visible: true },
+  { name: "About Us", href: "#", visible: true },
+  { name: "Blogs", href: "#", visible: true },
+  { name: "FAQs", href: "#", visible: true },
+  { name: "Contact Us", href: "#", visible: true },
+];
+
+const services = [
+  { name: "SEO", href: "#", visible: true },
+  { name: "Local SEO", href: "#", visible: true },
+  { name: "Web Design & Development", href: "#", visible: true },
+  { name: "PPC (Google Ads)", href: "#", visible: true },
+  { name: "Social Media Marketing", href: "#", visible: true },
+  { name: "Link Building", href: "#", visible: true },
+];
+
 export default function Footer() {
+  const visibleSocialLinks = socialLinks.filter(({ visible }) => visible);
+  const visibleCompanyLinks = companyLinks.filter(({ visible }) => visible);
+  const visibleServices = services.filter(({ visible }) => visible);
+
   return (
     <footer className="relative overflow-hidden border-t border-zinc-200 bg-white pt-16 pb-8 font-sans text-zinc-700">
-      {/* Background Glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 z-0 h-28 w-3/4 -translate-x-1/2 rounded-full bg-orange-500/5 blur-[120px]" />
 
       <motion.div
@@ -48,18 +114,7 @@ export default function Footer() {
         whileInView="visible"
         viewport={{ once: true }}
       >
-        <div
-          className="
-            grid
-            grid-cols-1
-            gap-10
-            sm:grid-cols-2
-            lg:grid-cols-[1.8fr_1.2fr_0.65fr_1fr]
-            lg:gap-12
-            xl:gap-16
-            items-start
-          "
-        >
+        <div className="grid grid-cols-1 items-start gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1.2fr_0.65fr_1fr] lg:gap-12 xl:gap-16">
           {/* Column 1 - Logo / Description / Social */}
           <motion.div
             variants={itemVariants}
@@ -81,56 +136,25 @@ export default function Footer() {
             </p>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-2.5 pt-1">
-              {[
-                {
-                  icon: <FaFacebookF />,
-                  href: "#",
-                  label: "Facebook",
-                },
-                {
-                  icon: <FaXTwitter />,
-                  href: "#",
-                  label: "X",
-                },
-                {
-                  icon: <FaLinkedinIn />,
-                  href: "#",
-                  label: "LinkedIn",
-                },
-                {
-                  icon: <FaInstagram />,
-                  href: "#",
-                  label: "Instagram",
-                },
-                {
-                  icon: <FaWhatsapp />,
-                  href: "#",
-                  label: "WhatsApp",
-                },
-              ].map((social) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  whileHover={{ scale: 1.15, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="
-                    flex h-9 w-9
-                    items-center justify-center
-                    rounded-full
-                    bg-orange-600/10
-                    text-sm text-orange-600
-                    shadow-sm
-                    transition-colors duration-300
-                    hover:bg-orange-600
-                    hover:text-white
-                  "
-                >
-                  {social.icon}
-                </motion.a>
-              ))}
-            </div>
+            {visibleSocialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                {visibleSocialLinks.map((social) => (
+                  <motion.a
+                    key={`${social.label}-${social.href}`}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                    whileHover={{ scale: 1.15, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-600/10 text-sm text-orange-600 shadow-sm transition-colors duration-300 hover:bg-orange-600 hover:text-white"
+                  >
+                    {social.icon}
+                  </motion.a>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* Column 2 - Contact */}
@@ -145,26 +169,13 @@ export default function Footer() {
             <div className="space-y-3.5 text-sm">
               {/* Email */}
               <div className="group flex items-start gap-3">
-                <span
-                  className="
-                    mt-0.5 shrink-0 rounded-lg
-                    bg-orange-600/10 p-2
-                    text-orange-600
-                    transition-colors duration-300
-                    group-hover:bg-orange-600
-                    group-hover:text-white
-                  "
-                >
+                <span className="mt-0.5 shrink-0 rounded-lg bg-orange-600/10 p-2 text-orange-600 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white">
                   <FiMail className="text-base" />
                 </span>
 
                 <a
                   href="mailto:support@digitalgrowthpartner.com"
-                  className="
-                    pt-1 font-medium text-zinc-600
-                    transition-colors
-                    hover:text-orange-600
-                  "
+                  className="pt-1 font-medium text-zinc-600 transition-colors hover:text-orange-600"
                 >
                   support@digitalgrowthpartner.com
                 </a>
@@ -172,27 +183,11 @@ export default function Footer() {
 
               {/* Address */}
               <div className="group flex items-start gap-3">
-                <span
-                  className="
-                    mt-0.5 shrink-0 rounded-lg
-                    bg-orange-600/10 p-2
-                    text-orange-600
-                    transition-colors duration-300
-                    group-hover:bg-orange-600
-                    group-hover:text-white
-                  "
-                >
+                <span className="mt-0.5 shrink-0 rounded-lg bg-orange-600/10 p-2 text-orange-600 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white">
                   <FiMapPin className="text-base" />
                 </span>
 
-                <span
-                  className="
-                    pt-1 font-medium leading-snug
-                    text-zinc-600
-                    transition-colors
-                    group-hover:text-orange-600
-                  "
-                >
+                <span className="pt-1 font-medium leading-snug text-zinc-600 transition-colors group-hover:text-orange-600">
                   Office- 1299, Gaur City Centre
                   <br />
                   Greater Noida West 201318
@@ -201,26 +196,13 @@ export default function Footer() {
 
               {/* Phone */}
               <div className="group flex items-start gap-3">
-                <span
-                  className="
-                    mt-0.5 shrink-0 rounded-lg
-                    bg-orange-600/10 p-2
-                    text-orange-600
-                    transition-colors duration-300
-                    group-hover:bg-orange-600
-                    group-hover:text-white
-                  "
-                >
+                <span className="mt-0.5 shrink-0 rounded-lg bg-orange-600/10 p-2 text-orange-600 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white">
                   <FiPhone className="text-base" />
                 </span>
 
                 <a
                   href="tel:+919289883156"
-                  className="
-                    pt-1 font-medium text-zinc-600
-                    transition-colors
-                    hover:text-orange-600
-                  "
+                  className="pt-1 font-medium text-zinc-600 transition-colors hover:text-orange-600"
                 >
                   +91 928 988 3156
                 </a>
@@ -238,28 +220,16 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-2.5 text-sm font-medium text-zinc-600">
-              {[
-                { name: "Home", href: "#" },
-                { name: "About Us", href: "#" },
-                { name: "Blogs", href: "#" },
-                { name: "FAQs", href: "#" },
-                { name: "Contact Us", href: "#" },
-              ].map((link) => (
+              {visibleCompanyLinks.map((link) => (
                 <li key={link.name}>
                   <motion.a
                     href={link.href}
                     whileHover={{ x: 4 }}
-                    className="
-                      inline-flex items-center gap-1.5
-                      whitespace-nowrap
-                      transition-colors
-                      hover:text-orange-600
-                    "
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-orange-600"
                   >
                     <span className="text-xs font-bold text-orange-500">
                       &gt;&gt;
                     </span>
-
                     {link.name}
                   </motion.a>
                 </li>
@@ -277,29 +247,17 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-2.5 text-sm font-medium text-zinc-600">
-              {[
-                "SEO",
-                "Local SEO",
-                "Web Design & Development",
-                "PPC (Google Ads)",
-                "Social Media Marketing",
-                "Link Building",
-              ].map((service) => (
-                <li key={service}>
+              {visibleServices.map((service) => (
+                <li key={service.name}>
                   <motion.a
-                    href="#"
+                    href={service.href}
                     whileHover={{ x: 4 }}
-                    className="
-                      inline-flex items-center gap-1.5
-                      transition-colors
-                      hover:text-orange-600
-                    "
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-orange-600"
                   >
                     <span className="text-xs font-bold text-orange-500">
                       &gt;&gt;
                     </span>
-
-                    {service}
+                    {service.name}
                   </motion.a>
                 </li>
               ))}
