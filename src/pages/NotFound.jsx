@@ -134,13 +134,6 @@ export default function NotFound() {
     setTimeout(() => setIsCopied(false), 2000);
   };
 
-  const quickLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-    { name: 'Contact', path: '/contact' },
-    // { name: 'Dashboard', path: '/dashboard' },
-  ];
-
   return (
     <div className="min-h-screen w-full bg-zinc-50 text-zinc-900 relative overflow-hidden flex flex-col justify-between font-sans select-none">
       
@@ -236,28 +229,6 @@ export default function NotFound() {
               </svg>
               <span>{isCopied ? 'Link Copied!' : 'Copy Current URL'}</span>
             </motion.button>
-          </div>
-
-          {/* Quick Navigation Cards */}
-          <div className="pt-8 max-w-2xl mx-auto">
-            <p className="text-xs uppercase tracking-wider font-semibold text-zinc-400 mb-4">
-              Quick Navigation
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {quickLinks.map((link, idx) => (
-                <motion.a
-                  key={idx}
-                  href={link.path}
-                  whileHover={{ y: -3 }}
-                  className="p-3.5 rounded-xl border border-zinc-200 bg-white hover:border-orange-500/50 hover:shadow-md text-sm font-semibold text-zinc-700 transition-all flex items-center justify-between group"
-                >
-                  <span>{link.name}</span>
-                  <svg className="w-4 h-4 text-zinc-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </motion.a>
-              ))}
-            </div>
           </div>
         </motion.div>
       </main>
