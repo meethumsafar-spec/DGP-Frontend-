@@ -41,7 +41,7 @@ export default function WorkWithSection({ isDark = false }) {
   const row2Logos = [...LOGOS, ...LOGOS, ...LOGOS];
 
   return (
-    <section className={`relative w-full py-20 px-4 overflow-hidden select-none transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
+    <section className={`relative w-full py-2 px-4 overflow-hidden select-none transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
       
       {/* Subtle Diagonal Stripes (Orange for dark mode, subtle neutral/gray for light mode) */}
       <div 

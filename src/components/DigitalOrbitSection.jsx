@@ -182,16 +182,16 @@ const DigitalOrbitSection = () => {
     <section 
       ref={sectionRef} 
       onMouseDown={handleMouseDown}
-      className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-28 cursor-grab active:cursor-grabbing"
+      className="w-full overflow-hidden bg-white py-2 sm:py-4 lg:py-8 cursor-grab active:cursor-grabbing"
     >
       <BackgroundPattern isDark={false} />
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="relative min-h-[520px] lg:min-h-[560px]">
+        <div className="relative min-h-[560px] lg:min-h-[600px]">
           <div className="absolute inset-0 flex items-center justify-between">
             
             {/* Left Side: Semi-Circle Orbit Track */}
             <div className="relative h-[460px] w-1/2 lg:h-[520px]">
-              <div className="absolute left-[-320px] top-1/2 h-[500px] w-[500px] -translate-y-1/2 overflow-visible sm:left-[-340px] z-30">
+              <div className="absolute left-[-320px] top-1/2 h-[620px] w-[620px] -translate-y-1/2 overflow-visible sm:left-[-340px] z-30">
                 
                 {/* Dashed Circular Track */}
                 <div className="absolute inset-0 rounded-full border-2 border-dashed border-neutral-300 pointer-events-none" style={{ width: "500px", height: "500px" }} />

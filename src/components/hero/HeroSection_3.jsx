@@ -38,7 +38,7 @@ const HeroSection_3 = ({ onEnd, isActive }) => {
             playsInline
             preload="auto"
             onEnded={onEnd}
-            className="h-full w-full object-cover opacity-100"
+            className="h-full w-full object-cover object-top opacity-100"
           >
             <source src={Video_3} type="video/mp4" />
             Your browser does not support the video tag.

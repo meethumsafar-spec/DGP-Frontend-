@@ -238,7 +238,7 @@ export default function ServicesSection() {
         }`} 
       />
 
-      <main className="relative z-20 my-auto w-full max-w-7xl mx-auto px-4 pt-2 pb-12 flex flex-col items-center justify-center">
+      <main className="relative z-20 my-2 w-full max-w-7xl mx-auto px-4 pt-2 pb-4 flex flex-col items-center justify-center">
         
         {/* --- CENTERED TYPING ANIMATION HEADER --- */}
         <div className="relative w-full text-center pointer-events-none select-none z-10 -mb-16 sm:-mb-24 md:-mb-28">

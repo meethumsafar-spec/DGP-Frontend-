@@ -75,7 +75,7 @@ const cardVariants = {
 
 export default function ResultsSection() {
   return (
-    <section className="relative w-full bg-[#fffaf5] px-6 py-20 text-zinc-900 lg:px-16 overflow-hidden">
+    <section className="relative w-full bg-[#fffaf5] px-6 py-8 text-zinc-900 lg:px-8 overflow-hidden">
       <div className="mx-auto max-w-6xl">
         
         {/* --- HEADER TITLE & SUBTITLE --- */}

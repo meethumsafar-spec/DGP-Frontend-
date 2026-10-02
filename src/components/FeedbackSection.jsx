@@ -1,6 +1,15 @@
 import React, { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Star, MessageSquare, ThumbsUp, Quote, ChevronRight, ChevronLeft, Sparkles, User, Award } from "lucide-react";
+import { motion } from "framer-motion";
+import { Star, MessageSquare, ThumbsUp, Quote, ChevronRight, ChevronLeft, Award } from "lucide-react";
+
+/* Import Swiper React components and modules */
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+
+/* Import Swiper styles */
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 const testimonials = [
   {
@@ -55,22 +64,76 @@ const testimonials = [
   },
 ];
 
+function BackgroundPattern({ isDark }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <motion.div
+        className="absolute inset-0 flex flex-wrap items-center justify-around opacity-40"
+        animate={{
+          x: ["0%", "1.5%", "-1.5%", "0%"],
+          y: ["0%", "-1.5%", "1.5%", "0%"],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <svg className="w-full h-full absolute inset-0" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="bhagwa-dot-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+              <circle
+                cx="28"
+                cy="28"
+                r="1.75"
+                className={isDark ? "fill-amber-500/40" : "fill-orange-600/30"}
+              />
+              <path
+                d="M 28 28 L 84 28 M 28 28 L 28 84"
+                fill="none"
+                stroke={isDark ? "rgba(245, 130, 32, 0.12)" : "rgba(234, 88, 12, 0.08)"}
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#bhagwa-dot-grid)" />
+        </svg>
+      </motion.div>
+
+      <motion.div
+        className={`absolute -top-12 left-1/4 w-80 h-80 rounded-full blur-[110px] pointer-events-none ${
+          isDark ? "bg-amber-500/15" : "bg-orange-600/10"
+        }`}
+        animate={{
+          scale: [1, 1.25, 1],
+          opacity: [0.35, 0.6, 0.35],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+    </div>
+  );
+}
+
 function TestimonialCard({ item, index }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative flex w-[310px] sm:w-[380px] shrink-0 flex-col select-none group"
+      className="relative flex w-full max-w-[380px] shrink-0 flex-col select-none group mx-auto my-6"
     >
       {/* CARD TOP HEADER: Avatar + Name + Rating */}
       <div className="relative flex items-end z-20">
         
-        {/* CIRCULAR AVATAR - Compact size (24px radius, 80px / 96px total diameter frame) */}
+        {/* CIRCULAR AVATAR */}
         <div className="relative z-30 h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-full border-[5px] border-white bg-zinc-800 shadow-xl overflow-hidden transition-transform duration-300 group-hover:scale-105">
           <img
             src={item.avatar}
@@ -80,13 +143,6 @@ function TestimonialCard({ item, index }) {
         </div>
 
         {/* TOP ORANGE HEADER BAR */}
-        {/*
-            Math & Geometric Alignment:
-            - Avatar size: 80px (sm:96px)
-            - Radius: 40px (sm:48px)
-            - We slide the header box left with `-ml-10 sm:-ml-12` so its left border aligns exactly with the CENTER vertical line of the avatar circle.
-            - We set `pl-12 sm:pl-14` padding inside the header so the name text clears the right half of the circular avatar seamlessly.
-        */}
         <div className="relative z-10 -ml-10 sm:-ml-12 flex-1 rounded-tr-[28px] rounded-tl-[24px] bg-gradient-to-r from-[#ff5500] to-[#ff3300] py-3.5 pl-12 sm:pl-14 pr-5 text-right shadow-md border-t border-r border-orange-400/40">
           
           {/* Outlined Name Typography */}
@@ -96,7 +152,7 @@ function TestimonialCard({ item, index }) {
 
           {/* Rating Stars & Subtitle Tag */}
           <div className="mt-1 flex items-center justify-end gap-1">
-            <span className="mr-2 text-[10px] font-bold uppercase tracking-wider text-white/80 bg-black/20 px-2 py-0.5 rounded-full">
+            <span className="mr-2 text-[10px] font-bold uppercase tracking-wider text-white/90 bg-black/20 px-2 py-0.5 rounded-full">
               {item.tag}
             </span>
             {[...Array(item.rating)].map((_, i) => (
@@ -110,14 +166,9 @@ function TestimonialCard({ item, index }) {
       </div>
 
       {/* LOWER MAIN CARD BODY */}
-      {/* 
-          Geometry Notch Solution:
-          - We place an SVG notch mask / inverted radius filler directly behind the avatar corner where the card top-left edge meets the avatar curve.
-          - Negative top margin `-mt-3` locks the lower body snug with the header above.
-      */}
       <div className="relative z-10 -mt-2 w-full rounded-b-[28px] rounded-tr-sm rounded-tl-[28px] bg-[#ff5500] p-6 text-white shadow-2xl transition-all duration-300 group-hover:shadow-orange-500/20 group-hover:-translate-y-1">
         
-        {/* Inverted Corner SVG Arc Patch - Fills space under avatar without raw sharp edges */}
+        {/* Inverted Corner SVG Arc Patch */}
         <div className="absolute -top-6 left-10 sm:left-12 z-0 h-6 w-6 pointer-events-none text-[#ff5500]">
           <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
             <path d="M 0,24 A 24,24 0 0,0 24,0 L 0,0 Z" />
@@ -153,79 +204,116 @@ function TestimonialCard({ item, index }) {
 }
 
 export default function FeedbackSection() {
-  const containerRef = useRef(null);
-
-  /* Scroll Progress tracking over extended vertical container */
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  /* Dynamic X transformation for seamless horizontal scroll */
-  const x = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", `-${(testimonials.length - 1.25) * 26}%`]
-  );
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
 
   return (
-    <div className="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-orange-500 selection:text-white">
+    <div className="relative min-h-screen bg-white font-sans text-zinc-900 antialiased selection:bg-orange-500 selection:text-white flex flex-col justify-center overflow-hidden py-16 px-4 sm:px-8">
+      
+      {/* Background Animated Pattern */}
+      <BackgroundPattern isDark={false} />
 
-      {/* EXTENDED SCROLL CONTAINER FOR STICKY SCROLLING */}
-      <section
-        ref={containerRef}
-        className="relative h-[320vh] bg-gradient-to-b from-[#7e828a] via-[#9da0a7] to-[#cbced4] text-zinc-900"
-      >
-        {/* STICKY VIEWPORT FRAME */}
-        <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden py-8">
-          
-          {/* --- WATERMARK BACKGROUND TITLE & DECORATIVE ICONS --- */}
-          <div className="relative mb-6 sm:mb-10 text-center select-none pointer-events-none">
-            
-            {/* Outline Stroked Title */}
-            <h2 className="text-6xl font-black uppercase tracking-widest text-transparent sm:text-8xl md:text-[140px] [-webkit-text-stroke:2.5px_#ffffff] opacity-80 leading-none">
-              FEEDBACK
-            </h2>
+      {/* HEADER & WATERMARK TITLE SECTION */}
+      <div className="relative mb-8 text-center select-none z-10">
+        
+        {/* Outline Stroked Background Title */}
+        <h2 className="text-5xl sm:text-2xl md:text-[130px] font-black uppercase tracking-widest text-transparent [-webkit-text-stroke:2.5px_#ff5500] opacity-60 leading-none">
+          FEEDBACK
+        </h2>
 
-            {/* Subtitle Badge */}
-            <div className="mt-2 inline-flex items-center gap-2 bg-zinc-900/10 backdrop-blur-sm px-4 py-1 rounded-full border border-white/20">
-              <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-zinc-800">
-                What Our Clients Say
-              </span>
-            </div>
-
-            {/* Floating Decorative SVG Icons */}
-            <div className="absolute top-0 left-[12%] hidden opacity-40 md:block animate-bounce [animation-duration:3s]">
-              <ThumbsUp className="w-12 h-12 text-white stroke-[2.5]" />
-            </div>
-            <div className="absolute top-4 right-[15%] hidden opacity-40 md:block animate-pulse">
-              <MessageSquare className="w-12 h-12 text-white stroke-[2.5]" />
-            </div>
-          </div>
-
-          {/* --- HORIZONTALLY SCROLLING CARDS CONTAINER --- */}
-          <motion.div
-            style={{ x }}
-            className="flex gap-8 sm:gap-12 pl-6 sm:pl-16 md:pl-24 pr-12 items-center"
-          >
-            {testimonials.map((item, index) => (
-              <TestimonialCard key={item.id} item={item} index={index} />
-            ))}
-          </motion.div>
-
-          {/* SCROLL PROGRESS INDICATOR FOOTER BAR */}
-          <div className="absolute bottom-10 left-12 right-12 flex items-center justify-between text-xs font-bold text-zinc-800/80">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-orange-600 animate-ping" />
-              <span className="uppercase tracking-wider">Scroll Down to Explore</span>
-            </div>
-          </div>
-
-          {/* DIAGONAL STRIPES ACCENT AT BOTTOM */}
-          <div className="absolute bottom-0 left-0 right-0 h-6 opacity-30 bg-[repeating-linear-gradient(45deg,#ff5500,#ff5500_15px,transparent_15px,transparent_30px)] pointer-events-none" />
+        {/* Floating Decorative SVG Icons */}
+        <div className="absolute top-4 left-[10%] hidden opacity-40 md:block animate-bounce [animation-duration:3s]">
+          <ThumbsUp className="w-12 h-12 text-orange-500 stroke-[2.5]" />
         </div>
-      </section>
+        <div className="absolute top-8 right-[12%] hidden opacity-40 md:block animate-pulse">
+          <MessageSquare className="w-12 h-12 text-orange-500 stroke-[2.5]" />
+        </div>
+      </div>
 
+      {/* SWIPER CAROUSEL CONTAINER */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-12">
+        <Swiper
+          modules={[Autoplay, Navigation, Pagination]}
+          spaceBetween={30}
+          slidesPerView={1}
+          loop={true}
+          autoplay={{
+            delay: 4000,
+            disableOnInteraction: false,
+          }}
+          pagination={{
+            clickable: true,
+            el: ".swiper-custom-pagination",
+          }}
+          navigation={{
+            prevEl: prevRef.current,
+            nextEl: nextRef.current,
+          }}
+          onBeforeInit={(swiper) => {
+            swiper.params.navigation.prevEl = prevRef.current;
+            swiper.params.navigation.nextEl = nextRef.current;
+          }}
+          breakpoints={{
+            640: {
+              slidesPerView: 1,
+            },
+            768: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: 3,
+            },
+          }}
+          className="pb-16"
+        >
+          {testimonials.map((item, index) => (
+            <SwiperSlide key={item.id} className="py-4">
+              <TestimonialCard item={item} index={index} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {/* CAROUSEL CONTROLS BAR (Navigation Arrows & Pagination Dots) */}
+        <div className="flex items-center justify-between mt-6 px-2">
+          
+          {/* Custom Pagination Bullets */}
+          <div className="swiper-custom-pagination flex items-center gap-2 !w-auto" />
+
+          {/* Custom Navigation Arrow Buttons */}
+          <div className="flex items-center gap-3">
+            <button
+              ref={prevRef}
+              aria-label="Previous Slide"
+              className="h-10 w-10 rounded-full border-2 border-orange-500/40 bg-white text-orange-600 flex items-center justify-center shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300 cursor-pointer active:scale-95"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              ref={nextRef}
+              aria-label="Next Slide"
+              className="h-10 w-10 rounded-full border-2 border-orange-500/40 bg-white text-orange-600 flex items-center justify-center shadow-md hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all duration-300 cursor-pointer active:scale-95"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Custom styles for Swiper pagination bullets */}
+      <style>{`
+        .swiper-custom-pagination .swiper-pagination-bullet {
+          width: 10px;
+          height: 10px;
+          background: #d4d4d8;
+          opacity: 1;
+          border-radius: 9999px;
+          transition: all 0.3s ease;
+        }
+        .swiper-custom-pagination .swiper-pagination-bullet-active {
+          width: 28px;
+          background: #ff5500;
+        }
+      `}</style>
     </div>
   );
 }

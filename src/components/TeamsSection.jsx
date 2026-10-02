@@ -75,7 +75,7 @@ export default function TeamsSection() {
     const [selectedMember, setSelectedMember] = useState(null);
 
     return (
-        <section className="relative w-full overflow-hidden bg-white px-4 py-12 sm:px-6 md:px-8 md:py-20">
+        <section className="relative w-full overflow-hidden bg-white px-4 py-2 sm:px-4 md:px-8 md:py-4">
             <div className="mx-auto w-full max-w-6xl">
 
                 {/* =====================================================

@@ -119,7 +119,7 @@ export default function ServiceListSection() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section className="relative w-full bg-[#fffaf5] px-6 py-20 text-zinc-900 lg:px-20 overflow-hidden">
+    <section className="relative w-full bg-[#fffaf5] px-6 py-2 text-zinc-900 lg:px-8 overflow-hidden">
       <div className="mx-auto max-w-5xl">
         
         {/* LIST CONTAINER WITH REPEATED SCROLL TRIGGER */}

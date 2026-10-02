@@ -86,7 +86,7 @@ export default function HowWeWorkSection({ theme = "light" }) {
   const svgConnectorStroke = isDark ? "#38bdf8" : "#6366f1";
 
   return (
-    <section className={`relative min-h-screen px-6 py-24 transition-colors duration-500 lg:px-16 ${bgStyle}`}>
+    <section className={`relative min-h-auto px-6 py-4 transition-colors duration-500 lg:px-16 ${bgStyle}`}>
       <div className={`pointer-events-none absolute inset-0 [background-size:24px_24px] ${dotMeshStyle}`} />
 
       <div className="relative z-10 mx-auto max-w-7xl">
