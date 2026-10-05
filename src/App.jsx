@@ -5,6 +5,9 @@ import LogoLoading from './components/Loading' // DGP logo reveal  -> HOME only
 import PageLoader from './components/PageLoader' // light dynamic loader -> every other page
 import ServiceLayout from './pages/services/ServiceLayout'
 import BackToTop from './components/BackToTop'
+import FloatingContactButtons from './hooks/useFloatingContactButtons.jsx'
+import siteDate from './data/site.js';
+import useScrollToTop from './hooks/useScrollToTop.js'
 
 // Lazy load your pages for code splitting
 const Home = lazy(() => import('./pages/Home'))
@@ -44,7 +47,7 @@ function Ready({ onReady }) {
 const PLAY_ON_EVERY_HOME_VISIT = true
 let splashPlayedOnce = false
 
-function HomeRoute() {
+function HomeRoute({ onAnimationComplete }) {
   const [showSplash, setShowSplash] = useState(
     () => PLAY_ON_EVERY_HOME_VISIT || !splashPlayedOnce
   )
@@ -56,8 +59,9 @@ function HomeRoute() {
   const handleComplete = useCallback(() => {
     splashPlayedOnce = true
     setShowSplash(false)
+    onAnimationComplete()
     // 👉 anything you want to run when the loader finishes goes here
-  }, [])
+  }, [onAnimationComplete])
 
   // stop the page behind the loader from scrolling
   useEffect(() => {
@@ -80,36 +84,45 @@ function HomeRoute() {
       <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
         <Home />
         <Ready onReady={handleReady} />
-        <BackToTop />
       </Suspense>
     </>
   )
 }
 
 function App() {
+  useScrollToTop() // Custom hook to scroll to top on route change
+  const isHome = window.location.pathname === "/";
+  const [homeAnimationComplete, setHomeAnimationComplete] = useState(!isHome);
   return (
-    // every page except Home uses the light dynamic loader
-    <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route path="/" element={<HomeRoute />} />
-        <Route path="/about-us" element={<About />} />
-        <Route path="/services" element={<ServiceLayout />}>
-          <Route index element={<Navigate to="/services/seo-service" replace />} />
-          <Route path="seo-service" element={<SeoService />} />
-          <Route path="local-seo-service" element={<LocalSeoService />} />
-          <Route path="link-building" element={<LinkBuilding />} />
-          <Route path="ppc-google-ads" element={<PpcGoogleAds />} />
-          <Route path="social-media-marketing" element={<SocialMediaMarketing />} />
-          <Route path="web-design-development" element={<WebDesignDevelopment />} />
-          <Route path="app-development" element={<AppDevelopment />} />
-          <Route path="video-marketing" element={<VideoMarketing />} />
-          <Route path="content-marketing" element={<ContentMarketing />} />
-        </Route>
-        <Route path="/faqs" element={<Faqs />} />
-        <Route path="/contact-us" element={<ContactUs />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+    <>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<HomeRoute onAnimationComplete={() => setHomeAnimationComplete(true)} />} />
+          <Route path="/about-us" element={<About />} />
+          <Route path="/services" element={<ServiceLayout />}>
+            <Route index element={<Navigate to="/services/seo-service" replace />} />
+            <Route path="seo-service" element={<SeoService />} />
+            <Route path="local-seo-service" element={<LocalSeoService />} />
+            <Route path="link-building" element={<LinkBuilding />} />
+            <Route path="ppc-google-ads" element={<PpcGoogleAds />} />
+            <Route path="social-media-marketing" element={<SocialMediaMarketing />} />
+            <Route path="web-design-development" element={<WebDesignDevelopment />} />
+            <Route path="app-development" element={<AppDevelopment />} />
+            <Route path="video-marketing" element={<VideoMarketing />} />
+            <Route path="content-marketing" element={<ContentMarketing />} />
+          </Route>
+          <Route path="/faqs" element={<Faqs />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+      <BackToTop />
+      <FloatingContactButtons
+        phoneNumber={siteDate?.phone}
+        whatsappMessage="Hello, I would like to know more about your services."
+        show={homeAnimationComplete}
+      />
+    </>
   )
 }
 

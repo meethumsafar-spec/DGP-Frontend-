@@ -98,14 +98,14 @@ export default function HowWeWorkSection({ theme = "light" }) {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: false, amount: 0.5 }}
-            className="inline-flex flex-wrap justify-center text-5xl font-black tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+            className="inline-flex flex-wrap justify-center text-3xl font-black tracking-tight sm:text-5xl md:text-7xl lg:text-8xl"
           >
             {titleText.split("").map((char, i) => (
               <motion.span
                 key={i}
                 custom={i}
                 variants={letterVariants}
-                className={char === " " ? "mr-4" : primaryAccent}
+                className={char === " " ? "mr-2 sm:mr-4" : primaryAccent}
               >
                 {char}
               </motion.span>

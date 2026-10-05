@@ -1,10 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const servicesList = [
   {
     id: "seo",
     title: "SEO Service",
+    link: "/services/seo-service",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="absolute -left-3 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#ff6500] text-white shadow-md">
@@ -26,6 +28,7 @@ const servicesList = [
   {
     id: "smm",
     title: "Social Media Marketing",
+    link: "/services/social-media-marketing",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="flex items-center gap-3 px-3 py-2">
@@ -46,6 +49,7 @@ const servicesList = [
   {
     id: "email",
     title: "Email Marketing",
+    link: "/services/#",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="flex items-center gap-2 px-3 py-2">
@@ -62,6 +66,7 @@ const servicesList = [
   {
     id: "local-seo",
     title: "Local SEO Service",
+    link: "/services/local-seo-service",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="flex items-center gap-2 px-3 py-2">
@@ -79,6 +84,7 @@ const servicesList = [
   {
     id: "web-dev",
     title: "Web Design & Development",
+    link: "/services/web-design-development",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="flex items-center gap-3 px-3 py-2">
@@ -117,6 +123,7 @@ const rowVariants = {
 
 export default function ServiceListSection() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const navigate = useNavigate();
 
   return (
     <section className="relative w-full bg-[#fffaf5] px-6 pt-8 py-2 text-zinc-900 lg:px-8 overflow-hidden">
@@ -137,6 +144,7 @@ export default function ServiceListSection() {
               <motion.div
                 key={service.id}
                 variants={rowVariants}
+                onClick={() => navigate(service.link)}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 className="group relative border-b border-zinc-300 transition-colors duration-300 cursor-pointer overflow-visible"
