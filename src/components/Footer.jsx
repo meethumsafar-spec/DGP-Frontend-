@@ -81,6 +81,8 @@ const socialLinks = [
   },
 ];
 
+const isDark = false; // Set this to true if you want dark mode styling
+
 const companyLinks = [
   { name: "Home", href: "/", visible: true },
   { name: "About Us", href: "/about-us", visible: true },
@@ -265,6 +267,27 @@ export default function Footer() {
           </motion.div>
         </div>
       </motion.div>
+
+      {/* Bottom Big Text Watermark */}
+      <div
+        className={`w-full pt-4 border-t leading-none relative overflow-hidden z-10 ${isDark ? "border-zinc-900" : "border-zinc-100"
+          }`}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: isDark ? 0.35 : 0.25, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="w-full flex justify-center items-end select-none"
+        >
+          <span
+            className="font-black text-transparent bg-clip-text bg-gradient-to-t from-orange-600 via-amber-500 to-amber-300 uppercase block text-center w-full leading-none tracking-tighter px-2"
+            style={{ fontSize: "clamp(1.5rem, 7.5vw, 7.9rem)" }}
+          >
+            DIGITALGROWTHPARTNER
+          </span>
+        </motion.div>
+      </div>
 
       {/* Copyright */}
       <div className="relative z-10 w-full border-t border-zinc-200 pt-6 text-center">

@@ -5,12 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 /*  DGP — Digital Growth Partner : logo-reveal loading screen           */
 /*                                                                       */
 /*  What it does (same sequence as the reference video):                 */
-/*   1. an orange ring draws itself with a glowing head                  */
-/*   2. ring grows thicker, then shrinks to a point                      */
-/*   3. the DGP logo outline draws, then fills with orange + a sheen     */
-/*   4. the logo HOLDS (with a repeating sheen) until your app is ready  */
-/*   5. a ring appears around the logo, the logo blurs out, and orange   */
-/*      floods the whole screen  ->  onComplete()                        */
+/*   1. the DGP logo outline draws straight away (no first circle)       */
+/*   2. the logo fills with orange + a light sheen                       */
+/*   3. the logo HOLDS (with a repeating sheen) until your app is ready  */
+/*   4. a ring draws around the logo. The orange then fills the circle   */
+/*      from the centre outwards: the logo is orange outside the fill    */
+/*      and white inside it, so it is ALWAYS visible (never an empty     */
+/*      circle). Then the circle grows to fill the whole screen with     */
+/*      the white logo still in the centre -> onComplete()               */
 /*                                                                       */
 /*  Props                                                                */
 /*   ready       boolean  default true. Pass false while your data is    */
@@ -39,14 +41,15 @@ const LOGO_PATHS = [
 const LOGO_ALL = LOGO_PATHS.join(" ");
 
 /* ---------- geometry (stage is centred on 0,0) ---------- */
-const R = 225; // first ring radius
 const R2 = 260; // ring that wraps the logo at the end
+const INK_R = R2 - 2; // radius of the orange fill inside that ring
 const ringPath = (r) =>
   `M0 ${-r}A${r} ${r} 0 1 0 0 ${r}A${r} ${r} 0 1 0 0 ${-r}Z`; // counter-clockwise from the top
 
 /* ---------- timing (seconds) ---------- */
-const INTRO = 3.4; // length of the intro; the logo holds after this
-const OUTRO = 1.5; // ring + flood
+const INTRO = 1.8; // length of the intro; the logo holds after this
+const OUTRO = 2.7; // ring + ink fill + flood + final hold (logo visible all the way)
+const SMOOTH = [0.65, 0, 0.35, 1]; // smooth ease-in-out for the outro
 
 /* build a framer-motion variant from { prop: [ [time, value], ... ] } */
 const pad = (pts, total) => {
@@ -95,7 +98,6 @@ const Loading = ({ onComplete, ready = true }) => {
 
   const [phase, setPhase] = useState("intro"); // "intro" -> "outro"
   const [introDone, setIntroDone] = useState(false);
-  const [ringGone, setRingGone] = useState(false);
   const [outlineGone, setOutlineGone] = useState(false);
 
   const doneRef = useRef(onComplete);
@@ -107,8 +109,7 @@ const Loading = ({ onComplete, ready = true }) => {
   useEffect(() => {
     if (reduceMotion) return undefined;
     const ids = [
-      setTimeout(() => setRingGone(true), 2000),
-      setTimeout(() => setOutlineGone(true), 3200),
+      setTimeout(() => setOutlineGone(true), 1500),
       setTimeout(() => setIntroDone(true), INTRO * 1000),
     ];
     return () => ids.forEach(clearTimeout);
@@ -138,67 +139,33 @@ const Loading = ({ onComplete, ready = true }) => {
 
   const V = useMemo(
     () => ({
-      ringG: {
-        intro: build(
-          {
-            opacity: [[[0, 0], [0.05, 1], [1.75, 1], [1.9, 0]]],
-            scale: [[[0, 0.85], [0.95, 1], [1.35, 0.9], [1.75, 0.47], [1.9, 0.3]]],
-          },
-          INTRO
-        ),
-      },
-      ringDraw: {
-        intro: build(
-          {
-            pathLength: [[[0, 0], [0.1, 0], [0.95, 1]]],
-            strokeWidth: [[[0, 3.5], [0.95, 3.4], [1.35, 7.8], [1.75, 17]]],
-          },
-          INTRO
-        ),
-      },
-      ringHead: {
-        intro: build(
-          {
-            pathOffset: [[[0, -0.04], [0.1, -0.04], [0.95, 0.96]]],
-            opacity: [[[0, 0], [0.1, 1], [0.95, 1], [1.1, 0]]],
-          },
-          INTRO
-        ),
-      },
-      spark: {
-        intro: build(
-          {
-            opacity: [[[0, 0], [0.1, 1], [0.4, 0]]],
-            scale: [[[0, 0.3], [0.1, 2], [0.4, 1]]],
-          },
-          INTRO
-        ),
-      },
       logoG: {
         intro: build(
           {
-            opacity: [[[0, 0], [1.7, 0], [1.75, 1]]],
-            scale: [[[0, 0.94], [1.75, 0.945], [2.9, 1]], "easeOut"],
+            opacity: [[[0, 0], [0.06, 1]]],
+            scale: [[[0, 0.945], [1.2, 1]], "easeOut"],
           },
           INTRO
         ),
-        outro: build(
-          {
-            opacity: [[[0, 1], [0.4, 1], [1.0, 0]]],
-            scale: [[[0, 1], [1.0, 0.96]]],
-            filter: [[[0, "blur(0px)"], [0.4, "blur(0px)"], [1.0, "blur(12px)"]]],
-          },
-          OUTRO
-        ),
+        // logo stays exactly as it is, fully visible, during the whole outro
+        outro: build({ opacity: [[[0, 1]]] }, OUTRO),
+      },
+      // orange fill grows from the centre of the ring (0.9s -> 1.5s)
+      inkDisc: {
+        outro: build({ r: [[[0, 0], [0.9, 0], [1.5, INK_R]], SMOOTH] }, OUTRO),
+      },
+      // same circle, in logo coordinates: reveals the WHITE logo inside the fill
+      inkClip: {
+        outro: build({ r: [[[0, 0], [0.9, 0], [1.5, INK_R / LOGO_S]], SMOOTH] }, OUTRO),
       },
       fill: {
-        intro: build({ opacity: [[[0, 0], [2.3, 0], [2.9, 1]]] }, INTRO),
+        intro: build({ opacity: [[[0, 0], [0.6, 0], [1.2, 1]]] }, INTRO),
       },
       outline: {
         intro: build(
           {
-            pathLength: [[[0, 0], [1.75, 0], [2.5, 1]]],
-            opacity: [[[0, 0], [1.7, 0], [1.75, 1], [2.5, 1], [3.0, 0]]],
+            pathLength: [[[0, 0], [0.06, 0], [0.8, 1]]],
+            opacity: [[[0, 0], [0.06, 1], [0.8, 1], [1.3, 0]]],
           },
           INTRO
         ),
@@ -206,22 +173,25 @@ const Loading = ({ onComplete, ready = true }) => {
       shadow: {
         intro: build(
           {
-            opacity: [[[0, 0], [1.9, 0], [2.8, 0.8]]],
-            scaleX: [[[0, 0.6], [1.9, 0.6], [2.8, 1]], "easeOut"],
+            opacity: [[[0, 0], [0.2, 0], [1.1, 0.8]]],
+            scaleX: [[[0, 0.6], [0.2, 0.6], [1.1, 1]], "easeOut"],
           },
           INTRO
         ),
         outro: build({ opacity: [[[0, 0.8], [0.6, 0]]] }, OUTRO),
       },
       flare: {
-        intro: build({ opacity: [[[0, 0], [2.0, 0], [2.8, 0.35]]] }, INTRO),
+        intro: build({ opacity: [[[0, 0], [0.3, 0], [1.1, 0.35]]] }, INTRO),
         outro: build({ opacity: [[[0, 0.35], [0.8, 0]]] }, OUTRO),
       },
       r2G: {
         outro: build(
           {
-            opacity: [[[0, 0], [0.2, 1]]],
-            scale: [[[0, 0.97], [0.2, 1], [0.5, 1], [1.45, FS]], "easeIn"],
+            opacity: [[[0, 0], [0.25, 1]]],
+            // ring appears (0-0.6), holds with the logo inside (0.6-0.9),
+            // orange fills the circle (0.9-1.5), then the circle grows to
+            // cover the screen smoothly (1.5-2.3) and holds
+            scale: [[[0, 0.97], [0.6, 1], [1.5, 1], [2.3, FS]], SMOOTH],
           },
           OUTRO
         ),
@@ -229,14 +199,11 @@ const Loading = ({ onComplete, ready = true }) => {
       r2Ring: {
         outro: build(
           {
-            pathLength: [[[0, 0], [0.35, 1]]],
-            strokeWidth: [[[0, 1.5], [0.5, 9]]],
+            pathLength: [[[0, 0], [0.6, 1]], SMOOTH],
+            strokeWidth: [[[0, 1.5], [0.7, 9]], SMOOTH],
           },
           OUTRO
         ),
-      },
-      r2Fill: {
-        outro: build({ opacity: [[[0, 0], [0.45, 0], [0.9, 1]]] }, OUTRO),
       },
     }),
     [FS]
@@ -319,6 +286,16 @@ const Loading = ({ onComplete, ready = true }) => {
           <filter id="dgp-soft2">
             <feGaussianBlur stdDeviation="8" />
           </filter>
+          {/* grows with the orange fill -> shows the white logo only inside it */}
+          <clipPath id="dgp-ink-clip">
+            <motion.circle
+              cx={LOGO_W / 2}
+              cy={LOGO_H / 2 + 5 / LOGO_S}
+              initial={{ r: 0 }}
+              animate={phase}
+              variants={V.inkClip}
+            />
+          </clipPath>
           <clipPath id="dgp-logo-clip">
             <path d={LOGO_ALL} fillRule="evenodd" />
           </clipPath>
@@ -350,50 +327,28 @@ const Loading = ({ onComplete, ready = true }) => {
           variants={V.shadow}
         />
 
-        {/* 1-2. ring that draws itself */}
-        {!ringGone && (
-          <>
-            <motion.g
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={phase}
-              variants={V.ringG}
-            >
-              <g filter="url(#dgp-glow)">
-                <motion.path
-                  d={ringPath(R)}
-                  fill="none"
-                  stroke={ORANGE}
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, strokeWidth: 3.5 }}
-                  animate={phase}
-                  variants={V.ringDraw}
-                />
-                <motion.path
-                  d={ringPath(R)}
-                  fill="none"
-                  stroke="#fff6e8"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0.04, pathOffset: -0.04, opacity: 0 }}
-                  animate={phase}
-                  variants={V.ringHead}
-                />
-              </g>
-            </motion.g>
-            <motion.circle
-              cx="0"
-              cy={-R}
-              r="4"
-              fill="#ffd9b0"
-              filter="url(#dgp-glow)"
-              initial={{ opacity: 0, scale: 0.3 }}
-              animate={phase}
-              variants={V.spark}
-            />
-          </>
-        )}
+        {/* 5. ring around the logo, then the orange flood — drawn BELOW the logo */}
+        <motion.g initial={{ opacity: 0, scale: 0.97 }} animate={phase} variants={V.r2G}>
+          <motion.circle
+            cx="0"
+            cy="0"
+            fill="url(#dgp-flood)"
+            initial={{ r: 0 }}
+            animate={phase}
+            variants={V.inkDisc}
+          />
+          <motion.path
+            d={ringPath(R2)}
+            fill="none"
+            stroke={ORANGE}
+            strokeLinecap="round"
+            initial={{ pathLength: 0, strokeWidth: 1.5 }}
+            animate={phase}
+            variants={V.r2Ring}
+          />
+        </motion.g>
 
-        {/* 3-4. the logo */}
+        {/* the logo (outline draws -> fills -> holds) */}
         <g transform={`translate(${logoX} ${logoY}) scale(${LOGO_S})`}>
           <motion.g
             initial={{ opacity: 0, scale: 0.94, filter: "blur(0px)" }}
@@ -408,6 +363,11 @@ const Loading = ({ onComplete, ready = true }) => {
               animate={phase}
               variants={V.fill}
             />
+            {/* white logo: only visible INSIDE the growing orange fill, so the
+                logo is orange outside it and white inside it - never empty */}
+            <g clipPath="url(#dgp-ink-clip)">
+              <path d={LOGO_ALL} fill="#ffffff" fillRule="evenodd" />
+            </g>
 
             {/* sheen that sweeps across the logo, repeating while it holds */}
             <g clipPath="url(#dgp-logo-clip)">
@@ -422,7 +382,7 @@ const Loading = ({ onComplete, ready = true }) => {
                 animate={{ x: 700 }}
                 transition={{
                   duration: 0.8,
-                  delay: 2.7,
+                  delay: 1.0,
                   ease: "easeInOut",
                   repeat: Infinity,
                   repeatDelay: 1.8,
@@ -451,27 +411,6 @@ const Loading = ({ onComplete, ready = true }) => {
           </motion.g>
         </g>
 
-        {/* 5. ring around the logo, then the orange flood */}
-        <motion.g initial={{ opacity: 0, scale: 0.97 }} animate={phase} variants={V.r2G}>
-          <motion.circle
-            cx="0"
-            cy="0"
-            r={R2 - 2}
-            fill="url(#dgp-flood)"
-            initial={{ opacity: 0 }}
-            animate={phase}
-            variants={V.r2Fill}
-          />
-          <motion.path
-            d={ringPath(R2)}
-            fill="none"
-            stroke={ORANGE}
-            strokeLinecap="round"
-            initial={{ pathLength: 0, strokeWidth: 1.5 }}
-            animate={phase}
-            variants={V.r2Ring}
-          />
-        </motion.g>
       </svg>
     </motion.div>
   );
