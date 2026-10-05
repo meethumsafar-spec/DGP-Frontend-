@@ -30,6 +30,7 @@ const BusinessModelSection = () => {
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
+    video.preload = "auto"; // Ensure the video is preloaded for smoother playback
     video.play().catch(() => {});
   }, []);
 
@@ -44,7 +45,7 @@ const BusinessModelSection = () => {
         autoPlay
         loop
         playsInline
-        preload="metadata"
+        preload="auto "
         controls={false}
         disablePictureInPicture
         disableRemotePlayback

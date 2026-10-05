@@ -1,130 +1,12 @@
-import React from "react";
-import {
-  FaArrowRight,
-  FaChevronRight,
-  FaHome,
-} from "react-icons/fa";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { FaArrowRight } from "react-icons/fa";
 import socialMediaImage from "../../assets/img-my/04.jpg";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85";
-
-const services = [
-  { title: "SEO Service", path: "/services/seo-service" },
-  { title: "Local SEO Service", path: "/services/local-seo-service" },
-  { title: "Link Building", path: "/services/link-building" },
-  { title: "PPC (Google Ads)", path: "/services/ppc-google-ads" },
-  {
-    title: "Web Design & Development Service",
-    path: "/services/web-design-development",
-  },
-  {
-    title: "Social Media Marketing",
-    path: "/services/social-media-marketing",
-  },
-  { title: "App Development", path: "/services/app-development" },
-  { title: "Software Development", path: "/services/software-development" },
-  { title: "Email Marketing", path: "/services/email-marketing" },
-  { title: "Video Marketing", path: "/services/video-marketing" },
-  { title: "Content Marketing", path: "/services/content-marketing" },
-  { title: "Influencer Marketing", path: "/services/influencer-marketing" },
-];
 
 const SocialMediaMarketing = () => {
-  const activePath = "/services/social-media-marketing";
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-[#171717]">
-      <Navbar theme="dark" />
-
-      {/* HERO */}
-      <section
-        className="relative flex h-[250px] items-center justify-center bg-cover bg-center pt-14 sm:h-[280px] md:h-[300px]"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="absolute inset-0 bg-[#05091b]/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/30 via-[#05091b]/50 to-[#05091b]/75" />
-
-        <div className="relative z-10 px-4 text-center">
-          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Social Media Marketing
-          </h1>
-
-          <div className="mt-3 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
-            <a
-              href="/"
-              className="flex items-center gap-2 text-white transition-colors hover:text-[#ff6500]"
-            >
-              <FaHome className="text-[#ff6500]" size={13} />
-              Home
-            </a>
-
-            <FaChevronRight className="text-white/50" size={9} />
-
-            <span className="text-[#ff6500]">
-              Social Media Marketing
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <main className="mx-auto max-w-[1400px] px-3 py-6 sm:px-5 sm:py-8 lg:px-6">
-        <div className="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[310px_minmax(0,1fr)]">
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-5">
-            {/* SERVICES */}
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.10)]">
-              <div className="px-5 pb-2 pt-5">
-                <h2 className="text-lg font-bold text-[#ff6500]">
-                  All Services
-                </h2>
-              </div>
-
-              <div className="px-5 pb-4">
-                {services.slice(0, 6).map((service) => {
-                  const isActive = service.path === activePath;
-
-                  return (
-                    <a
-                      key={service.path}
-                      href={service.path}
-                      className={`flex min-h-[54px] items-center border-b text-sm font-semibold transition-colors last:border-b-0 ${
-                        isActive
-                          ? "border-[#ff6500] text-[#ff6500]"
-                          : "border-gray-100 text-gray-800 hover:border-[#ff6500]/40 hover:text-[#ff6500]"
-                      }`}
-                    >
-                      {service.title}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* CONTACT CARD */}
-            <div className="mt-4 rounded-2xl bg-gradient-to-br from-[#45b8f2] to-[#43c7ef] px-7 py-10 text-white shadow-[0_5px_20px_rgba(0,0,0,0.10)]">
-              <h3 className="text-2xl font-bold">Contact Us for help</h3>
-
-              <p className="mt-4 text-sm font-medium leading-6 text-white/95">
-                Get in touch and let us know how we can help touch as soon as
-                possible.
-              </p>
-
-              <a
-                href="/contact-us"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#ff6500] px-5 py-3 text-xs font-bold text-white shadow-[0_5px_15px_rgba(255,101,0,0.25)] transition-all hover:bg-[#e85b00] hover:shadow-[0_8px_20px_rgba(255,101,0,0.35)]"
-              >
-                Discover More
-                <FaArrowRight size={12} />
-              </a>
-            </div>
-          </aside>
-
-          {/* CONTENT */}
-          <article className="min-w-0">
+    <>
+<article className="min-w-0">
             {/* IMAGE */}
             <div className="mb-5 overflow-hidden">
               <img
@@ -304,11 +186,7 @@ const SocialMediaMarketing = () => {
               </a>
             </section>
           </article>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

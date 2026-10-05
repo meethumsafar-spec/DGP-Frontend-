@@ -1,31 +1,6 @@
-import React, { useState } from "react";
-import {
-  FaArrowRight,
-  FaChevronDown,
-  FaHome,
-  FaPlus,
-} from "react-icons/fa";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { useState } from "react";
+import { FaChevronDown, FaPlus } from "react-icons/fa";
 import appDevelopmentImage from "../../assets/img-my/03.jpg";
-
-const heroImage =
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85";
-
-const services = [
-  { title: "SEO Service", path: "/services/seo-service" },
-  { title: "Local SEO Service", path: "/services/local-seo-service" },
-  { title: "Link Building", path: "/services/link-building" },
-  { title: "PPC (Google Ads)", path: "/services/ppc-google-ads" },
-  {
-    title: "Web Design & Development Service",
-    path: "/services/web-design-development",
-  },
-  {
-    title: "Social Media Marketing",
-    path: "/services/social-media-marketing",
-  },
-];
 
 const faqs = [
   {
@@ -52,99 +27,10 @@ const faqs = [
 
 const AppDevelopment = () => {
   const [openFaq, setOpenFaq] = useState(null);
-  const activePath = "/services/app-development";
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-[#171717]">
-      <Navbar theme="dark" />
-
-      {/* Hero */}
-      <section
-        className="relative flex h-[280px] items-center justify-center bg-cover bg-center md:h-[300px]"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="absolute inset-0 bg-[#05091b]/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/35 via-[#05091b]/50 to-[#05091b]/75" />
-
-        <div className="relative z-10 px-4 pt-12 text-center">
-          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[52px]">
-            App Development Services
-          </h1>
-
-          <div className="mt-3 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
-            <a
-              href="/"
-              className="flex items-center gap-2 text-white transition-colors hover:text-[#ff6500]"
-            >
-              <FaHome className="text-[#ff6500]" size={13} />
-              <span>Home</span>
-            </a>
-
-            <span className="text-white/50">|</span>
-
-            <span className="text-[#ff6500]">
-              App Development Services
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <main className="mx-auto max-w-[1400px] px-3 py-7 sm:px-5 md:px-6 lg:px-8">
-        <div className="grid items-start gap-5 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
-          {/* Sidebar */}
-          <aside className="lg:sticky lg:top-5">
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.10)]">
-              <div className="px-4 pb-2 pt-4">
-                <h2 className="text-base font-bold text-[#ff6500] sm:text-lg">
-                  All Services
-                </h2>
-              </div>
-
-              <div className="px-4 pb-3">
-                {services.map((service) => {
-                  const isActive = service.path === activePath;
-
-                  return (
-                    <a
-                      key={service.path}
-                      href={service.path}
-                      className={`block border-b py-3 text-[10px] font-semibold transition-colors sm:text-[11px] ${
-                        isActive
-                          ? "border-[#ff6500] text-[#ff6500]"
-                          : "border-gray-100 text-gray-800 hover:border-[#ff6500]/40 hover:text-[#ff6500]"
-                      }`}
-                    >
-                      {service.title}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Contact Card */}
-            <div className="mt-3 rounded-xl bg-gradient-to-br from-[#43aaf1] to-[#4bd0ef] p-5 text-white shadow-[0_5px_20px_rgba(0,0,0,0.10)] sm:p-6">
-              <h3 className="text-lg font-bold sm:text-xl">
-                Contact Us for help
-              </h3>
-
-              <p className="mt-2 text-[10px] font-medium leading-5 text-white/95 sm:text-[11px]">
-                Get in touch and let us know how we can help touch as soon as
-                possible.
-              </p>
-
-              <a
-                href="/contact-us"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#ff6500] px-4 py-2.5 text-[9px] font-bold text-white transition-all hover:bg-[#e85b00]"
-              >
-                Discover More
-                <FaArrowRight size={10} />
-              </a>
-            </div>
-          </aside>
-
-          {/* Article */}
-          <article className="min-w-0">
+    <>
+      <article className="min-w-0">
             {/* Intro */}
             <section>
               <h2 className="text-lg font-bold sm:text-xl md:text-2xl">
@@ -422,12 +308,10 @@ const AppDevelopment = () => {
                 that works seamlessly across devices.
               </p>
             </section>
-          </article>
-        </div>
-      </main>
+      </article>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-[1400px] px-3 pb-7 sm:px-5 md:px-6 lg:px-8">
+      <section className="mt-6">
         <h2 className="mb-3 text-xl font-bold text-[#ff6500] sm:text-2xl">
           Frequently Asked Questions
         </h2>
@@ -484,8 +368,7 @@ const AppDevelopment = () => {
         </div>
       </section>
 
-      <Footer />
-    </div>
+    </>
   );
 };
 

@@ -75,7 +75,7 @@ const cardVariants = {
 
 export default function ResultsSection() {
   return (
-    <section className="relative w-full bg-[#fffaf5] px-6 py-8 text-zinc-900 lg:px-8 overflow-hidden">
+    <section className="relative w-full bg-[#fffaf5] px-6 pt-10 py-8 text-zinc-900 lg:px-8 overflow-hidden">
       <div className="mx-auto max-w-6xl">
         
         {/* --- HEADER TITLE & SUBTITLE --- */}
@@ -84,7 +84,7 @@ export default function ResultsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-16"
+          className="text-center mb-8"
         >
           <h2 className="text-4xl font-black tracking-tight sm:text-6xl md:text-7xl text-[#ff6500]">
             Results That Build{" "}

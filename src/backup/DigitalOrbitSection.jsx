@@ -167,6 +167,7 @@ const DigitalOrbitSection = () => {
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
+    video.preload = "auto";
     video.play().catch(() => {});
   }, []);
 

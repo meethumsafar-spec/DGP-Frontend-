@@ -1,181 +1,13 @@
-import React from "react";
-import {
-  FiArrowRight,
-  FiChevronRight,
-  FiHome,
-  FiMapPin,
-} from "react-icons/fi";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { FiArrowRight } from "react-icons/fi";
 
 import localSeoImage from "../../assets/img-my/02.jpg";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85";
 
-
-const services = [
-  {
-    title: "SEO Service",
-    path: "/services/seo-service",
-  },
-  {
-    title: "Local SEO Service",
-    path: "/services/local-seo-service",
-  },
-  {
-    title: "Link Building",
-    path: "/services/link-building",
-  },
-  {
-    title: "PPC (Google Ads)",
-    path: "/services/ppc-google-ads",
-  },
-  {
-    title: "Web Design & Development Service",
-    path: "/services/web-design-development",
-  },
-  {
-    title: "Social Media Marketing",
-    path: "/services/social-media-marketing",
-  },
-  {
-    title: "App Development",
-    path: "/services/app-development",
-  },
-  {
-    title: "Software Development",
-    path: "/services/software-development",
-  },
-  {
-    title: "Email Marketing",
-    path: "/services/email-marketing",
-  },
-  {
-    title: "Video Marketing",
-    path: "/services/video-marketing",
-  },
-  {
-    title: "Content Marketing",
-    path: "/services/content-marketing",
-  },
-  {
-    title: "Influencer Marketing",
-    path: "/services/influencer-marketing",
-  },
-];
 
 const LocalSeoService = () => {
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-[#171717]">
-      <Navbar theme="dark" />
-
-      {/* HERO */}
-      <section
-        className="relative flex h-[245px] items-center justify-center overflow-hidden bg-cover bg-center sm:h-[270px] md:h-[300px]"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="absolute inset-0 bg-[#05091b]/70" />
-
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/25 via-[#05091b]/55 to-[#05091b]/75" />
-
-        <div className="relative z-10 px-4 pt-12 text-center">
-          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Local SEO Service
-          </h1>
-
-          <div className="mt-3 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
-            <a
-              href="/"
-              className="flex items-center gap-1.5 text-white transition-colors hover:text-[#ff6500]"
-            >
-              <FiHome size={14} className="text-[#ff6500]" />
-              Home
-            </a>
-
-            <FiChevronRight
-              size={14}
-              className="text-white/50"
-            />
-
-            <span className="text-[#ff6500]">
-              Local SEO Service
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* MAIN CONTENT */}
-      <main className="mx-auto max-w-[1280px] px-3 py-7 sm:px-5 sm:py-8 lg:px-6">
-        <div className="grid items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[255px_minmax(0,1fr)]">
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-5">
-            {/* SERVICES */}
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
-              <div className="px-5 pb-2 pt-5">
-                <h2 className="text-base font-bold text-[#ff6500] sm:text-lg">
-                  All Services
-                </h2>
-              </div>
-
-              <div className="px-4 pb-4">
-                {services.map((service) => {
-                  const isActive =
-                    service.path === "/services/local-seo-service";
-
-                  return (
-                    <a
-                      key={service.path}
-                      href={service.path}
-                      className={`group flex min-h-[40px] items-center justify-between border-b text-[10px] font-medium transition-all sm:text-[11px] ${
-                        isActive
-                          ? "border-[#ff6500] text-[#ff6500]"
-                          : "border-gray-100 text-gray-700 hover:border-[#ff6500]/40 hover:text-[#ff6500]"
-                      }`}
-                    >
-                      <span>{service.title}</span>
-
-                      <FiChevronRight
-                        size={12}
-                        className={`shrink-0 transition-transform ${
-                          isActive
-                            ? "text-[#ff6500]"
-                            : "text-transparent group-hover:translate-x-0.5 group-hover:text-[#ff6500]"
-                        }`}
-                      />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* CONTACT CARD */}
-            <div className="mt-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#43aef0] to-[#43c8ee] p-5 text-white shadow-[0_5px_20px_rgba(0,0,0,0.10)] sm:p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
-                <FiMapPin size={19} />
-              </div>
-
-              <h3 className="text-xl font-bold">
-                Contact Us for help
-              </h3>
-
-              <p className="mt-2 text-[11px] leading-5 text-white/95 sm:text-xs">
-                Get in touch and let us know how we can help touch as soon as
-                possible.
-              </p>
-
-              <a
-                href="/contact-us"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#ff6500] px-4 py-2.5 text-[10px] font-bold text-white shadow-[0_5px_15px_rgba(255,101,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-[#e85b00]"
-              >
-                Discover More
-                <FiArrowRight size={14} />
-              </a>
-            </div>
-          </aside>
-
-          {/* CONTENT */}
-          <article className="min-w-0">
+    <>
+<article className="min-w-0">
             {/* IMAGE */}
             <div className="relative mb-5 h-[280px] overflow-hidden sm:h-[350px] md:h-[400px]">
               <img
@@ -359,11 +191,7 @@ const LocalSeoService = () => {
               </div>
             </section>
           </article>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

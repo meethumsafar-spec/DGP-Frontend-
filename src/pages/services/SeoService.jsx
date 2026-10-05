@@ -1,70 +1,8 @@
-import React from "react";
-import {
-  FiArrowRight,
-  FiCheckCircle,
-  FiChevronRight,
-  FiHome,
-  FiSearch,
-} from "react-icons/fi";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
 
 import seoImage from "../../assets/img-my/01.png";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85";
 
-
-const services = [
-  {
-    title: "SEO Service",
-    path: "/services/seo-service",
-  },
-  {
-    title: "Local SEO Service",
-    path: "/services/local-seo-service",
-  },
-  {
-    title: "Link Building",
-    path: "/services/link-building",
-  },
-  {
-    title: "PPC (Google Ads)",
-    path: "/services/ppc-google-ads",
-  },
-  {
-    title: "Web Design & Development",
-    path: "/services/web-design-development",
-  },
-  {
-    title: "Social Media Marketing",
-    path: "/services/social-media-marketing",
-  },
-  {
-    title: "App Development",
-    path: "/services/app-development",
-  },
-  {
-    title: "Software Development",
-    path: "/services/software-development",
-  },
-  {
-    title: "Email Marketing",
-    path: "/services/email-marketing",
-  },
-  {
-    title: "Video Marketing",
-    path: "/services/video-marketing",
-  },
-  {
-    title: "Content Marketing",
-    path: "/services/content-marketing",
-  },
-  {
-    title: "Influencer Marketing",
-    path: "/services/influencer-marketing",
-  },
-];
 
 const seoBenefits = [
   {
@@ -124,117 +62,8 @@ const seoProcess = [
 
 const SeoService = () => {
   return (
-    <div className="min-h-screen bg-white text-[#171717]">
-      <Navbar theme="dark" />
-
-      {/* HERO */}
-      <section
-        className="relative flex h-[245px] items-center justify-center overflow-hidden bg-cover bg-center sm:h-[270px] md:h-[290px]"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="absolute inset-0 bg-[#05091b]/70" />
-
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/30 via-[#05091b]/55 to-[#05091b]/75" />
-
-        <div className="relative z-10 px-5 pt-12 text-center">
-
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-[46px]">
-            SEO Service
-          </h1>
-
-          <div className="mt-2 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
-            <a
-              href="/"
-              className="flex items-center gap-1.5 text-white transition-colors hover:text-[#ff6500]"
-            >
-              <FiHome size={14} />
-              Home
-            </a>
-
-            <FiChevronRight
-              size={14}
-              className="text-white/50"
-            />
-
-            <span className="text-[#ff6500]">SEO Service</span>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTENT */}
-      <main className="mx-auto max-w-[1280px] px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
-        <div className="grid items-start gap-6 lg:grid-cols-[225px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)]">
-          {/* SIDEBAR */}
-          <aside className="lg:sticky lg:top-5">
-            <div className="rounded-2xl border border-gray-200 bg-white shadow-[0_5px_25px_rgba(0,0,0,0.07)]">
-              <div className="border-b border-gray-100 px-4 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-5 w-1 rounded-full bg-[#ff6500]" />
-
-                  <h2 className="text-base font-bold text-[#171717]">
-                    All Services
-                  </h2>
-                </div>
-              </div>
-
-              <div className="p-2">
-                {services.map((service) => {
-                  const isActive =
-                    service.path === "/services/seo-service";
-
-                  return (
-                    <a
-                      key={service.path}
-                      href={service.path}
-                      className={`group flex items-center justify-between rounded-lg px-3 py-2.5 text-[11px] font-medium transition-all sm:text-xs ${
-                        isActive
-                          ? "bg-[#ff6500]/10 text-[#ff6500]"
-                          : "text-gray-600 hover:bg-[#ff6500]/5 hover:text-[#ff6500]"
-                      }`}
-                    >
-                      <span>{service.title}</span>
-
-                      <FiChevronRight
-                        size={13}
-                        className={`shrink-0 transition-transform ${
-                          isActive
-                            ? "text-[#ff6500]"
-                            : "text-gray-300 group-hover:translate-x-0.5 group-hover:text-[#ff6500]"
-                        }`}
-                      />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* CONTACT CARD */}
-            <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-[#48b9f3] to-[#43c6ef] p-5 text-white shadow-[0_6px_25px_rgba(0,0,0,0.10)]">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
-                <FiArrowRight size={18} />
-              </div>
-
-              <h3 className="text-lg font-bold">
-                Contact Us for help
-              </h3>
-
-              <p className="mt-2 text-[11px] leading-5 text-white/95">
-                Get in touch and let us know how we can help you grow your
-                business.
-              </p>
-
-              <a
-                href="/contact-us"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#ff6500] px-4 py-2.5 text-[10px] font-bold text-white shadow-[0_5px_15px_rgba(255,101,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-[#e95c00]"
-              >
-                Discover More
-                <FiArrowRight size={13} />
-              </a>
-            </div>
-          </aside>
-
-          {/* MAIN ARTICLE */}
-          <article className="min-w-0">
+    <>
+<article className="min-w-0">
             {/* SEO IMAGE */}
             <div className="mb-5 flex justify-center rounded-2xl bg-[#fafafa] px-4 py-3 sm:px-8">
               <img
@@ -434,11 +263,7 @@ const SeoService = () => {
               </div>
             </section>
           </article>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

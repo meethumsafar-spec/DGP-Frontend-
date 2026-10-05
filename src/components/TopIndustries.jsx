@@ -24,8 +24,8 @@ export default function TopIndustries() {
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 h-full flex flex-col justify-center">
         
         {/* Section Header */}
-        <h2 className="text-2xl md:text-3xl font-extrabold text-center text-gray-900 tracking-wide uppercase mb-6 md:mb-10 shrink-0">
-          OUR TOP RANK INDUSTRISE
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-none text-center uppercase mb-6 md:mb-10 shrink-0 bg-gradient-to-r from-orange-600 via-amber-500 to-orange-300 bg-clip-text text-transparent">
+          OUR TOP RANK INDUSTRIES
         </h2>
 
         {/* Desktop & Tablet Grid View */}

@@ -38,9 +38,9 @@ const HeroContainer = () => {
         <SwiperSlide className="w-full h-full">
           <HeroSection_3 isActive={activeIndex === 1} onEnd={handleVideoEnd} />
         </SwiperSlide>
-        <SwiperSlide className="w-full h-full">
+        {/* <SwiperSlide className="w-full h-full">
           <HeroSection_2 isActive={activeIndex === 2} onEnd={handleVideoEnd} />
-        </SwiperSlide>
+        </SwiperSlide> */}
       </Swiper>
     </div>
   );

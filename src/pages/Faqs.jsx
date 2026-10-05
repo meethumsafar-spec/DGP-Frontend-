@@ -77,96 +77,180 @@ const Faqs = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   const handleToggle = (index) => {
-    setOpenIndex((currentIndex) => (currentIndex === index ? null : index));
+    setOpenIndex((currentIndex) =>
+      currentIndex === index ? null : index
+    );
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-[#171717]">
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#171717]">
       <Navbar theme="dark" />
 
       {/* HERO */}
       <section
-        className="relative flex h-[250px] items-center justify-center bg-cover bg-center pt-16 sm:h-[280px] md:h-[300px]"
+        className="relative flex min-h-[120px] items-center justify-center bg-cover bg-center sm:min-h-[160px] md:min-h-[280px]"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-[#05091b]/65" />
+        <div className="absolute inset-0 bg-[#05091b]/70" />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/30 via-[#05091b]/50 to-[#05091b]/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/30 via-[#05091b]/50 to-[#05091b]/85" />
 
-        <div className="relative z-10 px-5 text-center">
-          <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl md:text-6xl">
+        <div className="relative z-10 w-full px-5 pt-16 text-center sm:px-6 md:px-10 md:pt-20">
+          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
             FAQs
           </h1>
 
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-medium sm:mt-5 sm:text-sm">
             <a
               href="/"
               className="flex items-center gap-2 text-white transition-colors hover:text-[#ff6500]"
             >
-              <FaHouse className="text-[#ff6500]" />
-              Home
+              <FaHouse className="text-[#ff6500]" size={13} />
+              <span>Home</span>
             </a>
 
-            <span className="text-white/50">|</span>
+            <span className="text-white/40">|</span>
 
             <span className="text-[#ff6500]">FAQs</span>
           </div>
         </div>
       </section>
 
-      {/* FAQ CONTENT */}
-      <main className="mx-auto max-w-[1400px] px-3 py-12 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
-        <div className="space-y-2">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
+      {/* FAQ SECTION */}
+      <main>
+        <section className="px-4 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 lg:px-10 xl:px-16">
+          <div className="mx-auto w-full max-w-5xl">
+            {/* SECTION HEADER */}
+            <div className="mx-auto mb-9 max-w-3xl text-center sm:mb-12">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff6500] sm:text-sm">
+                Frequently Asked Questions
+              </span>
 
-            return (
-              <div
-                key={faq.question}
-                className="overflow-hidden border border-[#e8e8e8] bg-white transition-shadow duration-200 hover:shadow-sm"
-              >
-                <button
-                  type="button"
-                  onClick={() => handleToggle(index)}
-                  aria-expanded={isOpen}
-                  className="flex min-h-[54px] w-full items-center gap-4 px-4 py-3 text-left sm:min-h-[58px] sm:px-5"
-                >
-                  <span className="flex w-5 shrink-0 items-center justify-center">
-                    <FaPlus
-                      className={`text-sm text-[#303030] transition-transform duration-200 ${
-                        isOpen ? "rotate-45" : ""
-                      }`}
-                    />
-                  </span>
+              <h2 className="mt-2 text-2xl font-bold leading-tight text-[#090b31] sm:text-3xl md:text-4xl">
+                Everything You Need to Know
+              </h2>
 
-                  <span className="flex-1 text-xs font-semibold text-[#090b31] sm:text-sm md:text-base">
-                    {faq.question}
-                  </span>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base sm:leading-7">
+                Find answers to some of the most common questions about our
+                digital marketing, SEO, advertising, and web development
+                services.
+              </p>
+            </div>
 
-                  <FaChevronRight
-                    className={`shrink-0 text-xs text-[#444] transition-transform duration-200 ${
-                      isOpen ? "rotate-90 text-[#ff6500]" : ""
+            {/* FAQ LIST */}
+            <div className="space-y-3">
+              {faqs.map((faq, index) => {
+                const isOpen = openIndex === index;
+                const contentId = `faq-answer-${index}`;
+                const buttonId = `faq-question-${index}`;
+
+                return (
+                  <div
+                    key={faq.question}
+                    className={`overflow-hidden rounded-xl border bg-white transition-all duration-300 ${
+                      isOpen
+                        ? "border-[#ff6500]/40 shadow-md"
+                        : "border-[#e8e8e8] shadow-sm hover:border-gray-300 hover:shadow-md"
                     }`}
-                  />
-                </button>
+                  >
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => handleToggle(index)}
+                      aria-expanded={isOpen}
+                      aria-controls={contentId}
+                      className="flex min-h-[62px] w-full items-center gap-3 px-4 py-4 text-left sm:min-h-[68px] sm:gap-4 sm:px-5 md:px-6"
+                    >
+                      {/* PLUS ICON */}
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 sm:h-9 sm:w-9 ${
+                          isOpen
+                            ? "bg-[#ff6500] text-white"
+                            : "bg-gray-100 text-[#303030]"
+                        }`}
+                      >
+                        <FaPlus
+                          size={12}
+                          className={`transition-transform duration-300 ${
+                            isOpen ? "rotate-45" : "rotate-0"
+                          }`}
+                        />
+                      </span>
 
-                <div
-                  className={`grid transition-all duration-300 ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="border-t border-[#eeeeee] px-12 pb-5 pt-4 text-xs leading-6 text-gray-600 sm:px-14 sm:text-sm">
-                      {faq.answer}
+                      {/* QUESTION */}
+                      <span
+                        className={`min-w-0 flex-1 pr-2 text-sm font-semibold leading-5 transition-colors sm:text-base sm:leading-6 ${
+                          isOpen ? "text-[#ff6500]" : "text-[#090b31]"
+                        }`}
+                      >
+                        {faq.question}
+                      </span>
+
+                      {/* CHEVRON */}
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                          isOpen
+                            ? "bg-[#fff1e8] text-[#ff6500]"
+                            : "bg-gray-50 text-gray-500"
+                        }`}
+                      >
+                        <FaChevronRight
+                          size={10}
+                          className={`transition-transform duration-300 ${
+                            isOpen ? "rotate-90" : "rotate-0"
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    {/* ANSWER */}
+                    <div
+                      id={contentId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="border-t border-[#eeeeee] px-4 pb-5 pt-4 sm:px-5 sm:pb-6 md:px-6">
+                          <p className="text-sm leading-6 text-gray-600 sm:text-[15px] sm:leading-7">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+
+            {/* BOTTOM CTA */}
+            <div className="mt-10 rounded-2xl bg-[#000329] px-5 py-8 text-center text-white sm:mt-12 sm:px-8 sm:py-10 md:px-10">
+              <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#ff6500] sm:text-sm">
+                Still Have Questions?
+              </span>
+
+              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">
+                Let’s Talk About Your Business
+              </h3>
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
+                Our team is ready to understand your goals and help you choose
+                the right digital marketing strategy for your business.
+              </p>
+
+              <a
+                href="/contact-us"
+                className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#ff6500] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#e95d00] hover:shadow-lg sm:w-auto sm:text-base"
+              >
+                Contact Our Team
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

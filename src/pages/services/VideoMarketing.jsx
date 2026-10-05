@@ -1,40 +1,6 @@
-import React from "react";
-import {
-  FaArrowRight,
-  FaChevronRight,
-  FaHome,
-  FaPlus,
-} from "react-icons/fa";
-import Navbar from "../../components/Navbar";
-import Footer from "../../components/Footer";
+import { FaChevronRight, FaPlus } from "react-icons/fa";
 import videoMarketingImage from "../../assets/img-my/02.jpg";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85";
-
-const services = [
-  { title: "SEO Service", path: "/services/seo-service" },
-  { title: "Local SEO Service", path: "/services/local-seo-service" },
-  { title: "Link Building", path: "/services/link-building" },
-  { title: "PPC (Google Ads)", path: "/services/ppc-google-ads" },
-  {
-    title: "Web Design & Development Service",
-    path: "/services/web-design-development",
-  },
-  {
-    title: "Social Media Marketing",
-    path: "/services/social-media-marketing",
-  },
-  { title: "App Development", path: "/services/app-development" },
-  { title: "Software Development", path: "/services/software-development" },
-  { title: "Email Marketing", path: "/services/email-marketing" },
-  { title: "Video Marketing", path: "/services/video-marketing" },
-  { title: "Content Marketing", path: "/services/content-marketing" },
-  {
-    title: "Influencer Marketing",
-    path: "/services/influencer-marketing",
-  },
-];
 
 const faqs = [
   "How long should my videos be?",
@@ -45,95 +11,8 @@ const faqs = [
 
 const VideoMarketing = () => {
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-[#171717]">
-      <Navbar theme="dark" />
-
-      {/* Hero */}
-      <section
-        className="relative flex h-[245px] items-center justify-center bg-cover bg-center pt-14 sm:h-[270px] md:h-[290px]"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
-        <div className="absolute inset-0 bg-[#05091b]/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05091b]/35 via-[#05091b]/50 to-[#05091b]/75" />
-
-        <div className="relative z-10 px-4 text-center">
-          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Video Marketing
-          </h1>
-
-          <div className="mt-3 flex items-center justify-center gap-2 text-xs font-medium sm:text-sm">
-            <a
-              href="/"
-              className="flex items-center gap-2 text-white transition-colors hover:text-[#ff6500]"
-            >
-              <FaHome className="text-[#ff6500]" />
-              Home
-            </a>
-
-            <span className="text-white/50">|</span>
-
-            <span className="text-[#ff6500]">Video Marketing</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Main */}
-      <main className="mx-auto max-w-[1400px] px-3 py-6 sm:px-5 lg:px-8">
-        <div className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)]">
-          {/* Sidebar */}
-          <aside className="lg:sticky lg:top-5">
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
-              <div className="px-4 pb-2 pt-4">
-                <h2 className="text-sm font-bold text-[#ff6500] sm:text-base">
-                  All Services
-                </h2>
-              </div>
-
-              <div className="px-4 pb-3">
-                {services.slice(0, 6).map((service) => {
-                  const isActive =
-                    service.path === "/services/video-marketing";
-
-                  return (
-                    <a
-                      key={service.path}
-                      href={service.path}
-                      className={`block border-b py-3 text-[10px] font-semibold transition-colors last:border-b-0 sm:text-[11px] ${
-                        isActive
-                          ? "border-[#ff6500] text-[#ff6500]"
-                          : "border-gray-100 text-gray-700 hover:border-[#ff6500]/40 hover:text-[#ff6500]"
-                      }`}
-                    >
-                      {service.title}
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Contact Card */}
-            <div className="mt-3 rounded-xl bg-gradient-to-br from-[#45b8f2] to-[#43c7ef] p-5 text-white shadow-[0_5px_20px_rgba(0,0,0,0.1)]">
-              <h3 className="text-base font-bold sm:text-lg">
-                Contact Us for help
-              </h3>
-
-              <p className="mt-2 text-[10px] font-medium leading-5 text-white/95 sm:text-[11px]">
-                Get in touch and let us know how we can help touch as soon as
-                possible.
-              </p>
-
-              <a
-                href="/contact-us"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#ff6500] px-4 py-2 text-[9px] font-bold text-white transition-all hover:bg-[#e85b00]"
-              >
-                Discover More
-                <FaArrowRight />
-              </a>
-            </div>
-          </aside>
-
-          {/* Content */}
-          <article className="min-w-0">
+    <>
+<article className="min-w-0">
             {/* Intro */}
             <section>
               <h2 className="text-xl font-bold text-[#171717] sm:text-2xl">
@@ -373,10 +252,7 @@ const VideoMarketing = () => {
               </p>
             </section>
           </article>
-        </div>
-      </main>
-
-      {/* FAQ */}
+{/* FAQ */}
       <section className="px-3 pb-6 sm:px-5 lg:px-4">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="text-xl font-bold text-[#ff6500] sm:text-2xl">
@@ -407,9 +283,7 @@ const VideoMarketing = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 

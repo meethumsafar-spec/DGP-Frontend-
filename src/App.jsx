@@ -1,6 +1,10 @@
-import React, { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Loading from './components/Loading'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
+import LogoLoading from './components/Loading' // DGP logo reveal  -> HOME only
+import PageLoader from './components/PageLoader' // light dynamic loader -> every other page
+import ServiceLayout from './pages/services/ServiceLayout'
+import BackToTop from './components/BackToTop'
 
 // Lazy load your pages for code splitting
 const Home = lazy(() => import('./pages/Home'))
@@ -18,21 +22,89 @@ const Faqs = lazy(() => import('./pages/Faqs'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+/*
+  Rendered next to <Home /> inside its own <Suspense>.
+  React only mounts it once the lazy Home chunk has finished loading,
+  so it is an exact "Home is ready" signal for the logo loader.
+*/
+function Ready({ onReady }) {
+  useEffect(() => {
+    onReady()
+  }, [onReady])
+  return null
+}
+
+/* ------------------------------------------------------------------ */
+/*  Home route: shows the DGP logo loader EVERY time Home loads        */
+/*  (page refresh, direct visit, or clicking back to Home).            */
+/*                                                                      */
+/*  Want it on refresh / first visit only, NOT when navigating back     */
+/*  to Home inside the site?  Set PLAY_ON_EVERY_HOME_VISIT = false.     */
+/* ------------------------------------------------------------------ */
+const PLAY_ON_EVERY_HOME_VISIT = true
+let splashPlayedOnce = false
+
+function HomeRoute() {
+  const [showSplash, setShowSplash] = useState(
+    () => PLAY_ON_EVERY_HOME_VISIT || !splashPlayedOnce
+  )
+  const [homeReady, setHomeReady] = useState(false)
+
+  const handleReady = useCallback(() => setHomeReady(true), [])
+
+  // ON LOADING COMPLETE -> remove the loader and show the Home screen
+  const handleComplete = useCallback(() => {
+    splashPlayedOnce = true
+    setShowSplash(false)
+    // 👉 anything you want to run when the loader finishes goes here
+  }, [])
+
+  // stop the page behind the loader from scrolling
+  useEffect(() => {
+    if (!showSplash) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [showSplash])
+
+  return (
+    <>
+      <AnimatePresence>
+        {showSplash && <LogoLoading ready={homeReady} onComplete={handleComplete} />}
+      </AnimatePresence>
+
+      {/* Home loads underneath while the logo loader plays.
+          Its own Suspense keeps the other-pages loader from showing here. */}
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        <Home />
+        <Ready onReady={handleReady} />
+        <BackToTop />
+      </Suspense>
+    </>
+  )
+}
+
 function App() {
   return (
-    <Suspense fallback={<Loading />}>
+    // every page except Home uses the light dynamic loader
+    <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeRoute />} />
         <Route path="/about-us" element={<About />} />
-        <Route path="/services/seo-service" element={<SeoService />} />
-        <Route path="/services/local-seo-service" element={<LocalSeoService />} />
-        <Route path="/services/link-building" element={<LinkBuilding />} />
-        <Route path="/services/ppc-google-ads" element={<PpcGoogleAds />} />
-        <Route path="/services/social-media-marketing" element={<SocialMediaMarketing />} />
-        <Route path="/services/web-design-development" element={<WebDesignDevelopment />} />
-        <Route path="/services/app-development" element={<AppDevelopment />} />
-        <Route path="/services/video-marketing" element={<VideoMarketing />} />
-        <Route path="/services/content-marketing" element={<ContentMarketing />} />
+        <Route path="/services" element={<ServiceLayout />}>
+          <Route index element={<Navigate to="/services/seo-service" replace />} />
+          <Route path="seo-service" element={<SeoService />} />
+          <Route path="local-seo-service" element={<LocalSeoService />} />
+          <Route path="link-building" element={<LinkBuilding />} />
+          <Route path="ppc-google-ads" element={<PpcGoogleAds />} />
+          <Route path="social-media-marketing" element={<SocialMediaMarketing />} />
+          <Route path="web-design-development" element={<WebDesignDevelopment />} />
+          <Route path="app-development" element={<AppDevelopment />} />
+          <Route path="video-marketing" element={<VideoMarketing />} />
+          <Route path="content-marketing" element={<ContentMarketing />} />
+        </Route>
         <Route path="/faqs" element={<Faqs />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="*" element={<NotFound />} />

@@ -84,7 +84,7 @@ const socialLinks = [
 const companyLinks = [
   { name: "Home", href: "/", visible: true },
   { name: "About Us", href: "/about-us", visible: true },
-  { name: "Blogs", href: "/blogs", visible: true },
+  { name: "Blogs", href: "#", visible: true },
   { name: "FAQs", href: "/faqs", visible: true },
   { name: "Contact Us", href: "/contact-us", visible: true },
 ];
