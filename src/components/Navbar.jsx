@@ -111,7 +111,6 @@ export default function Navbar({ theme = "dark" }) {
           />
         </motion.a>
 
-        ```
         <nav
           className={`absolute left-1/2 hidden h-[48px] w-[430px] -translate-x-1/2 items-center rounded-full border px-1 py-1 backdrop-blur-xl backdrop-saturate-150 md:flex lg:h-[50px] lg:w-[570px] lg:px-2 xl:h-[52px] xl:w-[680px] ${navBg}`}
         >
