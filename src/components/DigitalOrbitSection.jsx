@@ -7,6 +7,7 @@ import {
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import ManVideo from "../assets/standing-man.mp4";
+import { Link } from "react-router-dom";
 
 const personLabels = [
   {
@@ -159,27 +160,27 @@ const AboutUsSection = () => {
               {[
                 {
                   icon: Trophy,
-                  title: "10+",
-                  sub: "Years",
-                  desc: "Digital Marketing Experience",
+                  title: '10+',
+                  sub: 'Years',
+                  desc: 'Digital Marketing Experience',
                 },
                 {
                   icon: Target,
-                  title: "6+",
-                  sub: "Years",
-                  desc: "Experienced Specialists",
+                  title: '6+',
+                  sub: 'Years',
+                  desc: 'Experienced Specialists',
                 },
                 {
                   icon: Users,
-                  title: "360°",
-                  sub: "",
-                  desc: "Digital Growth Solutions",
+                  title: '360°',
+                  sub: '',
+                  desc: 'Digital Growth Solutions',
                 },
                 {
                   icon: TrendingUp,
-                  title: "Results Focused",
-                  sub: "",
-                  desc: "Strategy & Execution",
+                  title: 'Results Focused',
+                  sub: '',
+                  desc: 'Strategy & Execution',
                 },
               ].map((card, index) => (
                 <motion.div
@@ -191,27 +192,27 @@ const AboutUsSection = () => {
                       y: 0,
                       transition: {
                         duration: 0.5,
-                        ease: "easeOut",
+                        ease: 'easeOut',
                       },
                     },
                   }}
-                  className="flex flex-col items-center rounded-2xl border border-orange-400/40 bg-white p-4 text-center shadow-sm transition-shadow hover:shadow-md"
+                  className="group flex flex-col items-center rounded-2xl border border-orange-400/40 bg-white p-4 text-center shadow-sm transition-all duration-300 hover:bg-[#ff6a00] hover:shadow-md"
                 >
-                  <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600 transition-colors duration-300 group-hover:bg-white group-hover:text-[#ff6a00]">
                     <card.icon className="h-5 w-5" />
                   </div>
 
-                  <h4 className="text-xl font-black text-neutral-900 sm:text-2xl">
+                  <h4 className="text-xl font-black text-neutral-900 transition-colors duration-300 group-hover:text-white sm:text-2xl">
                     {card.title}
                   </h4>
 
                   {card.sub && (
-                    <span className="mb-1 text-xs font-bold text-neutral-800">
+                    <span className="mb-1 text-xs font-bold text-neutral-800 transition-colors duration-300 group-hover:text-white">
                       {card.sub}
                     </span>
                   )}
 
-                  <p className="mt-1 text-[11px] leading-tight text-neutral-500">
+                  <p className="mt-1 text-[11px] leading-tight text-neutral-500 transition-colors duration-300 group-hover:text-white">
                     {card.desc}
                   </p>
                 </motion.div>
@@ -219,12 +220,12 @@ const AboutUsSection = () => {
             </motion.div>
 
             <div className="flex flex-wrap items-center gap-6">
-              <a
-                href="#contact"
+              <Link
+                to="/contact-us "
                 className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-orange-600/25 transition-all hover:from-orange-700 hover:to-amber-600"
               >
                 let’s grow your brand
-              </a>
+              </Link>
 
               <a
                 href="#team"

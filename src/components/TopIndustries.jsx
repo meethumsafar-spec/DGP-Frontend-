@@ -2,18 +2,27 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 
+import img_1 from "../assets/indurtres-image/4.jpg";
+import img_2 from "../assets/indurtres-image/5.jpg";
+import img_3 from "../assets/indurtres-image/6.jpg";
+import img_4 from "../assets/indurtres-image/2.jpg";
+import img_5 from "../assets/indurtres-image/1.jpg";
+import img_6 from "../assets/indurtres-image/7.jpg";
+import img_7 from "../assets/indurtres-image/3.jpg";
+import img_8 from "../assets/indurtres-image/8.jpg";
+
 import 'swiper/css';
 import 'swiper/css/pagination';
 
 const industries = [
-  { title: 'Health Care', image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Dental', image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Oil & Gas', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Finance', image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Gift Delivery', image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Real Estate', image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Fashion', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600&auto=format&fit=crop' },
-  { title: 'Drop shipping', image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop' },
+  { title: 'Health Care', image: img_1 },
+  { title: 'Dental', image: img_2 },
+  { title: 'Oil & Gas', image: img_3 },
+  { title: 'Finance', image: img_4 },
+  { title: 'Gift Delivery', image: img_5 },
+  { title: 'Real Estate', image: img_6 },
+  { title: 'Fashion', image: img_7 },
+  { title: 'Drop shipping', image: img_8 },
 ];
 
 export default function TopIndustries() {

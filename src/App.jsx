@@ -16,6 +16,7 @@ const SeoService = lazy(() => import('./pages/services/SeoService'))
 const LocalSeoService = lazy(() => import('./pages/services/LocalSeoService'))
 const LinkBuilding = lazy(() => import('./pages/services/LinkBuilding'))
 const PpcGoogleAds = lazy(() => import('./pages/services/PpcGoogleAds'))
+const GeoAeoServicePage = lazy(() => import('./pages/services/GeoAeoServicePage'))
 const SocialMediaMarketing = lazy(() => import('./pages/services/SocialMediaMarketing'))
 const WebDesignDevelopment = lazy(() => import('./pages/services/WebDesignDevelopment'))
 const AppDevelopment = lazy(() => import('./pages/services/AppDevelopment'))
@@ -111,6 +112,7 @@ function App() {
             <Route path="video-marketing" element={<VideoMarketing />} />
             <Route path="content-marketing" element={<ContentMarketing />} />
           </Route>
+          <Route path="/services/geo-aeo-services" element={<GeoAeoServicePage />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="*" element={<NotFound />} />

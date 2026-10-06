@@ -59,7 +59,7 @@ const HeroSection_1 = ({ onEnd, isActive }) => {
         <div className="mb-6 w-full text-left">
           <motion.span
             variants={fadeInUp}
-            className="mb-1 block text-5xl font-black leading-none tracking-tight text-[#ff5722] sm:text-6xl md:text-7xl lg:text-[76px]"
+            className="mb-1 block text-5xl font-black leading-none tracking-tight text-black sm:text-6xl md:text-7xl lg:text-[76px]"
           >
             Digital Marketing
           </motion.span>
@@ -67,7 +67,7 @@ const HeroSection_1 = ({ onEnd, isActive }) => {
           <div className="flex flex-col gap-4 pt-2 md:flex-row md:items-baseline md:gap-8">
             <motion.span
               variants={fadeInUp}
-              className="text-5xl font-black leading-none tracking-tight text-[#ff5722] sm:text-6xl md:text-7xl lg:text-[76px]"
+              className="text-5xl font-black leading-none tracking-tight text-black sm:text-6xl md:text-7xl lg:text-[76px]"
             >
               Agency
             </motion.span>

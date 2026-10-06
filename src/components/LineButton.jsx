@@ -1,5 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 export const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -21,6 +22,9 @@ const lineExpand = {
 function LineButton({
     buttonText = "Connect with us",
 }) {
+
+  const navigation = useNavigate();
+
   return (
     <>
     {/* CONNECTED ORANGE BUTTON & LINE */}
@@ -40,6 +44,7 @@ function LineButton({
           <motion.button 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => navigation('/contact-us')}
             className="relative z-10 bg-[#ff5c00] hover:bg-[#e05200] text-white font-semibold text-xs px-6 py-2 rounded-xl shadow-md whitespace-nowrap transition-colors"
           >
             {buttonText}

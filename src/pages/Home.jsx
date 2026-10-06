@@ -24,6 +24,7 @@ import BusinessModelSection from "../components/BusinessModelSection";
 import HeroContainer from "../components/hero/HeroContainer";
 import TopIndustries from "../components/TopIndustries";
 import PortfolioSection from "../components/PortfolioSection";
+import GeoAeoHomeHighlight from "../components/GeoAeoHomeHighlight";
 
 export default function Home() {
   // Shared triggers for precise component orchestration
@@ -40,14 +41,20 @@ export default function Home() {
         </div>
       </section>
 
+
       {/* 2. SECOND SECTION: 3D Object & Image Reveal (Pinned 250vh Scroll Container) */}
       <section ref={nextSectionTriggerRef} className="relative">
         {/* <InteractiveScrollSection triggerRef={nextSectionTriggerRef} /> */}
         <DigitalOrbitSection triggerRef={nextSectionTriggerRef} />
       </section>
 
+      <GeoAeoHomeHighlight />
+
+      
       {/* 3. THIRD SECTION: "HOW WE WORKS" PROCESS (Animates seamlessly after section 2) */}
       <HowWeWorkSection />
+
+
 
       {/* 4. FOURTH SECTION: "OUR SERVICES" (Animates seamlessly after section 3) */}
       {/* <OurServicesSection /> */}

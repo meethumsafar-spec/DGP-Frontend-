@@ -83,7 +83,7 @@ export default function WorkWithSection({ isDark = false }) {
         </div>
 
         {/* ROW 2: Infinite Scroll RIGHT */}
-        <div className={`relative w-full overflow-hidden flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
+        <div className={`relative w-full overflow-hidden hidden sm:flex flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
           <div className="flex gap-8 w-max animate-scroll-right hover:[animation-play-state:paused]">
             {row2Logos.map((item, index) => (
               <LogoCard key={`r2-${index}`} name={item.name} icon={item.icon} isDark={isDark} />
