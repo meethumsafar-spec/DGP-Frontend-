@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 import Healthy_Img from '../assets/brands/heathy.png';
 import Desi_Food_Img from '../assets/brands/desi food logo.svg';
@@ -39,12 +40,14 @@ const LOGOS = [
 ];
 
 export default function WorkWithSection({ isDark = false }) {
+  const sectionRef = useRef(null);
+  const isVisible = useInView(sectionRef, { once: false, margin: '100px' });
   // Triplicated arrays to ensure smooth, uninterrupted infinite scrolling
   const row1Logos = [...LOGOS, ...LOGOS, ...LOGOS];
   const row2Logos = [...LOGOS, ...LOGOS, ...LOGOS];
 
   return (
-    <section className={`relative w-full py-2 px-4 overflow-hidden select-none transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
+    <section ref={sectionRef} className={`relative w-full py-2 px-4 overflow-hidden select-none transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
       
       {/* Subtle Diagonal Stripes (Orange for dark mode, subtle neutral/gray for light mode) */}
       <div 
@@ -75,7 +78,7 @@ export default function WorkWithSection({ isDark = false }) {
         
         {/* ROW 1: Infinite Scroll LEFT */}
         <div className={`relative w-full overflow-hidden flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
-          <div className="flex gap-8 w-max animate-scroll-left hover:[animation-play-state:paused]">
+          <div className="flex gap-8 w-max animate-scroll-left hover:[animation-play-state:paused]" style={{ animationPlayState: isVisible ? 'running' : 'paused' }}>
             {row1Logos.map((item, index) => (
               <LogoCard key={`r1-${index}`} name={item.name} icon={item.icon} isDark={isDark} />
             ))}
@@ -84,7 +87,7 @@ export default function WorkWithSection({ isDark = false }) {
 
         {/* ROW 2: Infinite Scroll RIGHT */}
         <div className={`relative w-full overflow-hidden hidden sm:flex flex ${isDark ? '[mask-image:linear-gradient(to_right,transparent,#070503_12%,#070503_88%,transparent)]' : '[mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]'}`}>
-          <div className="flex gap-8 w-max animate-scroll-right hover:[animation-play-state:paused]">
+          <div className="flex gap-8 w-max animate-scroll-right hover:[animation-play-state:paused]" style={{ animationPlayState: isVisible ? 'running' : 'paused' }}>
             {row2Logos.map((item, index) => (
               <LogoCard key={`r2-${index}`} name={item.name} icon={item.icon} isDark={isDark} />
             ))}

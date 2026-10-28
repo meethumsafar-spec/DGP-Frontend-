@@ -8,6 +8,7 @@ import BackToTop from './components/BackToTop'
 import FloatingContactButtons from './hooks/useFloatingContactButtons.jsx'
 import siteDate from './data/site.js';
 import useScrollToTop from './hooks/useScrollToTop.js'
+import PageSEO from './components/PageSEO.jsx'
 
 // Lazy load your pages for code splitting
 const Home = lazy(() => import('./pages/Home'))
@@ -96,6 +97,7 @@ function App() {
   const [homeAnimationComplete, setHomeAnimationComplete] = useState(!isHome);
   return (
     <>
+      <PageSEO />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<HomeRoute onAnimationComplete={() => setHomeAnimationComplete(true)} />} />

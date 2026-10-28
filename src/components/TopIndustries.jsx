@@ -2,14 +2,14 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 
-import img_1 from "../assets/indurtres-image/4.jpg";
-import img_2 from "../assets/indurtres-image/5.jpg";
-import img_3 from "../assets/indurtres-image/6.jpg";
-import img_4 from "../assets/indurtres-image/2.jpg";
-import img_5 from "../assets/indurtres-image/1.jpg";
-import img_6 from "../assets/indurtres-image/7.jpg";
-import img_7 from "../assets/indurtres-image/3.jpg";
-import img_8 from "../assets/indurtres-image/8.jpg";
+import img_1 from "../assets/indurtres-image/4-optimized.webp";
+import img_2 from "../assets/indurtres-image/5-optimized.webp";
+import img_3 from "../assets/indurtres-image/6-optimized.webp";
+import img_4 from "../assets/indurtres-image/2-optimized.webp";
+import img_5 from "../assets/indurtres-image/1-optimized.webp";
+import img_6 from "../assets/indurtres-image/7-optimized.webp";
+import img_7 from "../assets/indurtres-image/3-optimized.webp";
+import img_8 from "../assets/indurtres-image/8-optimized.webp";
 
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -75,6 +75,8 @@ function IndustryCard({ item }) {
       <img
         src={item.image}
         alt={item.title}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

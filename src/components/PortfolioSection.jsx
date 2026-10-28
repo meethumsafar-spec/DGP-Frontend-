@@ -8,10 +8,10 @@ import Speedy_Img from "../assets/brands/logo-speedy-line-marking.webp";
 import Master_Img from "../assets/brands/master-demo-logo.png";
 import Master_Epoxy_Img from "../assets/brands/Masterlogoo2-main-1.png";
 
-import website_abrasivestocks_ss from "../assets/portfolio/abrasivestocks.png";
-import website_speedy_ss from "../assets/portfolio/speedylinemarking.png";
-import website_master_ss from "../assets/portfolio/masterdemolition.png";
-import website_master_epoxy_ss from "../assets/portfolio/masterepoxysydney.png";
+import website_abrasivestocks_ss from "../assets/portfolio/abrasivestocks-optimized.webp";
+import website_speedy_ss from "../assets/portfolio/speedylinemarking-optimized.webp";
+import website_master_ss from "../assets/portfolio/masterdemolition-optimized.webp";
+import website_master_epoxy_ss from "../assets/portfolio/masterepoxysydney-optimized.webp";
 
 const portfolioItems = [
   {
@@ -85,7 +85,7 @@ const PortfolioWebViewGrid = () => {
           observer.disconnect();
         }
       },
-      { rootMargin: "200px 0px" }
+      { rootMargin: "1500px 0px" }
     );
 
     observer.observe(el);
@@ -286,7 +286,7 @@ const PortfolioCard = ({
                 ref={imgRef}
                 src={item.full_website_ss}
                 alt={`${item.title} mobile preview`}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 onLoad={() => setLoaded(true)}
                 draggable={false}

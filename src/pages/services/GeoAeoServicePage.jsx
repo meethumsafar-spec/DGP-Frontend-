@@ -206,7 +206,7 @@ export default function GeoAeoServicePage() {
 
             <main>
                 <MotionSection className="relative overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(255,106,0,0.13),transparent_28%),radial-gradient(circle_at_12%_85%,rgba(255,169,100,0.12),transparent_22%),linear-gradient(180deg,#fff_0%,#fffaf6_100%)] pb-[82px] pt-[70px] before:absolute before:inset-0 before:pointer-events-none before:bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] before:bg-[size:52px_52px] before:opacity-40 before:[mask-image:linear-gradient(to_bottom,black,transparent_82%)] md:pb-[98px] md:pt-[98px]">
-                    <div className="relative mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-1 items-center gap-[54px] md:grid-cols-[1.05fr_0.95fr]">
+                    <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-[54px] px-4 sm:px-6 lg:px-8 xl:px-10 md:grid-cols-[1.05fr_0.95fr]">
                         <motion.div variants={fadeLeft} transition={sectionTransition}>
                             <Badge>GEO + AEO + AI Search Optimization</Badge>
                             <h1 className="my-[22px] max-w-[850px] text-[34px] font-bold leading-[1.08] tracking-[-0.02em] md:text-[clamp(46px,6.4vw,78px)]">
@@ -291,7 +291,7 @@ export default function GeoAeoServicePage() {
                 </MotionSection>
 
                 <MotionSection className="overflow-hidden py-4 md:py-6">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <div className="grid grid-cols-1 items-center gap-8 md:gap-12 lg:grid-cols-2">
                             <motion.div variants={fadeLeft} transition={sectionTransition}>
                                 <Badge>Modern Search Visibility</Badge>
@@ -334,7 +334,7 @@ export default function GeoAeoServicePage() {
                 </MotionSection>
 
                 <MotionSection id="services" className="overflow-hidden bg-[linear-gradient(180deg,#fffaf6_0%,#fff_100%)] py-8 md:py-12">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <div className="grid grid-cols-1 items-center gap-8 md:gap-12 lg:grid-cols-2">
                             <motion.div variants={fadeLeft} transition={sectionTransition}>
                                 <Badge>What We Optimize</Badge>
@@ -363,7 +363,7 @@ export default function GeoAeoServicePage() {
                 </MotionSection>
 
                 <MotionSection id="process" className="bg-[#1f1f1f] py-10 text-white md:py-14">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <Badge>Our Framework</Badge>
                         <h2 className="my-[18px] text-[34px] leading-[1.05] tracking-[-0.04em] md:text-[clamp(34px,4vw,56px)]">
                             From “we exist” to <span className="text-[#ff6a00]">“we are a credible answer.”</span>
@@ -388,7 +388,7 @@ export default function GeoAeoServicePage() {
                 </MotionSection>
 
                 <MotionSection className="overflow-hidden py-8 md:py-12">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <motion.div variants={fadeLeft} transition={sectionTransition}>
                             <Badge>Deliverables</Badge>
                             <h2 className="my-4 text-[34px] leading-[1.05] tracking-[-0.04em] md:my-5 md:text-[clamp(34px,4vw,56px)]">
@@ -472,7 +472,7 @@ export default function GeoAeoServicePage() {
                 </AnimatePresence>
 
                 <MotionSection className="bg-[linear-gradient(180deg,#fffaf6_0%,#fff_100%)] py-8 md:py-12">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <Badge>Built Around Your Market</Badge>
                         <h2 className="my-[18px] text-[34px] leading-[1.05] tracking-[-0.04em] md:text-[clamp(34px,4vw,56px)]">
                             GEO & AEO for <span className="text-[#ff6a00]">high-intent industries.</span>
@@ -513,7 +513,7 @@ export default function GeoAeoServicePage() {
                 </MotionSection>
 
                 <MotionSection className="py-10 md:py-14">
-                    <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+                    <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 lg:px-8 xl:px-10">
                         <Badge>FAQs</Badge>
                         <h2 className="my-[18px] text-[34px] leading-[1.05] tracking-[-0.04em] md:text-[clamp(34px,4vw,56px)]">
                             Questions about <span className="text-[#ff6a00]">GEO & AEO.</span>

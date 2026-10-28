@@ -87,21 +87,30 @@ const AboutUsSection = () => {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const section = video?.closest("section");
+    if (!video || !section) return;
 
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
 
-    const playVideo = async () => {
-      try {
-        await video.play();
-      } catch {
-        // Autoplay can be blocked by the browser.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (video.preload === "none") {
+          video.preload = "metadata";
+          video.load();
+        }
+        video.play().catch(() => {});
+      } else {
+        video.pause();
       }
-    };
+    }, { threshold: 0.1 });
 
-    playVideo();
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
   }, []);
 
   return (
@@ -258,10 +267,9 @@ const AboutUsSection = () => {
                 ref={videoRef}
                 src={ManVideo}
                 muted
-                autoPlay
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
                 controls={false}
                 disablePictureInPicture
                 disableRemotePlayback

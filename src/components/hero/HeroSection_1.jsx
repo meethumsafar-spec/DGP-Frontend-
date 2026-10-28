@@ -41,7 +41,7 @@ const HeroSection_1 = ({ onEnd, isActive }) => {
           muted
           playsInline
           autoPlay={isActive}
-          preload="auto"
+          preload={isActive ? "metadata" : "none"}
           onEnded={onEnd}
           className="h-full w-full object-cover object-center max-md:object-[65%_22%]"
         >

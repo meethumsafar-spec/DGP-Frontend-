@@ -19,6 +19,7 @@ const services = [
   { title: "App Development", path: "/services/app-development" },
   { title: "Video Marketing", path: "/services/video-marketing" },
   { title: "Content Marketing", path: "/services/content-marketing" },
+  { title: "GEO & AEO Services", path: "/services/geo-aeo-services" },
 ];
 
 const ServiceLayout = () => {
@@ -62,16 +63,19 @@ const ServiceLayout = () => {
         </div>
       </section>
 
-      <main className="mx-auto max-w-[1400px] px-3 py-7 sm:px-5 md:px-6 lg:px-8">
-        <div className="grid items-start gap-5 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
-          <aside className="self-start lg:sticky lg:top-5">
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.10)]">
+      <main className="mx-auto w-full max-w-[1440px] px-8 py-8 sm:px-6 sm:py-10 lg:px-8 xl:px-10">
+        <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)]">
+          <aside className="min-w-0 self-start lg:sticky lg:top-5">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.08)]">
               <div className="px-4 pb-2 pt-4">
                 <h2 className="text-base font-bold text-[#ff6500] sm:text-lg">
                   All Services
                 </h2>
               </div>
-              <nav aria-label="Services" className="px-4 pb-3">
+              <nav
+                aria-label="Services"
+                className="grid grid-cols-2 gap-2 px-4 pb-4 lg:block lg:space-y-0"
+              >
                 {services.map((service) => {
                   const isActive = service.path === currentPath;
 
@@ -80,17 +84,17 @@ const ServiceLayout = () => {
                       key={service.path}
                       to={service.path}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex items-center justify-between gap-2 border-b py-3 text-[10px] font-semibold transition-colors sm:text-[11px] ${
+                      className={`flex min-h-[52px] min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors lg:min-h-0 lg:rounded-none lg:border-0 lg:border-b lg:px-0 lg:py-3 lg:text-[13px] ${
                         isActive
-                          ? "border-[#ff6500] text-[#ff6500]"
-                          : "border-gray-100 text-gray-800 hover:border-[#ff6500]/40 hover:text-[#ff6500]"
+                          ? "border-[#ff6500]/30 bg-orange-50 text-[#ff6500] lg:border-[#ff6500] lg:bg-transparent"
+                          : "border-gray-200 bg-white text-gray-800 hover:border-[#ff6500]/40 hover:text-[#ff6500] lg:border-gray-100 lg:bg-transparent"
                       }`}
                     >
-                      <span>{service.title}</span>
+                      <span className="min-w-0">{service.title}</span>
                       <FaChevronRight
                         size={10}
                         aria-hidden="true"
-                        className={isActive ? "text-[#ff6500]" : "text-gray-400"}
+                        className={`shrink-0 ${isActive ? "text-[#ff6500]" : "text-gray-400"}`}
                       />
                     </Link>
                   );
@@ -116,7 +120,7 @@ const ServiceLayout = () => {
             </div>
           </aside>
 
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-8">
             <Outlet />
           </div>
         </div>

@@ -1,49 +1,38 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Video_3 from '../../assets/videos/video-4.mp4';
 import LineButton from '../LineButton';
 
 const HeroSection_3 = ({ onEnd, isActive }) => {
   const videoRef = useRef(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Lazy load video element slightly after component mounts
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, []);
 
   // Manage video playback depending on active slide status
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (isActive && isLoaded) {
+    if (isActive) {
       video.currentTime = 0;
       video.play().catch(() => {});
     } else {
       video.pause();
     }
-  }, [isActive, isLoaded]);
+  }, [isActive]);
 
   return (
     <div className="relative flex h-screen w-screen select-none flex-col justify-between overflow-hidden bg-[#e5e7eb] font-sans text-black">
       <div className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden">
-        {isLoaded && (
-          <video
-            ref={videoRef}
-            muted
-            playsInline
-            preload="auto"
-            onEnded={onEnd}
-            className="h-full w-full object-cover object-top opacity-100 max-md:object-[65%_10%]"
-          >
-            <source src={Video_3} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        )}
+        <video
+          ref={videoRef}
+          src={isActive ? Video_3 : undefined}
+          muted
+          playsInline
+          preload={isActive ? "metadata" : "none"}
+          onEnded={onEnd}
+          className="h-full w-full object-cover object-top opacity-100 max-md:object-[65%_10%]"
+        >
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       <div className="relative z-20 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 lg:px-16">

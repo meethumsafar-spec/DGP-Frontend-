@@ -10,24 +10,42 @@ const BusinessModelSection = () => {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const section = video?.closest("section");
+    if (!video || !section) return;
 
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
-    video.preload = "auto";
 
     const handleVideoReady = () => setIsVideoReady(true);
     const handleVideoError = () => setIsVideoReady(false);
 
-    video.addEventListener("canplay", handleVideoReady);
-    video.addEventListener("error", handleVideoError);
+    const preloadObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (video.preload === "none") {
+          video.preload = "auto";
+          video.load();
+        }
+      }
+    }, { rootMargin: "1800px 0px" });
 
-    video.load();
-    video.play().catch(() => {});
+    const playbackObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.1 });
+
+    video.addEventListener("loadeddata", handleVideoReady);
+    video.addEventListener("error", handleVideoError);
+    preloadObserver.observe(section);
+    playbackObserver.observe(section);
 
     return () => {
-      video.removeEventListener("canplay", handleVideoReady);
+      preloadObserver.disconnect();
+      playbackObserver.disconnect();
+      video.removeEventListener("loadeddata", handleVideoReady);
       video.removeEventListener("error", handleVideoError);
     };
   }, []);
@@ -45,10 +63,9 @@ const BusinessModelSection = () => {
         ref={videoRef}
         src={BusinessModelVideo}
         muted
-        autoPlay
         loop
         playsInline
-        preload="auto"
+        preload="none"
         controls={false}
         disablePictureInPicture
         disableRemotePlayback

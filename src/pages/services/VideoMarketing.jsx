@@ -253,8 +253,7 @@ const VideoMarketing = () => {
             </section>
           </article>
 {/* FAQ */}
-      <section className="px-3 pb-6 sm:px-5 lg:px-4">
-        <div className="mx-auto max-w-[1400px]">
+      <section className="w-full pb-8">
           <h2 className="text-xl font-bold text-[#ff6500] sm:text-2xl">
             Frequently Asked Questions
           </h2>
@@ -281,7 +280,6 @@ const VideoMarketing = () => {
               </details>
             ))}
           </div>
-        </div>
       </section>
     </>
   );

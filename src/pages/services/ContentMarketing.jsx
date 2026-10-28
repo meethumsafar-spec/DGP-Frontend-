@@ -254,7 +254,7 @@ const ContentMarketing = () => {
             </section>
           </article>
 {/* FAQ */}
-      <section className="mx-auto max-w-[1400px] px-4 pb-8 sm:px-6 lg:px-8">
+      <section className="w-full pb-8">
         <h2 className="text-xl font-bold text-[#ff6500] sm:text-2xl">
           Frequently Asked Questions
         </h2>

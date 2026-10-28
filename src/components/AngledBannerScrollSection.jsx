@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { motion, useScroll, AnimatePresence } from "framer-motion";
+import { motion, useScroll, AnimatePresence, useInView } from "framer-motion";
 import {
   ArrowRight,
   TrendingUp,
@@ -147,6 +147,8 @@ const tickerFeedback = [
 
 export default function AngledBannerAndConnectSection({ isDark = false }) {
   const sectionRef = useRef(null);
+  const carouselSwiperRef = useRef(null);
+  const isVisible = useInView(sectionRef, { once: false, margin: '100px' });
   const [activeCard, setActiveCard] = useState(null);
   const [selectedCard, setSelectedCard] = useState(null);
   const [searchQuery] = useState("");
@@ -154,13 +156,20 @@ export default function AngledBannerAndConnectSection({ isDark = false }) {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
+  React.useEffect(() => {
+    const autoplay = carouselSwiperRef.current?.autoplay;
+    if (!autoplay) return;
+    if (isVisible) autoplay.start();
+    else autoplay.stop();
+  }, [isVisible]);
+
   const filteredCards = serviceCards.filter(card =>
     card.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     card.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
-    <div className={`font-sans selection:bg-orange-500 selection:text-white h-auto overflow-x-hidden transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
+    <div ref={sectionRef} className={`font-sans selection:bg-orange-500 selection:text-white h-auto overflow-x-hidden transition-colors duration-500 ${isDark ? 'bg-[#070503] text-white' : 'bg-white text-black'}`}>
 
       <style>{`
         @keyframes ticker-marquee {
@@ -197,12 +206,12 @@ export default function AngledBannerAndConnectSection({ isDark = false }) {
 
       {/* Ticker Feedback Bar */}
       <div className={`relative z-50 border-y py-0 overflow-hidden backdrop-blur-md shadow-lg transition-colors duration-500 ${isDark ? 'bg-zinc-900/90 border-zinc-800/80' : 'bg-neutral-100/90 border-neutral-200'}`}>
-        <div className="animate-ticker">
+        <div className="animate-ticker" style={{ animationPlayState: isVisible ? 'running' : 'paused' }}>
           {[...Array(3)].map((_, loopIdx) => (
             <div key={loopIdx} className="flex items-center py-2 gap-8 shrink-0 pr-8">
               {tickerFeedback.map((text, idx) => (
                 <div key={idx} className={`flex items-center gap-3 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${isDark ? 'text-zinc-300 hover:text-orange-400' : 'text-neutral-700 hover:text-[#FF5100]'}`}>
-                  <span className="h-2 w-2 rounded-full bg-[#FF5100] animate-pulse shadow-[0_0_8px_rgba(255,81,0,0.8)]" />
+                  <span style={{ animationPlayState: isVisible ? 'running' : 'paused' }} className="h-2 w-2 rounded-full bg-[#FF5100] animate-pulse shadow-[0_0_8px_rgba(255,81,0,0.8)]" />
                   <span>&quot;{text}&quot;</span>
                   <span className={`font-bold ml-4 ${isDark ? 'text-zinc-600' : 'text-neutral-300'}`}>•</span>
                 </div>
@@ -219,7 +228,7 @@ export default function AngledBannerAndConnectSection({ isDark = false }) {
 
           {/* Ambient Glow Background Accent */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-            <div className={`w-[890px] h-[300px] rounded-full blur-[150px] transform -rotate-12 animate-pulse ${isDark ? 'bg-gradient-to-r from-orange-600/20 to-amber-500/10' : 'bg-gradient-to-r from-orange-500/10 to-amber-400/5'}`} />
+            <div style={{ animationPlayState: isVisible ? 'running' : 'paused' }} className={`w-[890px] h-[300px] rounded-full blur-[150px] transform -rotate-12 animate-pulse ${isDark ? 'bg-gradient-to-r from-orange-600/20 to-amber-500/10' : 'bg-gradient-to-r from-orange-500/10 to-amber-400/5'}`} />
           </div>
 
           {/* CENTERING WRAPPER WITH OVERFLOW VISIBLE */}
@@ -257,10 +266,12 @@ export default function AngledBannerAndConnectSection({ isDark = false }) {
                   clickable: true,
                 }}
                 onInit={(swiper) => {
+                  carouselSwiperRef.current = swiper;
                   swiper.params.navigation.prevEl = prevRef.current;
                   swiper.params.navigation.nextEl = nextRef.current;
                   swiper.navigation.init();
                   swiper.navigation.update();
+                  if (!isVisible) swiper.autoplay.stop();
                 }}
                 className="px-16 sm:px-28 !py-2"
               >

@@ -1,5 +1,5 @@
-import React, {useRef} from 'react';
-import {motion} from 'framer-motion';
+import React, {useEffect, useRef} from 'react';
+import {motion, useInView} from 'framer-motion';
 import {
   Star,
   MessageSquare,
@@ -66,17 +66,17 @@ const getInitials = name =>
     .slice(0, 2)
     .toUpperCase();
 
-const BackgroundPattern = ({isDark}) => (
+const BackgroundPattern = ({isDark, isActive}) => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
     <motion.div
       className="absolute inset-0 flex flex-wrap items-center justify-around opacity-40"
-      animate={{
+      animate={isActive ? {
         x: ['0%', '1.5%', '-1.5%', '0%'],
         y: ['0%', '-1.5%', '1.5%', '0%'],
-      }}
+      } : { x: '0%', y: '0%' }}
       transition={{
         duration: 25,
-        repeat: Infinity,
+        repeat: isActive ? Infinity : 0,
         ease: 'easeInOut',
       }}
     >
@@ -121,13 +121,13 @@ const BackgroundPattern = ({isDark}) => (
       className={`absolute -top-12 left-1/4 w-80 h-80 rounded-full blur-[110px] pointer-events-none ${
         isDark ? 'bg-amber-500/15' : 'bg-orange-600/10'
       }`}
-      animate={{
+      animate={isActive ? {
         scale: [1, 1.25, 1],
         opacity: [0.35, 0.6, 0.35],
-      }}
+      } : { scale: 1, opacity: 0.35 }}
       transition={{
         duration: 9,
-        repeat: Infinity,
+        repeat: isActive ? Infinity : 0,
         ease: 'easeInOut',
       }}
     />
@@ -199,7 +199,16 @@ const TestimonialCard = ({item, index}) => {
 };
 
 export default function FeedbackSection() {
+  const sectionRef = useRef(null);
   const swiperRef = useRef(null);
+  const isVisible = useInView(sectionRef, { once: false, margin: '100px' });
+
+  useEffect(() => {
+    const autoplay = swiperRef.current?.autoplay;
+    if (!autoplay) return;
+    if (isVisible) autoplay.start();
+    else autoplay.stop();
+  }, [isVisible]);
 
   const handlePrevious = () => {
     swiperRef.current?.slidePrev();
@@ -210,8 +219,8 @@ export default function FeedbackSection() {
   };
 
   return (
-    <div className="relative min-h-auto bg-white font-sans text-zinc-900 antialiased selection:bg-orange-500 selection:text-white flex flex-col justify-center overflow-hidden py-4 sm:py-14 px-4 sm:px-8">
-      <BackgroundPattern isDark={false} />
+    <div ref={sectionRef} className="relative min-h-auto bg-white font-sans text-zinc-900 antialiased selection:bg-orange-500 selection:text-white flex flex-col justify-center overflow-hidden py-4 sm:py-14 px-4 sm:px-8">
+      <BackgroundPattern isDark={false} isActive={isVisible} />
 
       <div className="relative mb-2 text-center select-none z-10">
         <h2 className="text-5xl sm:text-2xl md:text-[130px] font-black uppercase tracking-widest text-transparent [-webkit-text-stroke:2.5px_#ff5500] opacity-60 leading-none">
@@ -219,11 +228,11 @@ export default function FeedbackSection() {
         </h2>
 
         <div className="absolute top-4 left-[10%] hidden opacity-40 md:block animate-bounce [animation-duration:3s]">
-          <ThumbsUp className="w-12 h-12 text-orange-500 stroke-[2.5]" />
+          <ThumbsUp style={{ animationPlayState: isVisible ? 'running' : 'paused' }} className="w-12 h-12 text-orange-500 stroke-[2.5]" />
         </div>
 
         <div className="absolute top-8 right-[12%] hidden opacity-40 md:block animate-pulse">
-          <MessageSquare className="w-12 h-12 text-orange-500 stroke-[2.5]" />
+          <MessageSquare style={{ animationPlayState: isVisible ? 'running' : 'paused' }} className="w-12 h-12 text-orange-500 stroke-[2.5]" />
         </div>
       </div>
 
@@ -232,6 +241,7 @@ export default function FeedbackSection() {
           modules={[Autoplay, Pagination]}
           onSwiper={swiper => {
             swiperRef.current = swiper;
+            if (!isVisible) swiper.autoplay.stop();
           }}
           spaceBetween={30}
           slidesPerView={1}

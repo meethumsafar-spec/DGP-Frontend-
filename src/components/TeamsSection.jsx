@@ -1,20 +1,20 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 
-import teamsImg from "../assets/my-team/99.png";
-import priyaImg from "../assets/my-team/88.png";
-import monaPrachi from "../assets/my-team/77.png";
+import teamsImg from "../assets/my-team/99-optimized.jpg";
+import priyaImg from "../assets/my-team/88-optimized.jpg";
+import monaPrachi from "../assets/my-team/77-optimized.jpg";
 
-import monaProfile from "../assets/my-team/6.png";
-import sejalProfile from "../assets/my-team/5.png";
-import priyaProfile from "../assets/my-team/4.png";
-import niveshProfile from "../assets/my-team/3.png";
-import niteshProfile from "../assets/my-team/2.png";
-import prachiProfile from "../assets/my-team/1.png";
+import monaProfile from "../assets/my-team/6-optimized.jpg";
+import sejalProfile from "../assets/my-team/5-optimized.jpg";
+import priyaProfile from "../assets/my-team/4-optimized.jpg";
+import niveshProfile from "../assets/my-team/3-optimized.jpg";
+import niteshProfile from "../assets/my-team/2-optimized.jpg";
+import prachiProfile from "../assets/my-team/1-optimized.jpg";
 
 // Divided into 2 groups corresponding to the left (shorter) and right (20% taller) cards above them
 const LEFT_TEAM_MEMBERS = [
@@ -72,10 +72,27 @@ const RIGHT_TEAM_MEMBERS = [
 ];
 
 export default function TeamsSection() {
+    const sectionRef = useRef(null);
+    const [imagesNearViewport, setImagesNearViewport] = useState(false);
     const [selectedMember, setSelectedMember] = useState(null);
 
+    useEffect(() => {
+        const section = sectionRef.current;
+        if (!section || !("IntersectionObserver" in window)) return undefined;
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setImagesNearViewport(true);
+                observer.disconnect();
+            }
+        }, { rootMargin: "1800px 0px" });
+
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <section className="relative w-full overflow-hidden bg-white px-4 py-2 sm:px-4 md:px-8 md:py-4">
+        <section ref={sectionRef} className="relative w-full overflow-hidden bg-white px-4 py-2 sm:px-4 md:px-8 md:py-4">
             <div className="mx-auto w-full max-w-6xl">
 
                 {/* =====================================================
@@ -115,6 +132,8 @@ export default function TeamsSection() {
                             <img
                                 src={teamsImg}
                                 alt="Digital Growth Partner Team"
+                                loading={imagesNearViewport ? "eager" : "lazy"}
+                                decoding="async"
                                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                             />
                         </div>
@@ -138,6 +157,8 @@ export default function TeamsSection() {
                                     <img
                                         src={priyaImg}
                                         alt="Marketing Team Strategy"
+                                        loading={imagesNearViewport ? "eager" : "lazy"}
+                                        decoding="async"
                                         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                     />
                                 </div>
@@ -165,6 +186,8 @@ export default function TeamsSection() {
                                             <img
                                                 src={member.image}
                                                 alt={member.name}
+                                                loading={imagesNearViewport ? "eager" : "lazy"}
+                                                decoding="async"
                                                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
                                             />
                                         </div>
@@ -201,6 +224,8 @@ export default function TeamsSection() {
                                     <img
                                         src={monaPrachi}
                                         alt="Marketing Team Execution"
+                                        loading={imagesNearViewport ? "eager" : "lazy"}
+                                        decoding="async"
                                         className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                                     />
                                 </div>
@@ -228,6 +253,8 @@ export default function TeamsSection() {
                                             <img
                                                 src={member.image}
                                                 alt={member.name}
+                                                loading={imagesNearViewport ? "eager" : "lazy"}
+                                                decoding="async"
                                                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
                                             />
                                         </div>
