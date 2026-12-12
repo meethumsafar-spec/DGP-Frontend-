@@ -1,0 +1,331 @@
+// src/components/hero/GazeCard.jsx
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const GazeCard = ({ zoneData }) => {
+  if (!zoneData || !zoneData.card) return null;
+
+  const { card } = zoneData;
+
+  const getInitialPosition = () => {
+    switch (card.position) {
+      case 'left': return { x: -40, opacity: 0, scale: 0.9 };
+      case 'right': return { x: 40, opacity: 0, scale: 0.9 };
+      case 'top-left': return { y: -40, opacity: 0, scale: 0.9 };
+      case 'top-right': return { y: -40, opacity: 0, scale: 0.9 };
+      default: return { y: 20, opacity: 0, scale: 0.9 };
+    }
+  };
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={card.title}
+        initial={getInitialPosition()}
+        animate={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+        // Spring physics make it feel physically real and smooth
+        transition={{ 
+          type: 'spring', 
+          stiffness: 100, 
+          damping: 15,
+          mass: 0.8
+        }}
+        style={{ willChange: 'transform, opacity' }}
+        // Using the exact Tailwind classes from our new config
+        className={`absolute p-6 rounded-2xl shadow-2xl backdrop-blur-xl bg-white/70 border border-white/50 w-[280px] z-20 pointer-events-auto ${card.classes}`}
+      >
+        <div className={`w-12 h-1.5 mb-4 rounded-full ${card.color}`} />
+        <h3 className="text-xl font-bold text-gray-900 mb-2">{card.title}</h3>
+        <p className="text-gray-600 text-sm leading-relaxed">{card.text}</p>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
+export default GazeCard;
+
+
+
+
+
+// src/components/hero/hero.config.js
+
+export const HERO_CONFIG = {
+  // The default image when the mouse is near the center or hasn't moved yet
+  centerImage: '/images/character%20front.webp',
+
+  // How far the mouse needs to move from the center to trigger a zone change.
+  // 0.25 means 25% away from the center (X and Y are normalized -1 to 1).
+  threshold: 0.25,
+
+  // The zones. Based on your images, we have 4 main directions.
+  zones: {
+    LEFT: {
+      image: '/images/character%20left.webp',
+      alt: 'Model looking left',
+      card: {
+        title: 'Our Services',
+        text: 'We provide top-tier solutions for your business needs.',
+        position: 'left', // Used by GazeCard to know which side to animate from
+        color: 'bg-blue-500',
+        // Exact position on screen (Tailwind classes)
+        classes: 'left-[5%] top-1/2 -translate-y-1/2', 
+      },
+    },
+    RIGHT: {
+      image: '/images/character%20right.webp',
+      alt: 'Model looking right',
+      card: {
+        title: 'About Us',
+        text: 'Learn more about our story and our mission.',
+        position: 'right',
+        color: 'bg-purple-500',
+        classes: 'right-[5%] top-1/2 -translate-y-1/2',
+      },
+    },
+    UP_LEFT: {
+      image: '/images/character%20upperr%20left.webp',
+      alt: 'Model looking up left',
+      card: {
+        title: 'Contact',
+        text: 'Get in touch with our team today.',
+        position: 'top-left',
+        color: 'bg-emerald-500',
+        classes: 'left-[15%] top-[15%]',
+      },
+    },
+    UP_RIGHT: {
+      image: '/images/character%20upperr%20right.webp',
+      alt: 'Model looking up right',
+      card: {
+        title: 'Portfolio',
+        text: 'See our latest work and case studies.',
+        position: 'top-right',
+        color: 'bg-orange-500',
+        classes: 'right-[15%] top-[15%]',
+      },
+    },
+  },
+};
+
+
+
+
+
+
+
+
+
+
+
+// // src/components/hero/HeroGaze.jsx
+// import React from 'react';
+// import { motion } from 'framer-motion';
+// import { useMousePosition } from '../../hooks/useMousePosition';
+// import { useGazeZone } from '../../hooks/useGazeZone';
+// import { HERO_CONFIG } from './hero.config';
+// import HumanModel from './HumanModel';
+// import GazeCard from './GazeCard';
+
+// const HeroGaze = () => {
+//   const { x, y } = useMousePosition();
+//   const activeZone = useGazeZone(x, y);
+//   const activeZoneData = activeZone !== 'CENTER' ? HERO_CONFIG.zones[activeZone] : null;
+
+//   return (
+//     <section className="relative w-full h-screen overflow-hidden bg-[#fafafa]">
+      
+//       {/* Background Parallax Text */}
+//       <motion.div 
+//         className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none"
+//         animate={{ 
+//           x: x * -30, // Moves opposite to mouse
+//           y: y * -30 
+//         }}
+//         transition={{ type: 'spring', stiffness: 50, damping: 20 }}
+//       >
+//         <h1 className="text-[22vw] font-black tracking-tighter uppercase whitespace-nowrap">
+//           INTERACTIVE
+//         </h1>
+//       </motion.div>
+
+//       {/* Human Model Layer */}
+//       <div className="absolute inset-0 flex items-end justify-center pb-10 z-10">
+//         <HumanModel activeZone={activeZone} />
+//       </div>
+
+//       {/* Cards Layer */}
+//       <div className="absolute inset-0 z-30 pointer-events-none">
+//         <GazeCard zoneData={activeZoneData} />
+//       </div>
+
+//       {/* Center Text (Fades out when looking away) */}
+//       <motion.div 
+//         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-40 pointer-events-none"
+//         animate={{ 
+//           opacity: activeZone === 'CENTER' ? 1 : 0,
+//           y: activeZone === 'CENTER' ? 0 : -20
+//         }}
+//         transition={{ duration: 0.5 }}
+//       >
+//         {/* <h2 className="text-5xl md:text-7xl font-bold text-gray-900 mb-4 tracking-tight">
+//           Meet <span className="text-blue-600">Sarah</span>.
+//         </h2> */}
+//         {/* <p className="text-lg text-gray-500 max-w-md mx-auto">
+//           Move your mouse around the screen to see what she's looking at.
+//         </p> */}
+//       </motion.div>
+
+//     </section>
+//   );
+// };
+
+// export default HeroGaze;
+
+
+
+// src/components/hero/HeroGaze.jsx
+import React from 'react';
+import { motion } from 'framer-motion';
+import { useMousePosition } from '../../hooks/useMousePosition';
+import { useGazeZone } from '../../hooks/useGazeZone';
+import { HERO_CONFIG } from './hero.config';
+import HumanModel from './HumanModel';
+import GazeCard from './GazeCard';
+
+const HeroGaze = () => {
+  const { x, y } = useMousePosition();
+  const activeZone = useGazeZone(x, y);
+  const activeZoneData = activeZone !== 'CENTER' ? HERO_CONFIG.zones[activeZone] : null;
+
+  return (
+    <section className="relative w-full h-screen overflow-hidden bg-gradient-to-r from-[#f98e4a] via-[#fce5d4] to-[#f98e4a]">
+      
+      {/* 1. TOP BAR */}
+      <nav className="absolute top-0 left-0 w-full flex justify-end items-center px-6 md:px-10 py-6 z-50">
+        <button className="bg-orange-500 text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-orange-600 transition-colors shadow-lg">
+          LET'S GROW OUR BUSINESS
+        </button>
+      </nav>
+
+      {/* 2. HUGE BACKGROUND TEXT (Constrained so it never overflows) */}
+      <motion.div 
+        className="absolute top-[12%] left-0 w-full flex justify-center pointer-events-none select-none z-0 px-4 md:px-12"
+        animate={{ x: x * -20, y: y * -20 }}
+        transition={{ type: 'spring', stiffness: 50, damping: 20 }}
+      >
+        <h1 className="text-center text-5xl sm:text-7xl md:text-8xl lg:text-[9vw] leading-none font-black tracking-tighter uppercase text-orange-500/80 w-full max-w-full">
+          BEYOND MARKETING
+        </h1>
+      </motion.div>
+
+      {/* 3. HUMAN MODEL LAYER */}
+      <div className="absolute inset-0 flex items-end justify-center pb-0 z-10">
+        <HumanModel activeZone={activeZone} />
+      </div>
+
+      {/* 4. FLOATING CARDS */}
+      <div className="absolute inset-0 z-30 pointer-events-none">
+        <GazeCard zoneData={activeZoneData} />
+      </div>
+
+      {/* 5. BOTTOM LEFT TEXT & BUTTON (Made thin & professional) */}
+      <div className="absolute bottom-10 left-6 md:bottom-16 md:left-16 z-40 max-w-md pointer-events-auto">
+        <h2 className="text-xs md:text-base font-light tracking-wide text-gray-800 mb-5 leading-relaxed  px-2 py-11 ">
+          Your digital marketing partner for building brands creating connections and driving growth
+        </h2>
+        <button className="bg-orange-500 text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-xs md:text-sm hover:bg-orange-600 transition-colors shadow-lg flex items-center gap-2">
+          LET'S GROW TOGETHER ↗
+        </button>
+      </div>
+
+      {/* 6. RIGHT SIDE TEXT */}
+      <motion.div 
+        className="absolute top-[45%] right-[5%] md:right-[10%] text-right z-20 pointer-events-none max-w-xs hidden md:block"
+        animate={{ opacity: activeZone === 'CENTER' ? 1 : 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <p className="text-gray-900 font-light tracking-wide text-base md:text-lg leading-relaxed">
+          A digital marketing agency built for brands that dare to stand out
+        </p>
+      </motion.div>
+
+      {/* 7. SCROLL DOWN INDICATOR */}
+      <div className="absolute bottom-10 right-6 md:bottom-16 md:right-10 z-40 rotate-90 origin-right flex items-center gap-4 text-[10px] md:text-xs font-bold tracking-widest text-orange-600">
+        SCROLL DOWN 
+        <span className="text-lg">→</span>
+      </div>
+
+    </section>
+  );
+};
+
+export default HeroGaze;
+
+
+
+
+
+
+
+
+
+
+
+
+
+// src/components/hero/HumanModel.jsx
+import React, { memo } from 'react';
+import { HERO_CONFIG } from './hero.config';
+
+const HumanModel = memo(({ activeZone }) => {
+  // 1. Figure out which image should be currently active
+  const activeImage = activeZone === 'CENTER' 
+    ? HERO_CONFIG.centerImage 
+    : HERO_CONFIG.zones[activeZone]?.image;
+
+  // 2. Collect all 5 images into an array so they all load immediately
+  const allImages = [
+    HERO_CONFIG.centerImage,
+    ...Object.values(HERO_CONFIG.zones).map((z) => z.image),
+  ];
+
+  return (
+    // The container sticks the model to the bottom center of the screen
+    <div className="relative w-full h-full flex items-end justify-center pointer-events-none">
+      {allImages.map((src) => {
+        // Check if this specific image is the one we want to show
+        const isVisible = src === activeImage;
+        
+        return (
+          <img
+            key={src}
+            src={src}
+            alt="Interactive Model"
+            loading="eager"
+            className="absolute object-contain object-bottom"
+            style={{
+              // Sizing: Takes up 90% of the screen height, matching your screenshot
+              maxHeight: '90vh',
+              width: 'auto',
+              
+              // THE TRICK: Blends the white background into the orange gradient
+              mixBlendMode: 'multiply', 
+              
+              // NO FLASH: Instantly show/hide the image (no fading into each other)
+              display: isVisible ? 'block' : 'none',
+              
+              // Subtle transform to make the swap feel smooth but instant
+              transform: isVisible ? 'scale(1)' : 'scale(0.98)',
+              transition: 'transform 0.3s ease-out', 
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+});
+
+HumanModel.displayName = 'HumanModel';
+export default HumanModel;

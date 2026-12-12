@@ -25,6 +25,7 @@ const navItems = [
       { title: "Influencer Marketing", path: "#" },
     ],
   },
+  { name: "Pricing", href: "/pricing" },
   { name: "FAQs", href: "/faqs" },
   { name: "Blogs", href: "#" },
   { name: "Contact Us", href: "/contact-us" },

@@ -9,7 +9,6 @@ import FloatingContactButtons from './hooks/useFloatingContactButtons.jsx'
 import siteDate from './data/site.js';
 import useScrollToTop from './hooks/useScrollToTop.js'
 import PageSEO from './components/PageSEO.jsx'
-
 // Lazy load your pages for code splitting
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -26,6 +25,7 @@ const ContentMarketing = lazy(() => import('./pages/services/ContentMarketing'))
 const Faqs = lazy(() => import('./pages/Faqs'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Pricing = lazy(() => import("./pages/Pricing.jsx"))
 
 /*
   Rendered next to <Home /> inside its own <Suspense>.
@@ -117,6 +117,8 @@ function App() {
           <Route path="/services/geo-aeo-services" element={<GeoAeoServicePage />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/service" element={<Navigate to="/pricing" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

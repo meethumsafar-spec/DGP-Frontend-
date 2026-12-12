@@ -25,7 +25,7 @@ import HeroContainer from "../components/hero/HeroContainer";
 import TopIndustries from "../components/TopIndustries";
 import PortfolioSection from "../components/PortfolioSection";
 import GeoAeoHomeHighlight from "../components/GeoAeoHomeHighlight";
-
+import HeroGaze from "../components/heros/HeroGaze";
 export default function Home() {
   // Shared triggers for precise component orchestration
   const heroTriggerRef = useRef(null);
@@ -37,7 +37,8 @@ export default function Home() {
       <section ref={heroTriggerRef} className="relative h-[100vh]">
         <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">
           <Navbar theme="white" />
-          <HeroContainer />
+          {/* <HeroContainer />  */}
+           <HeroGaze />
         </div>
       </section>
 
@@ -62,6 +63,7 @@ export default function Home() {
 
       <PortfolioSection />
 
+       {/* <HeroGaze />  */}
       <TopIndustries />
 
       <ServiceListSection />

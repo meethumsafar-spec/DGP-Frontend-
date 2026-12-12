@@ -190,6 +190,21 @@ export default function Footer() {
                 </span>
 
                 <span className="pt-1 font-medium leading-snug text-zinc-600 transition-colors group-hover:text-orange-600">
+                  {/* Office- 1299, Gaur City Centre */}
+                  12 Grey St, Silverwater 
+                  <br />
+                  {/* Greater Noida West 201318 */}
+                 NSW 2128, Australia
+                </span>
+              </div>
+
+              {/* Address */}
+              <div className="group flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 rounded-lg bg-orange-600/10 p-2 text-orange-600 transition-colors duration-300 group-hover:bg-orange-600 group-hover:text-white">
+                  <FiMapPin className="text-base" />
+                </span>
+
+                <span className="pt-1 font-medium leading-snug text-zinc-600 transition-colors group-hover:text-orange-600">
                   Office- 1299, Gaur City Centre
                   <br />
                   Greater Noida West 201318

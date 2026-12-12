@@ -117,6 +117,13 @@ const PAGE_SEO = {
     breadcrumbs: [{ label: "Home", path: "/" }, { label: "Contact Us", path: "/contact-us" }],
     schemaType: "ContactPage",
   },
+  "/pricing": {
+    title: "Digital Marketing Pricing & Custom Plans | Digital Growth Partner",
+    description: "Explore custom digital marketing, SEO, advertising, and web development plans shaped around your goals, scope, and budget.",
+    keywords: ["digital marketing pricing", "SEO pricing", "website development cost", "custom marketing plans"],
+    breadcrumbs: [{ label: "Home", path: "/" }, { label: "Pricing", path: "/pricing" }],
+    schemaType: "WebPage",
+  },
 };
 
 const normalizePath = (pathname) => {
