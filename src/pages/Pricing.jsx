@@ -13,13 +13,13 @@ import MetaAdsCard from "../components/servicescard/MetaAds.jsx";
 import ServiceCarousel from "../components/servicescard/ServiceCarousel.jsx";
 
 const services = [
-  { id: "social", title: "SOCIAL MEDIA MARKETING", Card: SocialMediaMarketingCard },
-  { id: "geo", title: "GEO", Card: GeoCard },
-  { id: "app-development", title: "APP DESIGN & DEVELOPMENT", Card: AppDevelopmentCard },
-  { id: "seo", title: "SEO", Card: SeoCard },
-  { id: "web-development", title: "WEB & APP DEVELOPMENT", Card: WebDevelopmentCard },
-  { id: "email", title: "EMAIL MARKETING", Card: EmailMarketingCard },
-  { id: "meta-ads", title: "META ADS", Card: MetaAdsCard },
+  { id: "social", title: "SOCIAL MEDIA MARKETING", to: "/services/social-media-marketing", Card: SocialMediaMarketingCard },
+  { id: "geo", title: "GEO", to: "/services/geo-aeo-services", Card: GeoCard },
+  { id: "app-development", title: "APP DESIGN & DEVELOPMENT", to: "/services/app-development", Card: AppDevelopmentCard },
+  { id: "seo", title: "SEO", to: "/services/seo-service", Card: SeoCard },
+  { id: "web-development", title: "WEB & APP DEVELOPMENT", to: "/services/web-design-development", Card: WebDevelopmentCard },
+  { id: "email", title: "EMAIL MARKETING", to: "/services/content-marketing", Card: EmailMarketingCard },
+  { id: "meta-ads", title: "META ADS", to: "/services/ppc-google-ads", Card: MetaAdsCard },
 ];
 
 const featuredOffers = [
@@ -167,21 +167,36 @@ export default function PricingPage() {
           background-size: 64px 64px;
           font-family: Inter, Arial, sans-serif;
         }
-        .pricing-content { width: min(1320px, calc(100% - 48px)); margin: 0 auto; }
+        .pricing-content { width: min(1220px, calc(100% - 48px)); margin: 0 auto; }
+        .service-carousel__link { display: block; width: 100%; height: 100%; border-radius: inherit; color: inherit; text-decoration: none; }
         .pricing-hero { padding: 145px 0 48px; text-align: center; }
         .pricing-hero h1 {
           margin: 0 0 10px;
           color: #ff7a1a;
           font-family: Karantina, Impact, 'Arial Narrow', sans-serif;
-          font-size: clamp(110px, 23vw, 310px);
-          font-weight: 700;
-          line-height: .77;
+          font-size: clamp(150px, 47vw, 460px);
+          font-weight: 400;
+          line-height: .7;
           letter-spacing: .025em;
-          text-shadow: 0 12px 4px rgba(237, 93, 16, .16);
+          position: relative;
+          isolation: isolate;
+          text-shadow: none;
         }
-        .pricing-hero__carousel { margin-top: 28px; }
+        .pricing-hero h1::after {
+          content: "SERVICES";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          color: rgba(237, 93, 16, .82);
+          filter: blur(15px);
+          transform: translateY(18px);
+          -webkit-mask-image: linear-gradient(to bottom, transparent 38%, #000 72%);
+          mask-image: linear-gradient(to bottom, transparent 38%, #000 72%);
+          pointer-events: none;
+        }
+        .pricing-hero__carousel { margin-top: clamp(-92px, -6.5vw, -40px); }
         .package-section { padding: 24px 0 56px; }
-        .package-section__heading { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+        .package-section__heading { display: flex; align-items: center; gap: 18px; margin-bottom: 26px;  }
         .package-section__heading h2 {
           margin: 0; padding: 8px 30px 10px; border-radius: 0 36px 0 0;
           background: var(--price-orange); color: white; font-size: clamp(30px, 4.2vw, 58px);
@@ -194,33 +209,33 @@ export default function PricingPage() {
         }
         .package-section__arrows button:hover { transform: scale(1.06); background: #cf5600; }
         .offer-track { display: grid; grid-auto-columns: calc((100% - 44px) / 3); grid-auto-flow: column; gap: 22px; overflow-x: auto; padding: 2px 2px 16px; scroll-snap-type: x mandatory; scrollbar-color: #ff8a3d #ffe9d9; }
-        .offer-card { min-width: 0; overflow: hidden; border: 1.5px solid #f4771a; border-radius: 30px 30px 38px 38px; background: rgba(255,255,255,.91); scroll-snap-align: start; text-align: center; }
+        .offer-card { min-width: 0; overflow: hidden; border: 1.5px solid #f4771a;  border-top-width: 3px; border-bottom-width: 3px; border-radius: 50px 50px 50px 50px; background: rgba(255,255,255,.91); scroll-snap-align: start; text-align: center; }
         .offer-card__title { min-height: 88px; display: grid; place-items: center; padding: 20px 18px 8px; color: #f16600; font-size: clamp(21px, 2.2vw, 30px); font-weight: 800; line-height: 1.1; }
         .offer-card__copy { min-height: 80px; padding: 0 22px; font-size: 15px; line-height: 1.5; }
-        .offer-card__image { height: 170px; margin: 10px 20px 0; overflow: hidden; border-radius: 20px; background: #fff4ec; }
-        .offer-card__image img { width: 100%; height: 100%; object-fit: cover; }
+        .offer-card__image { display: grid; width: calc(100% - 40px); height: 240px; margin: 10px 20px 0; box-sizing: border-box; place-items: center; overflow: hidden; border-radius: 25px; background: #fff4ec; }
+        .offer-card__image img { display: block; width: 100%; height: 100%; padding: 12px; box-sizing: border-box; object-fit: contain; }
         .offer-card__price { margin: 14px 10px 10px; font-size: clamp(22px, 2vw, 30px); font-weight: 850; }
         .offer-card__button { display: inline-flex; min-width: 130px; align-items: center; justify-content: center; margin: 0 auto 24px; border-radius: 999px; background: var(--price-orange); padding: 9px 22px; color: white; font-size: 15px; font-weight: 800; text-decoration: none; }
         .offer-card__button:hover { background: #d95200; }
         .growth-section { position: relative; padding: 40px 0 76px; }
         .growth-section__title { margin: 0 auto 38px; text-align: center; font-size: clamp(30px, 4.5vw, 56px); font-weight: 950; line-height: .98; letter-spacing: -.035em; text-transform: uppercase; }
         .growth-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 22px; }
-        .growth-plan { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: visible; border: 2px solid var(--plan-accent); border-radius: 28px; background: rgba(255,255,255,.96); box-shadow: 0 9px 20px rgba(32, 43, 62, .09); }
-        .growth-plan__header { min-height: 76px; padding: 13px 18px 10px; border-radius: 25px 25px 28px 28px; background: #ff9141; color: white; text-align: center; }
+        .growth-plan { position: relative; display: flex; min-width: 0; flex-direction: column; overflow: visible; border: 2px solid var(--plan-accent); border-radius: 52px; background: rgba(255,255,255,.96); box-shadow: 0 9px 20px rgba(32, 43, 62, .09); }
+        .growth-plan__header { min-height: 76px; padding: 13px 18px 10px; border-radius: 50px 50px 50px 50px; background: #ff9141; color: white; text-align: center; }
         .growth-plan--recommended .growth-plan__header { background: #ff6500; }
-        .growth-plan__header h3 { margin: 0; font-size: clamp(21px, 2.2vw, 28px); font-weight: 850; line-height: 1.1; }
-        .growth-plan__header p { margin: 5px 0 0; font-size: 11px; line-height: 1.25; color: rgba(255,255,255,.92); }
+        .growth-plan__header h3 { margin: 0; font-size: clamp(23px, 2.4vw, 30px); font-weight: 850; line-height: 1.1; }
+        .growth-plan__header p { margin: 6px 0 0; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.92); }
         .growth-plan__price { display: flex; align-items: baseline; justify-content: center; gap: 5px; padding: 12px 8px 10px; color: #e85b00; }
-        .growth-plan__price strong { font-size: clamp(24px, 2.6vw, 34px); font-weight: 950; }
-        .growth-plan__price span { font-size: 13px; font-weight: 700; }
+        .growth-plan__price strong { font-size: clamp(28px, 2.8vw, 38px); font-weight: 950; }
+        .growth-plan__price span { font-size: 15px; font-weight: 700; }
         .growth-plan__ribbon { position: absolute; z-index: 2; top: 114px; right: 12px; border-radius: 99px; background: #dff4e8; padding: 4px 10px; color: #28774e; font-size: 9px; font-weight: 850; }
         .growth-plan__body { padding: 0 18px 8px; }
         .growth-plan__group { margin: 0 0 13px; }
-        .growth-plan__group h4 { margin: 0 0 5px; font-size: 12px; font-weight: 850; }
+        .growth-plan__group h4 { margin: 0 0 6px; font-size: 14px; font-weight: 850; }
         .growth-plan__group ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-        .growth-plan__group li { display: flex; align-items: flex-start; gap: 5px; color: #e36416; font-size: 10px; line-height: 1.25; }
+        .growth-plan__group li { display: flex; align-items: flex-start; gap: 6px; color: #e36416; font-size: 15px; line-height: 1.4; }
         .growth-plan__group li svg { flex: 0 0 auto; margin-top: 0; color: #2e9861; }
-        .growth-plan__button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; margin: auto 12px 14px; border-radius: 99px; background: #555; padding: 9px 18px; color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; }
+        .growth-plan__button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; margin: auto 12px 14px; border-radius: 99px; background: #555; padding: 10px 20px; color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; }
         .growth-plan--recommended .growth-plan__button { background: #16864c; }
         .growth-plan__button:hover { filter: brightness(.92); }
         .plan-scroll-cue { position: absolute; left: 0; top: 50%; writing-mode: vertical-rl; transform: rotate(180deg); display: inline-flex; align-items: center; gap: 9px; border-radius: 99px; background: #ff791e; padding: 12px 7px; color: white; font-size: 10px; font-weight: 800; text-decoration: none; }
@@ -231,20 +246,20 @@ export default function PricingPage() {
         @media (max-width: 900px) {
           .growth-plans { grid-template-columns: 1fr 1fr; }
           .growth-plan:last-child { grid-column: 1 / -1; max-width: 520px; width: 100%; justify-self: center; }
-          .growth-plan__group li { font-size: 11px; }
+          .growth-plan__group li { font-size: 14px; }
           .plan-scroll-cue { display: none; }
         }
         @media (max-width: 620px) {
           .pricing-content { width: min(100% - 28px, 520px); }
           .pricing-hero { padding-top: 118px; }
-          .pricing-hero h1 { font-size: clamp(88px, 26vw, 150px); }
+          .pricing-hero h1 { font-size: clamp(130px, 46vw, 220px); }
           .package-section__heading { align-items: flex-end; gap: 8px; }
           .package-section__heading h2 { padding: 10px 16px; font-size: 28px; }
           .package-section__arrows button { width: 40px; height: 40px; }
           .offer-track { grid-auto-columns: minmax(250px, 86vw); }
           .growth-plans { grid-template-columns: 1fr; }
           .growth-plan:last-child { grid-column: auto; }
-          .growth-plan__group li { font-size: 12px; }
+          .growth-plan__group li { font-size: 34px; }
           .growth-plan__ribbon { top: 118px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -261,9 +276,11 @@ export default function PricingPage() {
           </div>
           <div className="pricing-hero__carousel pricing-content">
             <ServiceCarousel label="Digital growth services">
-              {services.map(({ id, title, Card }) => (
+              {services.map(({ id, title, to, Card }) => (
                 <div key={id} className="service-carousel__slide" role="listitem">
-                  <Card title={title} />
+                  <Link className="service-carousel__link" to={to} aria-label={`View ${title} services`}>
+                    <Card title={title} tabIndex={-1} />
+                  </Link>
                 </div>
               ))}
             </ServiceCarousel>

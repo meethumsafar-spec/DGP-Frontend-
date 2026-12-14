@@ -2,9 +2,8 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
-/*  PageLoader — light, dynamic loader for every page EXCEPT Home      */
-/*   - orange progress bar at the top that keeps creeping forward      */
-/*   - small spinning ring with the DGP logo pulsing inside            */
+/*  PageLoader - fallback loader for lazy-loaded non-Home pages.        */
+/*   - orange progress bar and a spinning ring around the pulsing logo  */
 /*   - waits 120 ms before showing, so fast loads never flash          */
 /*  Needs /public/logo-dark.png                                         */
 /* ------------------------------------------------------------------ */

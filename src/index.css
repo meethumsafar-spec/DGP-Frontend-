@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Karantina:wght@300;400;700&family=Poppins:wght@400;500;600;700;800&display=swap");
 
 @import "tailwindcss";
 
@@ -12,6 +12,19 @@
 
 * {
   box-sizing: border-box;
+}
+
+.hero-character-media {
+  height: 90vh;
+  max-height: 90vh;
+  max-width: 100vw;
+}
+
+@media (max-width: 767px) {
+  .hero-character-media {
+    height: 68svh;
+    max-height: 68svh;
+  }
 }
 
 html {

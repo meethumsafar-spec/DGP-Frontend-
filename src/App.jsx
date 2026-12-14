@@ -39,13 +39,6 @@ function Ready({ onReady }) {
   return null
 }
 
-/* ------------------------------------------------------------------ */
-/*  Home route: shows the DGP logo loader EVERY time Home loads        */
-/*  (page refresh, direct visit, or clicking back to Home).            */
-/*                                                                      */
-/*  Want it on refresh / first visit only, NOT when navigating back     */
-/*  to Home inside the site?  Set PLAY_ON_EVERY_HOME_VISIT = false.     */
-/* ------------------------------------------------------------------ */
 const PLAY_ON_EVERY_HOME_VISIT = true
 let splashPlayedOnce = false
 
@@ -54,25 +47,18 @@ function HomeRoute({ onAnimationComplete }) {
     () => PLAY_ON_EVERY_HOME_VISIT || !splashPlayedOnce
   )
   const [homeReady, setHomeReady] = useState(false)
-
   const handleReady = useCallback(() => setHomeReady(true), [])
-
-  // ON LOADING COMPLETE -> remove the loader and show the Home screen
   const handleComplete = useCallback(() => {
     splashPlayedOnce = true
     setShowSplash(false)
     onAnimationComplete()
-    // 👉 anything you want to run when the loader finishes goes here
   }, [onAnimationComplete])
 
-  // stop the page behind the loader from scrolling
   useEffect(() => {
     if (!showSplash) return undefined
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = prev
-    }
+    return () => { document.body.style.overflow = prev }
   }, [showSplash])
 
   return (
@@ -80,9 +66,6 @@ function HomeRoute({ onAnimationComplete }) {
       <AnimatePresence>
         {showSplash && <LogoLoading ready={homeReady} onComplete={handleComplete} />}
       </AnimatePresence>
-
-      {/* Home loads underneath while the logo loader plays.
-          Its own Suspense keeps the other-pages loader from showing here. */}
       <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
         <Home />
         <Ready onReady={handleReady} />

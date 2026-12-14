@@ -8,9 +8,6 @@ const HumanModel = memo(({ activeZone }) => {
   const mediaStyle = {
     position: 'absolute',
     bottom: 0,
-    height: '90vh',
-    maxHeight: '90vh',
-    maxWidth: '100vw',
     width: 'auto',
     objectFit: 'contain',
     objectPosition: 'bottom',
@@ -40,7 +37,7 @@ const HumanModel = memo(({ activeZone }) => {
             alt={alt}
             loading="eager"
             decoding="async"
-            className="absolute bottom-0"
+            className="hero-character-media absolute bottom-0"
             style={{ ...mediaStyle, opacity: visible ? 1 : 0 }}
           />
         );
@@ -55,7 +52,7 @@ const HumanModel = memo(({ activeZone }) => {
         preload="auto"
         onCanPlay={() => setVideoReady(true)}
         onError={() => setVideoReady(false)}
-        className="absolute bottom-0"
+        className="hero-character-media absolute bottom-0"
         style={{ ...mediaStyle, opacity: activeZone === 'CENTER' && videoReady ? 1 : 0 }}
         aria-label="Character facing forward animation"
       />

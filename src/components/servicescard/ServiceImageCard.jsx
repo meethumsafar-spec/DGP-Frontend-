@@ -4,6 +4,7 @@ export default function ServiceImageCard({
   imageSrc,
   bgColor = "rgba(252, 230, 216, 0.4)", // Glass peach
   textColor = "#F25C05",
+  tabIndex = 0,
 }) {
   // 1. State to track if the mouse is hovering over the card
   const [isHovered, setIsHovered] = useState(false);
@@ -38,7 +39,7 @@ export default function ServiceImageCard({
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
-        tabIndex={0}
+        tabIndex={tabIndex}
         aria-label={title}
         
         style={{
@@ -48,9 +49,10 @@ export default function ServiceImageCard({
           WebkitBackdropFilter: "blur(25px)",
           border: "1px solid rgba(255, 255, 255, 0.6)",
           borderRadius: "45px",
-          padding: "20px 20px 30px",
+          padding: "24px",
           display: "flex",
           flexDirection: "column",
+          justifyContent: "center",
           alignItems: "center",
           width: "100%",
           minHeight: "100%",
@@ -77,11 +79,11 @@ export default function ServiceImageCard({
         
         {/* --- IMAGE CONTAINER --- */}
         <div style={{
-          width: "100%",
-          aspectRatio: "4 / 5",
+          width: "90%",
+          aspectRatio: "16 / 11",
           borderRadius: "35px",
           overflow: "hidden",
-          marginBottom: "20px",
+          marginBottom: "12px",
           backgroundColor: "transparent",
           border: "1px solid rgba(255,255,255,0.4)",
           
@@ -99,8 +101,9 @@ export default function ServiceImageCard({
 
         {/* --- TITLE --- */}
         <h3 style={{
+          padding: "0 8px",
           fontFamily: "'Oswald', sans-serif",
-          fontSize: "22px",
+          fontSize: "20px",
           fontWeight: "700",
           color: textColor,
           textAlign: "center",

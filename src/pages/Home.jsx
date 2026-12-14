@@ -34,8 +34,8 @@ export default function Home() {
   return (
     <main className="bg-[#0c0a09] text-white">
       {/* 1. HERO SECTION (Pinned 250vh Scroll Container) */}
-      <section ref={heroTriggerRef} className="relative h-[100vh]">
-        <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">
+      <section ref={heroTriggerRef} className="relative h-[100svh]">
+        <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden">
           <Navbar theme="white" />
           {/* <HeroContainer />  */}
            <HeroGaze />
@@ -73,7 +73,7 @@ export default function Home() {
       <BusinessModelSection />
 
       {/* <OurTeamSection /> */}
-      <TeamsSection />
+      {/* <TeamsSection /> */}
 
       <FeedbackSection />
 

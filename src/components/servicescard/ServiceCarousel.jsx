@@ -4,13 +4,20 @@ import React, { useEffect, useRef, useState } from "react";
 export default function ServiceCarousel({ children, label = "Service cards" }) {
   const cards = React.Children.toArray(children);
   const [activeIndex, setActiveIndex] = useState(Math.floor(cards.length / 2));
-  const [horizontalSpacing, setHorizontalSpacing] = useState(90);
+  const [horizontalSpacing, setHorizontalSpacing] = useState(100);
   const stageRef = useRef(null);
 
   useEffect(() => {
     const updateSpacing = () => {
       const width = stageRef.current?.clientWidth ?? window.innerWidth;
-      setHorizontalSpacing(Math.max(30, Math.min(105, width * 0.085)));
+      const viewportWidth = window.innerWidth;
+      const cardWidth = viewportWidth <= 600
+        ? Math.max(190, Math.min(220, viewportWidth * 0.6))
+        : Math.max(260, Math.min(360, viewportWidth * 0.28));
+      // Keep all three cards on either side within the carousel stage.
+      const maxSpacing = Math.max(0, (width - cardWidth - 24) / 6);
+      const preferredSpacing = viewportWidth <= 600 ? width * 0.16 : width * 0.09;
+      setHorizontalSpacing(Math.min(preferredSpacing, maxSpacing));
     };
 
     updateSpacing();
@@ -97,14 +104,32 @@ export default function ServiceCarousel({ children, label = "Service cards" }) {
           const visible = distance <= 3;
           
           // The exact fan math you provided
-          const rotation = offset * 11;
+          const rotation = offset * 8;
           const x = offset * horizontalSpacing;
-          const y = distance * 8;
+          const stageHeight = stageRef.current?.clientHeight ?? 400;
+          const cardHeight = window.innerWidth <= 600
+            ? stageHeight * 0.8
+            : Math.min(stageHeight * 0.85, 380);
+          const verticalRoom = Math.max(0, (stageHeight - cardHeight) / 2 - 2);
+          const y = verticalRoom * (distance / 3) ** 2;
           const scale = Math.max(0.75, 1 - distance * 0.08);
           const zIndex = cards.length - distance;
+          const slideContent = React.isValidElement(card.props.children)
+            ? React.cloneElement(card.props.children, {
+                tabIndex: visible ? undefined : -1,
+                onClick: (event) => {
+                  card.props.children.props.onClick?.(event);
+                  if (index !== activeIndex) {
+                    event.preventDefault();
+                    selectCard(index);
+                  }
+                },
+              })
+            : card.props.children;
           
           return React.cloneElement(card, {
             key: card.key ?? index,
+            children: slideContent,
             className: `${card.props.className || ""} service-carousel__slide${index === activeIndex ? " is-active" : ""}`,
             style: {
               ...card.props.style,
@@ -116,10 +141,6 @@ export default function ServiceCarousel({ children, label = "Service cards" }) {
             },
             "aria-hidden": index !== activeIndex,
             "aria-current": index === activeIndex ? "true" : undefined,
-            onClick: (event) => {
-              card.props.onClick?.(event);
-              if (index !== activeIndex) selectCard(index);
-            },
           });
         })}
       </div>

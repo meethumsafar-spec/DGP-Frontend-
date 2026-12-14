@@ -13,7 +13,7 @@ const HeroGaze = () => {
   const activeZoneData = activeZone !== 'CENTER' ? HERO_CONFIG.zones[activeZone] : null;
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-gradient-to-r from-[#f98e4a] via-[#fce5d4] to-[#f98e4a]">
+    <section className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-gradient-to-r from-[#f98e4a] via-[#fce5d4] to-[#f98e4a] max-md:min-h-[560px]">
       
       {/* 1. TOP BAR */}
       <nav className="absolute top-0 left-0 w-full flex justify-end items-center px-6 md:px-10 py-6 z-50">
@@ -24,11 +24,11 @@ const HeroGaze = () => {
 
       {/* 2. BACKGROUND TEXT */}
       <motion.div 
-        className="absolute top-[12%] left-0 w-full flex justify-center pointer-events-none select-none z-0 px-4 md:px-12"
+        className="absolute top-[13%] left-0 z-0 flex w-full justify-center px-3 pointer-events-none select-none sm:px-4 md:px-12 max-md:top-[12%]"
         animate={{ x: x * -20, y: y * -20 }}
         transition={{ type: 'spring', stiffness: 50, damping: 20 }}
       >
-        <h1 className="text-center text-5xl sm:text-7xl md:text-8xl lg:text-[9vw] leading-none font-black tracking-tighter uppercase text-orange-500/80 w-full max-w-full">
+        <h1 className="w-full max-w-full text-center text-[clamp(2.35rem,9vw,3.5rem)] font-black uppercase leading-[0.9] tracking-tighter text-orange-500/80 sm:text-7xl md:text-8xl lg:text-[9vw]">
           BEYOND MARKETING
         </h1>
       </motion.div>
@@ -44,18 +44,18 @@ const HeroGaze = () => {
       </div>
 
       {/* 5. BOTTOM LEFT TEXT */}
-      <div className="absolute bottom-10 left-6 md:bottom-16 md:left-16 z-40 max-w-md pointer-events-auto">
-        <h2 className="text-lg md:text-xl font-light tracking-wide text-gray-800 mb-6 leading-relaxed">
+      <div className="absolute bottom-8 left-4 z-40 max-w-[min(26rem,calc(100%-2rem))] pointer-events-auto md:bottom-16 md:left-16 max-md:bottom-5">
+        <h2 className="mb-4 text-base font-light leading-relaxed tracking-wide text-gray-800 sm:text-lg md:mb-6 md:text-xl">
           Your digital marketing partner for building brands creating connections and driving growth
         </h2>
-        <button className="bg-orange-500 text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-bold text-xs md:text-sm hover:bg-orange-600 transition-colors shadow-lg flex items-center gap-2">
+        <a href="/contact-us" className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-xs font-bold text-white shadow-lg transition-colors hover:bg-orange-600 sm:px-6 md:px-8 md:py-4 md:text-sm">
           LET'S GROW TOGETHER ↗
-        </button>
+        </a>
       </div>
 
       {/* 6. RIGHT SIDE TEXT */}
       <motion.div 
-        className="absolute top-[45%] right-[5%] md:right-[10%] text-right z-20 pointer-events-none max-w-xs hidden md:block"
+        className="absolute right-[5%] top-[45%] z-20 hidden max-w-xs text-right pointer-events-none md:right-[10%] md:block"
         animate={{ opacity: activeZone === 'CENTER' ? 1 : 0 }}
         transition={{ duration: 0.5 }}
       >
@@ -65,7 +65,7 @@ const HeroGaze = () => {
       </motion.div>
 
       {/* 7. SCROLL DOWN INDICATOR */}
-      <div className="absolute bottom-10 right-6 md:bottom-16 md:right-10 z-40 rotate-90 origin-right flex items-center gap-4 text-[10px] md:text-xs font-bold tracking-widest text-orange-600">
+      <div className="absolute bottom-8 right-4 z-40 flex origin-right rotate-90 items-center gap-2 text-[9px] font-bold tracking-widest text-orange-600 md:bottom-16 md:right-10 md:gap-4 md:text-xs">
         SCROLL DOWN 
         <span className="text-lg">→</span>
       </div>
