@@ -22,9 +22,47 @@
 
 @media (max-width: 767px) {
   .hero-character-media {
-    height: 68svh;
-    max-height: 68svh;
+    height: 62svh;
+    max-height: 62svh;
+    max-width: 92vw;
   }
+
+  .hero-gaze-title {
+    font-size: clamp(1.35rem, 7vw, 2.5rem);
+    letter-spacing: -0.055em;
+  }
+
+  .hero-gaze-copy {
+    right: 3.5rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 1rem;
+    max-width: none;
+    text-align: left;
+  }
+
+  .hero-gaze-copy h2 {
+    max-width: 25rem;
+    margin-bottom: 0.65rem;
+    font-size: clamp(0.72rem, 2.9vw, 0.9rem);
+    line-height: 1.35;
+  }
+
+  .hero-gaze-copy a {
+    padding: 0.65rem 1rem;
+    font-size: 0.62rem;
+  }
+
+  .gaze-card {
+    max-height: 35svh;
+    overflow-y: auto;
+  }
+
+  .hero-gaze-scroll {
+    right: 0.75rem;
+    bottom: 1.25rem;
+    font-size: 0.5rem;
+  }
+
 }
 
 html {
@@ -134,4 +172,23 @@ a {
 }
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* src/index.css or globals.css */
+@supports (height: 100svh) {
+  .hero-gaze {
+    height: 100svh;
+  }
+}
+
+/* Prevent horizontal overflow from motion/rotated elements on phones */
+body, html {
+  overflow-x: hidden;
+}
+
+/* On mobile, keep floating WhatsApp/call buttons from covering the CTA */
+@media (max-width: 767px) {
+  .hero-gaze-copy {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
 }

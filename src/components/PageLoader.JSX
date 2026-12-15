@@ -2,14 +2,14 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
-/*  PageLoader - fallback loader for lazy-loaded non-Home pages.        */
-/*   - orange progress bar and a spinning ring around the pulsing logo  */
+/*  PageLoader - minimal fallback: a single glowing, pulsing logo.     */
+/*   - NO full-screen overlay / fixed container                        */
+/*   - just the animated logo rendered inline in normal flow           */
 /*   - waits 120 ms before showing, so fast loads never flash          */
-/*  Needs /public/logo-dark.png                                         */
+/*  Needs /public/logo-dark.png                                        */
 /* ------------------------------------------------------------------ */
 
 const ORANGE = "#f26d27";
-const ORANGE_L = "#ff8f3f";
 
 const PageLoader = () => {
   const [visible, setVisible] = useState(false);
@@ -19,68 +19,35 @@ const PageLoader = () => {
     return () => clearTimeout(id);
   }, []);
 
-  if (!visible) return <div style={{ minHeight: "100vh" }} />;
+  // While hidden, reserve a little space so the layout doesn't jump
+  // when the logo appears. No full-screen wrapper here.
+  if (!visible) return <div style={{ minHeight: "1px" }} />;
 
+  // INTENT: only the animated logo is rendered — no full-screen
+  // overlay, no fixed positioning, no centering wrapper. It sits
+  // inline wherever this component is placed by its parent.
   return (
-    <div
-      className="fixed inset-0 z-40 flex items-center justify-center"
-      style={{ background: "rgba(255,255,255,0.75)", backdropFilter: "blur(4px)" }}
-      role="status"
-      aria-live="polite"
-      aria-label="Loading page"
-    >
-      {/* top progress bar: moves fast, then slows down, never reaches 100% on its own */}
-      <motion.div
-        className="fixed left-0 top-0"
-        style={{
-          height: 3,
-          background: `linear-gradient(90deg, ${ORANGE_L}, ${ORANGE})`,
-          boxShadow: `0 0 10px ${ORANGE}`,
-        }}
-        initial={{ width: "0%" }}
-        animate={{ width: ["0%", "55%", "80%", "93%"] }}
-        transition={{ duration: 7, times: [0, 0.25, 0.6, 1], ease: "easeOut" }}
-      />
-
-      {/* spinner + logo */}
-      <motion.div
-        className="relative"
-        style={{ width: "clamp(64px, 14vw, 88px)", height: "clamp(64px, 14vw, 88px)" }}
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
-      >
-        <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
-          <circle cx="50" cy="50" r="44" fill="none" stroke="#f1d9cc" strokeWidth="4" />
-        </svg>
-        <motion.svg
-          viewBox="0 0 100 100"
-          className="absolute inset-0 w-full h-full"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1.1, ease: "linear", repeat: Infinity }}
-        >
-          <circle
-            cx="50"
-            cy="50"
-            r="44"
-            fill="none"
-            stroke={ORANGE}
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeDasharray="70 207"
-          />
-        </motion.svg>
-        <motion.img
-          src="/logo-dark.png"
-          alt=""
-          draggable={false}
-          className="absolute"
-          style={{ left: "27%", top: "27%", width: "46%", height: "46%", objectFit: "contain" }}
-          animate={{ scale: [1, 1.12, 1], opacity: [0.85, 1, 0.85] }}
-          transition={{ duration: 1.2, ease: "easeInOut", repeat: Infinity }}
-        />
-      </motion.div>
-    </div>
+    <motion.img
+      src="/logo-dark.png"
+      alt=""
+      draggable={false}
+      style={{
+        width: "clamp(64px, 14vw, 88px)",
+        height: "auto",
+        objectFit: "contain",
+        filter: `drop-shadow(0 0 12px ${ORANGE})`,
+      }}
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{
+        opacity: [0.7, 1, 0.7],
+        scale: [1, 1.08, 1],
+      }}
+      transition={{
+        duration: 1.4,
+        ease: "easeInOut",
+        repeat: Infinity,
+      }}
+    />
   );
 };
 

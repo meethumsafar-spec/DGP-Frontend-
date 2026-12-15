@@ -1,10 +1,11 @@
+// src/components/hero/HumanModel.jsx
 import React, { memo, useState } from 'react';
 import { HERO_CONFIG } from './hero.config';
 
 const HumanModel = memo(({ activeZone }) => {
   const [videoReady, setVideoReady] = useState(false);
 
-  // Keep every still and the center video at the same rendered height and fit.
+  // Base media style — height controlled via responsive classes below
   const mediaStyle = {
     position: 'absolute',
     bottom: 0,
@@ -26,9 +27,10 @@ const HumanModel = memo(({ activeZone }) => {
   return (
     <div className="relative flex h-full w-full items-end justify-center pointer-events-none">
       {images.map(({ zone, src, alt }) => {
-        const visible = zone === 'CENTER'
-          ? activeZone === 'CENTER' && !videoReady
-          : activeZone === zone;
+        const visible =
+          zone === 'CENTER'
+            ? activeZone === 'CENTER' && !videoReady
+            : activeZone === zone;
 
         return (
           <img
@@ -37,7 +39,11 @@ const HumanModel = memo(({ activeZone }) => {
             alt={alt}
             loading="eager"
             decoding="async"
-            className="hero-character-media absolute bottom-0"
+            className="
+              hero-character-media absolute bottom-0
+              h-[62svh] sm:h-[68svh] md:h-[80svh] lg:h-[88svh]
+              max-md:h-[58svh]
+            "
             style={{ ...mediaStyle, opacity: visible ? 1 : 0 }}
           />
         );
@@ -52,7 +58,11 @@ const HumanModel = memo(({ activeZone }) => {
         preload="auto"
         onCanPlay={() => setVideoReady(true)}
         onError={() => setVideoReady(false)}
-        className="hero-character-media absolute bottom-0"
+        className="
+          hero-character-media absolute bottom-0
+          h-[62svh] sm:h-[68svh] md:h-[80svh] lg:h-[88svh]
+          max-md:h-[58svh]
+        "
         style={{ ...mediaStyle, opacity: activeZone === 'CENTER' && videoReady ? 1 : 0 }}
         aria-label="Character facing forward animation"
       />

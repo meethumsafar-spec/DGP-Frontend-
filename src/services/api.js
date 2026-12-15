@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const apiOrigin = (
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL + "/api/v1" || "http://localhost:4001/api/v1",
+    baseURL: `${apiOrigin}/api/v1`,
     headers: {
         "Content-Type": "application/json",
     },

@@ -26,6 +26,7 @@ const navItems = [
     ],
   },
   { name: "Pricing", href: "/pricing" },
+  { name: "Payments", href: "/payment" },
   { name: "FAQs", href: "/faqs" },
   { name: "Blogs", href: "#" },
   { name: "Contact Us", href: "/contact-us" },

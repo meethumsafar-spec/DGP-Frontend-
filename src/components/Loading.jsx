@@ -4,24 +4,20 @@ import { motion, useReducedMotion } from "framer-motion";
 /* ==================================================================== */
 /*  DGP — Digital Growth Partner : logo-reveal loading screen           */
 /*                                                                       */
-/*  What it does (same sequence as the reference video):                 */
-/*   1. the DGP logo outline draws straight away (no first circle)       */
-/*   2. the logo fills with orange + a light sheen                       */
-/*   3. the logo HOLDS (with a repeating sheen) until your app is ready  */
-/*   4. a ring draws around the logo. The orange then fills the circle   */
-/*      from the centre outwards: the logo is orange outside the fill    */
-/*      and white inside it, so it is ALWAYS visible (never an empty     */
-/*      circle). Then the circle grows to fill the whole screen with     */
-/*      the white logo still in the centre -> onComplete()               */
+/*  REQUIREMENT (updated):                                               */
+/*   - Show ONLY the animated DGP logo (outline draw -> orange fill ->   */
+/*     sheen).                                                           */
+/*   - NO ring, NO circular loader, NO orange flood, NO full-screen      */
+/*     overlay.                                                          */
+/*   - Nothing from the original file was deleted; the outro / ring /    */
+/*     flood / full-screen parts are COMMENTED OUT so they can be        */
+/*     restored later.                                                   */
 /*                                                                       */
 /*  Props                                                                */
 /*   ready       boolean  default true. Pass false while your data is    */
 /*               still loading; the logo holds until it becomes true.    */
-/*   onComplete  function called when the orange flood has covered       */
-/*               the screen (unmount the loader here).                   */
-/*                                                                       */
-/*  Works on desktop + mobile: the SVG viewBox adapts to the screen      */
-/*  shape, so the logo is always centred and sized to fit.               */
+/*   onComplete  function called when the logo animation is done         */
+/*               (unmount the loader here).                              */
 /* ==================================================================== */
 
 /* ---------- brand ---------- */
@@ -41,6 +37,9 @@ const LOGO_PATHS = [
 const LOGO_ALL = LOGO_PATHS.join(" ");
 
 /* ---------- geometry (stage is centred on 0,0) ---------- */
+// NOTE: R2 / INK_R / ringPath are ONLY used by the outro (ring + flood).
+// They are kept here (not deleted) but the ring/flood rendering is commented
+// out below, so they are currently unused.
 const R2 = 260; // ring that wraps the logo at the end
 const INK_R = R2 - 2; // radius of the orange fill inside that ring
 const ringPath = (r) =>
@@ -48,8 +47,8 @@ const ringPath = (r) =>
 
 /* ---------- timing (seconds) ---------- */
 const INTRO = 1.8; // length of the intro; the logo holds after this
-const OUTRO = 2.7; // ring + ink fill + flood + final hold (logo visible all the way)
-const SMOOTH = [0.65, 0, 0.35, 1]; // smooth ease-in-out for the outro
+const OUTRO = 2.7; // (kept, used only by the commented-out outro)
+const SMOOTH = [0.65, 0, 0.35, 1]; // (kept, used only by the commented-out outro)
 
 /* build a framer-motion variant from { prop: [ [time, value], ... ] } */
 const pad = (pts, total) => {
@@ -116,16 +115,24 @@ const Loading = ({ onComplete, ready = true }) => {
   }, [reduceMotion]);
 
   /* start the outro once the intro has played AND the app is ready */
-  useEffect(() => {
-    if (!reduceMotion && introDone && ready && phase === "intro") setPhase("outro");
-  }, [introDone, ready, phase, reduceMotion]);
+  /* --- OUTRO IS DISABLED: we stay on "intro" so no ring/flood plays --- */
+  // useEffect(() => {
+  //   if (!reduceMotion && introDone && ready && phase === "intro") setPhase("outro");
+  // }, [introDone, ready, phase, reduceMotion]);
 
   /* finish */
+  /* --- OLD finish (fired after the outro) — disabled --- */
+  // useEffect(() => {
+  //   if (phase !== "outro") return undefined;
+  //   const id = setTimeout(() => doneRef.current && doneRef.current(), OUTRO * 1000);
+  //   return () => clearTimeout(id);
+  // }, [phase]);
+
+  /* --- NEW finish: logo-only mode. Once the intro has played AND the app
+         is ready, complete immediately (no outro, no ring, no flood). --- */
   useEffect(() => {
-    if (phase !== "outro") return undefined;
-    const id = setTimeout(() => doneRef.current && doneRef.current(), OUTRO * 1000);
-    return () => clearTimeout(id);
-  }, [phase]);
+    if (introDone && ready) doneRef.current && doneRef.current();
+  }, [introDone, ready]);
 
   /* reduced motion: just show the logo briefly */
   useEffect(() => {
@@ -135,6 +142,7 @@ const Loading = ({ onComplete, ready = true }) => {
   }, [reduceMotion, ready]);
 
   /* flood must cover the screen corner to corner */
+  // NOTE: FS is ONLY used by the (commented-out) outro flood. Kept, not deleted.
   const FS = Math.ceil(Math.hypot(vw, vh) / 2 / R2) + 1;
 
   const V = useMemo(
@@ -188,9 +196,6 @@ const Loading = ({ onComplete, ready = true }) => {
         outro: build(
           {
             opacity: [[[0, 0], [0.25, 1]]],
-            // ring appears (0-0.6), holds with the logo inside (0.6-0.9),
-            // orange fills the circle (0.9-1.5), then the circle grows to
-            // cover the screen smoothly (1.5-2.3) and holds
             scale: [[[0, 0.97], [0.6, 1], [1.5, 1], [2.3, FS]], SMOOTH],
           },
           OUTRO
@@ -237,6 +242,9 @@ const Loading = ({ onComplete, ready = true }) => {
   }
 
   /* ---------- full animation ---------- */
+  /* NOTE: the full-screen wrapper below is KEPT (it is what centres the
+     stage and gives the soft gray background). Only the ring / circular
+     loader / orange flood are disabled via the commented-out <g> block. */
   return (
     <motion.div
       className="fixed inset-0 z-50 overflow-hidden select-none"
@@ -328,6 +336,8 @@ const Loading = ({ onComplete, ready = true }) => {
         />
 
         {/* 5. ring around the logo, then the orange flood — drawn BELOW the logo */}
+        {/* --- DISABLED: this is the circular loader + orange cover. --- */}
+        {/*
         <motion.g initial={{ opacity: 0, scale: 0.97 }} animate={phase} variants={V.r2G}>
           <motion.circle
             cx="0"
@@ -347,6 +357,7 @@ const Loading = ({ onComplete, ready = true }) => {
             variants={V.r2Ring}
           />
         </motion.g>
+        */}
 
         {/* the logo (outline draws -> fills -> holds) */}
         <g transform={`translate(${logoX} ${logoY}) scale(${LOGO_S})`}>
@@ -365,9 +376,12 @@ const Loading = ({ onComplete, ready = true }) => {
             />
             {/* white logo: only visible INSIDE the growing orange fill, so the
                 logo is orange outside it and white inside it - never empty */}
+            {/* --- DISABLED together with the ink disc above. --- */}
+            {/*
             <g clipPath="url(#dgp-ink-clip)">
               <path d={LOGO_ALL} fill="#ffffff" fillRule="evenodd" />
             </g>
+            */}
 
             {/* sheen that sweeps across the logo, repeating while it holds */}
             <g clipPath="url(#dgp-logo-clip)">

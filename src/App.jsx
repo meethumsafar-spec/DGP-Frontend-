@@ -26,6 +26,7 @@ const Faqs = lazy(() => import('./pages/Faqs'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Pricing = lazy(() => import("./pages/Pricing.jsx"))
+const Payment = lazy(() => import("./pages/Payment.jsx"))
 
 /*
   Rendered next to <Home /> inside its own <Suspense>.
@@ -101,6 +102,7 @@ function App() {
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/payment" element={<Payment />} />
           <Route path="/service" element={<Navigate to="/pricing" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
