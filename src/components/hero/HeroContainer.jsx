@@ -25,7 +25,7 @@ const HeroContainer = () => {
   }, [swiperRef, isVisible]);
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen overflow-hidden">
+    <div ref={containerRef} className="dgp-hero-container relative w-full h-screen overflow-hidden">
       <Swiper
         onSwiper={setSwiperRef}
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}

@@ -20,7 +20,7 @@ const HeroSection_3 = ({ onEnd, isActive }) => {
   }, [isActive]);
 
   return (
-    <div className="relative flex h-screen w-screen select-none flex-col justify-between overflow-hidden bg-[#e5e7eb] font-sans text-black">
+    <div className="dgp-responsive-hero relative flex h-screen w-screen select-none flex-col justify-between overflow-hidden bg-[#e5e7eb] font-sans text-black">
       <div className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden">
         <video
           ref={videoRef}

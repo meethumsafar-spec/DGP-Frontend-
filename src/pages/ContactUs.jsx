@@ -108,7 +108,7 @@ const ContactUs = () => {
 
       {/* HERO */}
       <section
-        className="relative flex min-h-[320px] items-center justify-center bg-cover bg-center sm:min-h-[360px] md:min-h-[420px]"
+        className="responsive-page-hero relative flex min-h-[320px] items-center justify-center bg-cover bg-center sm:min-h-[360px] md:min-h-[420px]"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-[#050817]/85 via-[#050817]/70 to-[#111b43]/55" />

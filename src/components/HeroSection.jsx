@@ -360,7 +360,7 @@ export default function HeroSection() {
       onMouseMove={handleMouseMove}
       onTouchMove={handleTouchMove}
       onClick={handleCanvasClick}
-      className="relative w-screen h-screen overflow-hidden bg-[#030712] text-slate-100 font-sans select-none cursor-crosshair"
+      className="dgp-responsive-hero relative w-screen h-screen overflow-hidden bg-[#030712] text-slate-100 font-sans select-none cursor-crosshair"
     >
       {/* Dynamic Background Ambient Gradient Glows */}
       <div

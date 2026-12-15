@@ -213,7 +213,7 @@ export default function HeroSection_1() {
 
   return (
     <div
-      className="relative w-screen h-screen overflow-hidden bg-[#090a1f] text-white font-sans select-none"
+      className="dgp-responsive-hero relative w-screen h-screen overflow-hidden bg-[#090a1f] text-white font-sans select-none"
       onMouseMove={handleMouseMove}
     >
       {/* 3D Background Canvas Layer */}

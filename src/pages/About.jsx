@@ -25,7 +25,7 @@ const About = () => {
 
       {/* HERO */}
       <section
-        className="relative flex h-[300px] items-center justify-center bg-cover bg-center pt-20 sm:h-[320px] md:h-[340px] lg:h-[360px]"
+        className="responsive-page-hero relative flex h-[300px] items-center justify-center bg-cover bg-center pt-20 sm:h-[320px] md:h-[340px] lg:h-[360px]"
         style={{
           backgroundImage: `url(${heroImage})`,
         }}

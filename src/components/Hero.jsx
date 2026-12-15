@@ -76,7 +76,7 @@ export default function Hero() {
       <section
         ref={heroRef}
         id="home"
-        className="relative h-[100vh] w-full bg-[#171717]"
+        className="dgp-hero-track relative h-[100vh] w-full bg-[#171717]"
       >
         {/* ==========================================
             STICKY 100VH HERO
@@ -84,7 +84,7 @@ export default function Hero() {
 
         <div
           onMouseMove={handleMouseMove}
-          className="sticky top-0 flex h-[100svh] w-full overflow-hidden bg-[#171717] text-white"
+          className="dgp-responsive-hero sticky top-0 flex h-[100svh] w-full overflow-hidden bg-[#171717] text-white"
         >
           {/* ==========================================
               BACKGROUND GLOW

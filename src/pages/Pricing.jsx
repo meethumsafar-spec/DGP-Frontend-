@@ -85,7 +85,7 @@ const plans = [
   {
     name: "Starter Growth",
     subtitle: "For startups and small businesses building their online presence.",
-    price: "₹14,999",
+    price: "$299",
     highlight: "#4388b9",
     groups: [
       { title: "SEO", items: ["Keyword research - up to 10 target keywords", "On-page SEO for up to 5 pages", "Website SEO audit", "Google Search Console setup", "Google Analytics 4 setup", "Basic technical SEO", "Monthly performance report"] },
@@ -96,7 +96,7 @@ const plans = [
   {
     name: "Business Growth",
     subtitle: "For established businesses looking to generate more traffic, leads, and brand awareness.",
-    price: "₹29,999",
+    price: "$499",
     highlight: "#35a36f",
     recommended: true,
     groups: [
@@ -108,7 +108,7 @@ const plans = [
   {
     name: "Business Scale",
     subtitle: "For ambitious brands ready to expand digital reach and customer acquisition.",
-    price: "₹49,999",
+    price: "$899",
     highlight: "#648bb8",
     groups: [
       { title: "SEO + AI Search", items: ["Keyword research - up to 35 target keywords", "On-page SEO for up to 20 pages", "Advanced technical SEO", "4 SEO blogs per month", "Quality link-building outreach", "Competitor gap analysis", "Local SEO optimization", "AI search visibility audit"] },
@@ -139,7 +139,7 @@ function GrowthPlan({ plan }) {
           </section>
         ))}
       </div>
-      <Link className="growth-plan__button" to="/contact-us">Get {plan.name} <ArrowRight size={15} /></Link>
+      <Link className="growth-plan__button" to="/payment" state={{ service: plan.name }}>Get {plan.name} <ArrowRight size={15} /></Link>
     </article>
   );
 }
@@ -171,10 +171,11 @@ export default function PricingPage() {
         .service-carousel__link { display: block; width: 100%; height: 100%; border-radius: inherit; color: inherit; text-decoration: none; }
         .pricing-hero { padding: 145px 0 48px; text-align: center; }
         .pricing-hero h1 {
-          margin: 0 0 10px;
+          margin: 0 auto 10px;
           color: #ff7a1a;
           font-family: Karantina, Impact, 'Arial Narrow', sans-serif;
-          font-size: clamp(150px, 47vw, 460px);
+          font-size: clamp(72px, 12vw, 150px);
+          width: fit-content;
           font-weight: 400;
           line-height: .7;
           letter-spacing: .025em;
@@ -252,7 +253,7 @@ export default function PricingPage() {
         @media (max-width: 620px) {
           .pricing-content { width: min(100% - 28px, 520px); }
           .pricing-hero { padding-top: 118px; }
-          .pricing-hero h1 { font-size: clamp(130px, 46vw, 220px); }
+          .pricing-hero h1 { font-size: clamp(72px, 18vw, 112px); }
           .package-section__heading { align-items: flex-end; gap: 8px; }
           .package-section__heading h2 { padding: 10px 16px; font-size: 28px; }
           .package-section__arrows button { width: 40px; height: 40px; }
@@ -302,7 +303,13 @@ export default function PricingPage() {
                 <p className="offer-card__copy">{offer.description}</p>
                 <div className="offer-card__image"><img src={offer.image} alt="" loading="lazy" /></div>
                 <p className="offer-card__price">{offer.price}</p>
-                <Link className="offer-card__button" to="/contact-us">{offer.action}</Link>
+                <Link
+                  className="offer-card__button"
+                  to={offer.price === "Custom Pricing" ? "/contact-us" : "/payment"}
+                  state={offer.price === "Custom Pricing" ? undefined : { service: offer.title }}
+                >
+                  {offer.action}
+                </Link>
               </article>
             ))}
           </div>

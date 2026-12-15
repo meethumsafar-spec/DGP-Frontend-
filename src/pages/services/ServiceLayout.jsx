@@ -35,7 +35,7 @@ const ServiceLayout = () => {
       <Navbar theme="dark" />
 
       <section
-        className="relative flex h-[280px] items-center justify-center overflow-hidden bg-cover bg-center md:h-[300px]"
+        className="responsive-page-hero relative flex h-[280px] items-center justify-center overflow-hidden bg-cover bg-center md:h-[300px]"
         style={{
           backgroundImage:
             "url(https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2000&q=85)",

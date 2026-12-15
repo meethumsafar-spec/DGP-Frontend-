@@ -124,6 +124,13 @@ const PAGE_SEO = {
     breadcrumbs: [{ label: "Home", path: "/" }, { label: "Pricing", path: "/pricing" }],
     schemaType: "WebPage",
   },
+  "/payment": {
+    title: "Secure Payment | Digital Growth Partner",
+    description: "Complete your service payment securely with Digital Growth Partner.",
+    keywords: ["secure payment", "service payment", "Digital Growth Partner checkout"],
+    breadcrumbs: [{ label: "Home", path: "/" }, { label: "Payment", path: "/payment" }],
+    schemaType: "WebPage",
+  },
 };
 
 const normalizePath = (pathname) => {

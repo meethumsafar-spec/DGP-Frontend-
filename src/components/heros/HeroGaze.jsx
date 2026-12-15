@@ -16,7 +16,7 @@ const HeroGaze = () => {
   return (
     <section
       className="
-        hero-gaze relative w-full overflow-hidden
+        hero-gaze dgp-responsive-hero relative w-full overflow-hidden
         bg-gradient-to-r from-[#f98e4a] via-[#fce5d4] to-[#f98e4a]
         h-[100svh] min-h-[560px]
         max-md:h-[100svh] max-md:min-h-[600px]
@@ -95,7 +95,7 @@ const HeroGaze = () => {
       {/* 6. RIGHT SIDE TEXT (desktop only) */}
       <motion.div
         className="
-          absolute z-20 hidden max-w-xs text-right pointer-events-none
+          hero-gaze-side-copy absolute z-20 hidden max-w-xs text-right pointer-events-none
           right-[5%] top-[45%]
           md:right-[10%] md:block
         "

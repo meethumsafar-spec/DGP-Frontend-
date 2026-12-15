@@ -33,7 +33,7 @@ export default function ServiceCarousel({ children, label = "Service cards" }) {
     <section className="service-carousel" aria-label={label}>
       <style>{`
         .service-carousel {
-          --fan-card-width: clamp(260px, 28vw, 360px);
+          --fan-card-width: clamp(220px, 24vw, 300px);
           width: 100%;
           max-width: 1320px;
           margin: 0 auto;
@@ -60,8 +60,8 @@ export default function ServiceCarousel({ children, label = "Service cards" }) {
           left: 50%;
           top: 50%;
           width: var(--fan-card-width);
-          height: min(85%, 380px);
-          min-height: 240px;
+          height: min(72%, 320px);
+          min-height: 210px;
           transform-origin: 50% 100%;
           transition: transform 450ms cubic-bezier(.2,.75,.25,1), opacity 350ms ease, filter 350ms ease;
           cursor: pointer;
@@ -71,9 +71,9 @@ export default function ServiceCarousel({ children, label = "Service cards" }) {
         .service-carousel__slide.is-active { cursor: default; }
 
         @media (max-width: 600px) {
-          .service-carousel { --fan-card-width: clamp(190px, 60vw, 220px); }
+          .service-carousel { --fan-card-width: clamp(170px, 52vw, 195px); }
           .service-carousel__stage { height: 300px; }
-          .service-carousel__slide { height: 80%; min-height: 200px; }
+          .service-carousel__slide { height: 68%; min-height: 180px; }
         }
         
         @media (prefers-reduced-motion: reduce) {

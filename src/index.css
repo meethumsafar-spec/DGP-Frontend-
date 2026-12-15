@@ -20,6 +20,71 @@
   max-width: 100vw;
 }
 
+/* Shared viewport sizing for active and alternate hero components.
+   This override keeps the existing hero content and background media intact. */
+.dgp-responsive-hero {
+  width: 100%;
+  min-width: 0;
+  min-height: 34rem;
+  min-height: max(34rem, 100svh);
+}
+
+.dgp-hero-track,
+.dgp-hero-container {
+  width: 100%;
+  min-width: 0;
+  min-height: 100svh;
+}
+
+/* Shared banner sizing lets long page titles wrap without clipping. */
+.responsive-page-hero {
+  width: 100%;
+  min-height: clamp(12.5rem, 28vw, 22rem);
+  height: auto;
+  padding-top: max(5rem, env(safe-area-inset-top));
+  padding-bottom: 1.5rem;
+}
+
+.responsive-page-hero h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the GEO service intro from becoming a cramped two-column banner on tablets. */
+.dgp-service-hero h1 {
+  font-size: clamp(2rem, 6vw, 4.875rem);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dgp-service-hero > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2rem;
+  }
+}
+
+/* Medium screens need more vertical room for the gaze hero's floating cards. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .hero-gaze-title {
+    font-size: clamp(2.75rem, 8vw, 4.5rem);
+  }
+
+  .gaze-card {
+    left: 50% !important;
+    right: auto !important;
+    top: 27% !important;
+    width: min(280px, calc(100vw - 3rem)) !important;
+    max-height: 32svh;
+    overflow-y: auto;
+    transform: translateX(-50%);
+  }
+
+  .hero-character-media {
+    height: 66svh;
+    max-height: 66svh;
+  }
+}
+
 @media (max-width: 767px) {
   .hero-character-media {
     height: 62svh;
@@ -33,7 +98,7 @@
   }
 
   .hero-gaze-copy {
-    right: 3.5rem;
+    right: 1rem;
     bottom: max(1rem, env(safe-area-inset-bottom));
     left: 1rem;
     max-width: none;
@@ -63,6 +128,69 @@
     font-size: 0.5rem;
   }
 
+}
+
+@media (max-width: 600px) {
+  /* Keep the interactive homepage hero inside short mobile viewports. */
+  .hero-gaze.dgp-responsive-hero {
+    min-height: max(34rem, 100svh);
+  }
+
+  .hero-gaze-title {
+    /* Mobile adjustment: lower the headline so it sits closer to the character. */
+    top: 15%;
+    padding-inline: 0.5rem;
+    font-size: clamp(1.6rem, 8vw, 2.8rem);
+    line-height: 0.95;
+  }
+
+  .gaze-card {
+    top: 27% !important;
+    width: min(270px, calc(100vw - 2rem)) !important;
+    max-height: 30svh;
+    padding: clamp(0.75rem, 4vw, 1rem);
+  }
+
+  .hero-character-media {
+    /* Keep the prior 56svh sizing here as a comment for easy rollback:
+       height: 56svh; max-height: 56svh; */
+    height: 63svh;
+    max-height: 63svh;
+    max-width: 90vw;
+  }
+
+  /* Show the existing side copy beside the model on phones; gaze visibility
+     and card activation continue to come from the current interaction logic. */
+  .hero-gaze-side-copy {
+    display: block;
+    top: 48%;
+    right: 0.75rem;
+    width: min(8.5rem, 34vw);
+    transform: translateY(-50%);
+    text-align: right;
+  }
+
+  .hero-gaze-side-copy p {
+    font-size: clamp(0.62rem, 2.8vw, 0.76rem);
+    line-height: 1.4;
+  }
+
+  .dgp-responsive-hero:not(.hero-gaze) {
+    min-height: max(36rem, 100svh);
+  }
+
+  .responsive-page-hero {
+    min-height: 13rem;
+    padding-top: max(5.5rem, env(safe-area-inset-top));
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 601px) {
+  /* Short landscape screens prioritize a full viewport hero over tall minimums. */
+  .dgp-responsive-hero {
+    min-height: 100svh;
+  }
 }
 
 html {

@@ -34,6 +34,7 @@ const HeroSection_2 = ({ onEnd, isActive }) => {
     <div
       className="
         relative
+        dgp-responsive-hero
         flex
         h-screen
         w-screen

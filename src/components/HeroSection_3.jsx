@@ -15,7 +15,7 @@ export default function HeroSection_3() {
   ];
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#040814] text-white font-sans select-none flex flex-col justify-between">
+    <div className="dgp-responsive-hero relative w-screen h-screen overflow-hidden bg-[#040814] text-white font-sans select-none flex flex-col justify-between">
       
       {/* Background Video Player (Safari-compatible with playsInline & webkit-playsinline) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">

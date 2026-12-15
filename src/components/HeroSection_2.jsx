@@ -441,7 +441,7 @@ export default function HeroSection_2() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#030712] text-slate-100 overflow-hidden font-sans selection:bg-cyan-500 selection:text-slate-950">
+    <div className="dgp-responsive-hero relative min-h-screen bg-[#030712] text-slate-100 overflow-hidden font-sans selection:bg-cyan-500 selection:text-slate-950">
       
       {/* Background Lighting Aura Glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />

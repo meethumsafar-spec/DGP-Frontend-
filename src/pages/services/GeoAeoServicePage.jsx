@@ -205,7 +205,7 @@ export default function GeoAeoServicePage() {
             <Navbar theme="light" />
 
             <main>
-                <MotionSection className="relative overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(255,106,0,0.13),transparent_28%),radial-gradient(circle_at_12%_85%,rgba(255,169,100,0.12),transparent_22%),linear-gradient(180deg,#fff_0%,#fffaf6_100%)] pb-[82px] pt-[70px] before:absolute before:inset-0 before:pointer-events-none before:bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] before:bg-[size:52px_52px] before:opacity-40 before:[mask-image:linear-gradient(to_bottom,black,transparent_82%)] md:pb-[98px] md:pt-[98px]">
+                <MotionSection className="dgp-service-hero relative overflow-hidden bg-[radial-gradient(circle_at_78%_18%,rgba(255,106,0,0.13),transparent_28%),radial-gradient(circle_at_12%_85%,rgba(255,169,100,0.12),transparent_22%),linear-gradient(180deg,#fff_0%,#fffaf6_100%)] pb-[82px] pt-[70px] before:absolute before:inset-0 before:pointer-events-none before:bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] before:bg-[size:52px_52px] before:opacity-40 before:[mask-image:linear-gradient(to_bottom,black,transparent_82%)] md:pb-[98px] md:pt-[98px]">
                     <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-[54px] px-4 sm:px-6 lg:px-8 xl:px-10 md:grid-cols-[1.05fr_0.95fr]">
                         <motion.div variants={fadeLeft} transition={sectionTransition}>
                             <Badge>GEO + AEO + AI Search Optimization</Badge>

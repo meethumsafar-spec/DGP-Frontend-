@@ -88,7 +88,7 @@ const Faqs = () => {
 
       {/* HERO */}
       <section
-        className="relative flex min-h-[120px] items-center justify-center bg-cover bg-center sm:min-h-[160px] md:min-h-[280px]"
+        className="responsive-page-hero relative flex min-h-[120px] items-center justify-center bg-cover bg-center sm:min-h-[160px] md:min-h-[280px]"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
         <div className="absolute inset-0 bg-[#05091b]/70" />
