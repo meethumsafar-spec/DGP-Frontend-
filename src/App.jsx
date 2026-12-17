@@ -22,6 +22,10 @@ const WebDesignDevelopment = lazy(() => import('./pages/services/WebDesignDevelo
 const AppDevelopment = lazy(() => import('./pages/services/AppDevelopment'))
 const VideoMarketing = lazy(() => import('./pages/services/VideoMarketing'))
 const ContentMarketing = lazy(() => import('./pages/services/ContentMarketing'))
+const SoftwareDevelopment = lazy(() => import('./pages/services/SoftwareDevelopment'))
+const EmailMarketing = lazy(() => import('./pages/services/EmailMarketing'))
+const InfluencerMarketing = lazy(() => import('./pages/services/InfluencerMarketing'))
+const Blog = lazy(() => import('./pages/Blog'))
 const Faqs = lazy(() => import('./pages/Faqs'))
 const ContactUs = lazy(() => import('./pages/ContactUs'))
 const NotFound = lazy(() => import('./pages/NotFound'))
@@ -97,11 +101,16 @@ function App() {
             <Route path="app-development" element={<AppDevelopment />} />
             <Route path="video-marketing" element={<VideoMarketing />} />
             <Route path="content-marketing" element={<ContentMarketing />} />
+            <Route path="software-development" element={<SoftwareDevelopment />} />
+            <Route path="email-marketing" element={<EmailMarketing />} />
+            <Route path="influencer-marketing" element={<InfluencerMarketing />} />
           </Route>
           <Route path="/services/geo-aeo-services" element={<GeoAeoServicePage />} />
           <Route path="/faqs" element={<Faqs />} />
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<Blog />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/service" element={<Navigate to="/pricing" replace />} />
           <Route path="*" element={<NotFound />} />

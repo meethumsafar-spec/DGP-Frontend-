@@ -49,7 +49,7 @@ const servicesList = [
   {
     id: "email",
     title: "Email Marketing",
-    link: "/services/#",
+    link: "/services/email-marketing",
     graphic: (
       <div className="relative flex items-center justify-center p-3 rounded-2xl bg-white shadow-xl border border-orange-100">
         <div className="flex items-center gap-2 px-3 py-2">

@@ -18,7 +18,7 @@ const services = [
   { id: "app-development", title: "APP DESIGN & DEVELOPMENT", to: "/services/app-development", Card: AppDevelopmentCard },
   { id: "seo", title: "SEO", to: "/services/seo-service", Card: SeoCard },
   { id: "web-development", title: "WEB & APP DEVELOPMENT", to: "/services/web-design-development", Card: WebDevelopmentCard },
-  { id: "email", title: "EMAIL MARKETING", to: "/services/content-marketing", Card: EmailMarketingCard },
+  { id: "email", title: "EMAIL MARKETING", to: "/services/email-marketing", Card: EmailMarketingCard },
   { id: "meta-ads", title: "META ADS", to: "/services/ppc-google-ads", Card: MetaAdsCard },
 ];
 
@@ -32,6 +32,7 @@ const featuredOffers = [
   },
   {
     title: "SEO & LOCAL SEO",
+    planKey: "seo",
     description: "Improve your Google rankings, attract organic traffic, and reach more potential customers.",
     image: "/images/Seo.jpg",
     price: "₹9,999 / month",
@@ -74,12 +75,20 @@ const featuredOffers = [
   },
   {
     title: "EMAIL MARKETING",
+    planKey: "email_marketing",
     description: "Build stronger customer relationships with personalized email campaigns that encourage engagement and nurture leads.",
     image: "/images/package 8.jpg",
     price: "₹8,999 / month",
     action: "GET EMAIL MARKETING",
   },
 ];
+
+// Stable keys also appear in the backend's server-owned payment catalog.
+const growthPlanKeys = {
+  "Starter Growth": "starter_growth",
+  "Business Growth": "business_growth",
+  "Business Scale": "business_scale",
+};
 
 const plans = [
   {
@@ -139,7 +148,8 @@ function GrowthPlan({ plan }) {
           </section>
         ))}
       </div>
-      <Link className="growth-plan__button" to="/payment" state={{ service: plan.name }}>Get {plan.name} <ArrowRight size={15} /></Link>
+      {/* Preserved legacy navigation: <Link className="growth-plan__button" to="/payment" state={{ service: plan.name }}>Get {plan.name} <ArrowRight size={15} /></Link> */}
+      <Link className="growth-plan__button" to={`/payment?plan=${growthPlanKeys[plan.name]}`}>Get {plan.name} <ArrowRight size={15} /></Link>
     </article>
   );
 }
@@ -303,10 +313,12 @@ export default function PricingPage() {
                 <p className="offer-card__copy">{offer.description}</p>
                 <div className="offer-card__image"><img src={offer.image} alt="" loading="lazy" /></div>
                 <p className="offer-card__price">{offer.price}</p>
+                {/* Preserved previous offer link used router state and no backend plan key. */}
+                {/* <Link className="offer-card__button" to={offer.price === "Custom Pricing" ? "/contact-us" : "/payment"} state={offer.price === "Custom Pricing" ? undefined : { service: offer.title }}> */}
+                {/* New fixed-price offers use the catalog key; custom pricing stays on contact. */}
                 <Link
                   className="offer-card__button"
-                  to={offer.price === "Custom Pricing" ? "/contact-us" : "/payment"}
-                  state={offer.price === "Custom Pricing" ? undefined : { service: offer.title }}
+                  to={offer.price === "Custom Pricing" ? "/contact-us" : `/payment?plan=${offer.planKey}`}
                 >
                   {offer.action}
                 </Link>

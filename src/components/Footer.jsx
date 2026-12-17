@@ -86,7 +86,7 @@ const isDark = false; // Set this to true if you want dark mode styling
 const companyLinks = [
   { name: "Home", href: "/", visible: true },
   { name: "About Us", href: "/about-us", visible: true },
-  { name: "Blogs", href: "#", visible: true },
+  { name: "Blogs", href: "/blog", visible: true },
   { name: "FAQs", href: "/faqs", visible: true },
   { name: "Contact Us", href: "/contact-us", visible: true },
 ];
